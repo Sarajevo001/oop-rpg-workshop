@@ -169,3 +169,35 @@ assert 'src="./overengineering.jpg"' in summary[8]
 assert (ROOT / "presentations" / "summary" / "overengineering.jpg").read_bytes().startswith(bytes.fromhex("ffd8ff"))
 assert 'alt="道具は、使いどころが大事。' in summary[8]
 print("PASS: approved illustration on summary slide 9")
+
+# Every scheduled slide has a single time allocation, including history.
+# Appendix and self-study slides are not separately timed.
+lecture_decks = ("chapter0", "chapter1", "chapter2", "chapter3", "chapter4", "summary")
+lecture_labels = ("導入・第0章", "第1章", "第2章", "第3章", "第4章", "まとめ・種明かし・質疑")
+lecture_counts = (9, 9, 8, 8, 8, 10)
+lecture_totals = (20, 15, 20, 30, 40, 25)
+plan_path = ROOT.parents[1] / "docs" / "oop_rpg_workshop_plan.md"
+plan = plan_path.read_text(encoding="utf-8")
+plan_table = plan.split("<!-- lecture-timing:start -->", 1)[1].split("<!-- lecture-timing:end -->", 1)[0]
+planned_rows = re.findall(r"^\\| ([^|]+) \\| (\\d+) \\| [^|]+ \\| (\\d+) \\|$", plan_table, re.MULTILINE)
+actual_rows = []
+actual_totals = []
+for deck, label, count, expected in zip(lecture_decks, lecture_labels, lecture_counts, lecture_totals):
+    minutes = []
+    for index, slide in enumerate(deck_slides(deck), start=1):
+        notes = re.findall(r'<aside class="speaker"[^>]*>([\\s\\S]*?)</aside>', slide)
+        if index > count:
+            assert not notes, f"{deck} slide {index}: unexpected scheduled appendix"
+            continue
+        assert len(notes) == 1, f"{deck} slide {index}: speaker note count"
+        timing = re.findall(r"(?:^|約)(\\d+)分(?:：|。)", notes[0])
+        assert len(timing) == 1, f"{deck} slide {index}: ambiguous or missing minutes"
+        value = int(timing[0])
+        assert value > 0, f"{deck} slide {index}: nonpositive allocation"
+        minutes.append(value)
+        actual_rows.append((label, str(index), str(value)))
+    assert len(minutes) == count and sum(minutes) == expected, f"{deck}: {minutes} != {expected} minutes"
+    actual_totals.append(sum(minutes))
+assert planned_rows == actual_rows, "plan table and speaker notes disagree"
+assert sum(actual_totals) == 150, actual_totals
+print(f"PASS: {sum(lecture_counts)} scheduled slides, {actual_totals}, exactly 150 minutes; plan matches notes")
