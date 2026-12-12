@@ -352,10 +352,11 @@ async function chapterStickers(browser, origin, viewport, chapter) {
             await link.scrollIntoViewIfNeeded();
             await link.click({ trial: true });
           }
-          await page.locator('#notes').click();
           assert.equal(await current.locator('.speaker').isVisible(), true);
           await page.locator('#notes').click();
           assert.equal(await current.locator('.speaker').isVisible(), false);
+          await page.locator('#notes').click();
+          assert.equal(await current.locator('.speaker').isVisible(), true);
           await stickers.scrollIntoViewIfNeeded();
           const dimensions = await current.evaluate(element => ({
             width: element.clientWidth,
@@ -519,7 +520,24 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
       return route.abort();
     });
     await page.goto(origin + '/presentations/' + deck + '/index.html');
+    const notesButton = page.locator('#notes');
     const count = await page.locator('.slide').count();
+    assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
+    await notesButton.click();
+    assert.equal(await notesButton.getAttribute('aria-pressed'), 'false');
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), false);
+    await page.locator('#next').click();
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), false);
+    await notesButton.click();
+    assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
+    await page.locator('#prev').click();
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
+    await notesButton.click();
+    await page.reload();
+    assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
     let checkedAppendices = 0;
     let scrollableAppendices = 0;
     for (let index = 1; index <= count; index++) {
@@ -694,11 +712,28 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
           await link.click({ trial: true });
         }
       }
+      const speaker = current.locator('.speaker');
+      if (await speaker.count() > 0) {
+        assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
+        assert.equal(await speaker.isVisible(), true);
+        await speaker.scrollIntoViewIfNeeded();
+        const noteLayout = await speaker.evaluate(element => {
+          const slide = element.closest('.slide');
+          const noteBox = element.getBoundingClientRect();
+          const slideBox = slide.getBoundingClientRect();
+          slide.scrollTop = slide.scrollHeight;
+          const endVisible = element.getBoundingClientRect().bottom <= slideBox.bottom + 1;
+          slide.scrollTop = 0;
+          return { fitsWidth: noteBox.x >= slideBox.x - 1 && noteBox.right <= slideBox.right + 1, endVisible };
+        });
+        assert.deepEqual(noteLayout, { fitsWidth: true, endVisible: true }, deck + ' slide ' + index + ' speaker note layout');
+      }
       if (index < count) {
         await page.locator('#next').click();
       }
     }
     assert.equal(await page.locator('#next').isDisabled(), true);
+    console.log('PASS default speaker notes and toggle, reload, navigation, note reachability', deck, viewport.width, viewport.height);
     const expectedAppendices = { chapter0: 0, chapter1: 3, chapter2: 3, chapter3: 4, chapter4: 3, summary: 0 };
     assert.equal(checkedAppendices, expectedAppendices[deck]);
     if (viewport.width === 393 && checkedAppendices > 0) {

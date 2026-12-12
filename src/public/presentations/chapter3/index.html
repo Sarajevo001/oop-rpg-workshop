@@ -175,7 +175,7 @@ class Wizard {
   }
 }
 class Wizard {
-// 以下省略</code></pre></div><p>所属は攻撃可否の情報で、操作方式とは異なります。</p><div class="source-links"><a href="../../examples/chapter3/solution/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter3/solution/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter3/solution" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter3/solution/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter3/solution/demo.js">JavaScriptコードを見る ↗</a></div></section></main><nav class="controls" aria-label="スライド操作"><button id="prev" type="button">← 前へ</button><span id="count" aria-live="polite">1 / 11</span><button id="next" type="button">次へ →</button><button id="notes" type="button" aria-pressed="false">講師メモ</button><button id="full" type="button">全画面</button><a href="../../" class="home-link" style="color:#d5e9ff" aria-label="教材メニューに戻る">⌂ 教材メニュー</a></nav><script>
+// 以下省略</code></pre></div><p>所属は攻撃可否の情報で、操作方式とは異なります。</p><div class="source-links"><a href="../../examples/chapter3/solution/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter3/solution/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter3/solution" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter3/solution/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter3/solution/demo.js">JavaScriptコードを見る ↗</a></div></section></main><nav class="controls" aria-label="スライド操作"><button id="prev" type="button">← 前へ</button><span id="count" aria-live="polite">1 / 11</span><button id="next" type="button">次へ →</button><button id="notes" type="button" aria-pressed="true">講師メモ</button><button id="full" type="button">全画面</button><a href="../../" class="home-link" style="color:#d5e9ff" aria-label="教材メニューに戻る">⌂ 教材メニュー</a></nav><script>
 (() => {
   'use strict';
   const slides = [...document.querySelectorAll('.slide')];
@@ -185,7 +185,7 @@ class Wizard {
   const notesButton = document.getElementById('notes');
   const fullscreenButton = document.getElementById('full');
   let index = 0;
-  let notesVisible = false;
+  let notesVisible = true;
   const show = () => {
     slides.forEach((slide, i) => {
       slide.hidden = i !== index;

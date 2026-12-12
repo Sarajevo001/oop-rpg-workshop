@@ -112,7 +112,7 @@
 <section class="slide" aria-label="スライド8" data-reveal-beat="wisdom" hidden><div class="kicker">RPG WORKSHOP / まとめ・種明かし</div><h1>オブジェクト指向は、魔法ではない</h1><div class="feature ">先人たちが失敗と工夫を積み重ねて磨いてきた、知恵の蓄積。</div><p class="description">銀の弾丸ではない。<br>だからこそ、状況に応じて使いどころを考える価値がある。</p><aside class="speaker" hidden>進行枠（8〜9ページ・3分）：各章で紹介した先人たちを思い出してもらい、今日の体験と結び付ける。オブジェクト指向は万能の解決策ではなく、先人の試行錯誤で磨かれてきた知恵と努力の結晶であると伝える。特定の技術があらゆる問題を解決するわけではない。次の「道具は、使いどころが大事」へつなぐ。</aside></section>
 <section class="slide illustrated-tools" aria-label="スライド9" hidden><h1 class="illustrated-tools-title">道具は、使いどころが大事</h1><img class="illustrated-tools-image" src="./overengineering.jpg" width="1672" height="941" alt="道具は、使いどころが大事。チェーンソーでキャベツの千切りをしようとしてキャベツが飛び散る料理人と、火炎放射器でタバコに火をつけようとして炎に包まれる男性。便利な道具も、使う場面を間違えると過剰設計になる。"><aside class="speaker" hidden>パターンの機械的適用を戒める。</aside></section>
 <section class="slide" aria-label="スライド10" hidden><div class="kicker">RPG WORKSHOP / まとめ・種明かし</div><h1>質疑・終了</h1><div class="feature ">別解も歓迎。設計は『唯一解探し』ではない。</div><p class="description">今日のRPGのコードは教材サイトからいつでも確認できる。</p><aside class="speaker" hidden>進行枠（10ページ・5分）：質疑とクロージング。</aside></section>
-<section class="slide" hidden aria-label="スライド11"><div class="kicker">RPG WORKSHOP / まとめ・種明かし</div><h1>自習用の確認問題</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>第1章：攻撃処理の複製による変更負担は？</p></div><div class="detail-card"><h2>説明</h2><p>第2章：種類と所属の判定はどう違う？</p></div><div class="detail-card"><h2>確認すること</h2><p>第3章：所属と操作方式をどう分離する？</p></div><div class="detail-card"><h2>確認すること</h2><p>第4章：敵A/Bの共有と敵Cの独立をどう表す？</p></div></div></section></main><nav class="controls" aria-label="スライド操作"><button id="prev" type="button">← 前へ</button><span id="count" aria-live="polite">1 / 11</span><button id="next" type="button">次へ →</button><button id="notes" type="button" aria-pressed="false">講師メモ</button><button id="full" type="button">全画面</button><a href="../../" class="home-link" style="color:#d5e9ff" aria-label="教材メニューに戻る">⌂ 教材メニュー</a></nav><script>
+<section class="slide" hidden aria-label="スライド11"><div class="kicker">RPG WORKSHOP / まとめ・種明かし</div><h1>自習用の確認問題</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>第1章：攻撃処理の複製による変更負担は？</p></div><div class="detail-card"><h2>説明</h2><p>第2章：種類と所属の判定はどう違う？</p></div><div class="detail-card"><h2>確認すること</h2><p>第3章：所属と操作方式をどう分離する？</p></div><div class="detail-card"><h2>確認すること</h2><p>第4章：敵A/Bの共有と敵Cの独立をどう表す？</p></div></div></section></main><nav class="controls" aria-label="スライド操作"><button id="prev" type="button">← 前へ</button><span id="count" aria-live="polite">1 / 11</span><button id="next" type="button">次へ →</button><button id="notes" type="button" aria-pressed="true">講師メモ</button><button id="full" type="button">全画面</button><a href="../../" class="home-link" style="color:#d5e9ff" aria-label="教材メニューに戻る">⌂ 教材メニュー</a></nav><script>
 (() => {
   'use strict';
   const slides = [...document.querySelectorAll('.slide')];
@@ -122,7 +122,7 @@
   const notesButton = document.getElementById('notes');
   const fullscreenButton = document.getElementById('full');
   let index = 0;
-  let notesVisible = false;
+  let notesVisible = true;
   const show = () => {
     slides.forEach((slide, i) => {
       slide.hidden = i !== index;
