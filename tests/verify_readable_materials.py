@@ -160,44 +160,61 @@ print("PASS: no-silver-bullet message follows DI and precedes tool selection")
 assert "『Design Patterns』刊行" in next(
     slide for slide in deck_slides("chapter4") if "<h1>歴史の一場面</h1>" in slide
 )
-assert sum(int(value) for slide in intro for value in re.findall(r'<aside class="speaker" hidden>(\d+)分：', slide)) + 1 == 20
-assert "約1分" in next(slide for slide in intro if "<h1>歴史の一場面</h1>" in slide)
-assert sum(int(value) for slide in summary for value in re.findall(r'<aside class="speaker" hidden>(\d+)分：', slide)) == 25
-print("PASS: opening question, all five historical callbacks, four mappings, climax and deferred details; 20/25 minute plans")
+print("PASS: opening question, all five historical callbacks, four mappings, climax and deferred details")
 
 assert 'src="./overengineering.jpg"' in summary[8]
 assert (ROOT / "presentations" / "summary" / "overengineering.jpg").read_bytes().startswith(bytes.fromhex("ffd8ff"))
 assert 'alt="道具は、使いどころが大事。' in summary[8]
 print("PASS: approved illustration on summary slide 9")
 
-# Every scheduled slide has a single time allocation, including history.
-# Appendix and self-study slides are not separately timed.
+# Lecture timing belongs to activity blocks, not individual pages.
 lecture_decks = ("chapter0", "chapter1", "chapter2", "chapter3", "chapter4", "summary")
 lecture_labels = ("導入・第0章", "第1章", "第2章", "第3章", "第4章", "まとめ・種明かし・質疑")
 lecture_counts = (9, 9, 8, 8, 8, 10)
-lecture_totals = (20, 15, 20, 30, 40, 25)
-plan_path = ROOT.parents[1] / "docs" / "oop_rpg_workshop_plan.md"
-plan = plan_path.read_text(encoding="utf-8")
+plan = (ROOT.parents[1] / "docs" / "oop_rpg_workshop_plan.md").read_text(encoding="utf-8")
 plan_table = plan.split("<!-- lecture-timing:start -->", 1)[1].split("<!-- lecture-timing:end -->", 1)[0]
-planned_rows = re.findall(r"^\| ([^|]+) \| (\d+) \| [^|]+ \| (\d+) \|$", plan_table, re.MULTILINE)
+planned_rows = re.findall(r"^\| ([^|]+) \| (\d+(?:〜\d+)?) \| [^|]+ \| (\d+) \| [^|]+ \|$", plan_table, re.MULTILINE)
+chapter_table = plan.split("## 現行時間計画\n", 1)[1].split("### 現行の進行枠別時間配分", 1)[0]
+planned_totals = re.findall(r"^\| ([^|]+) \| (\d+)分 \| (\d+)〜(\d+) \|$", chapter_table, re.MULTILINE)
 actual_rows = []
 actual_totals = []
-for deck, label, count, expected in zip(lecture_decks, lecture_labels, lecture_counts, lecture_totals):
-    minutes = []
+covered = 0
+exercise_minutes = 0
+for deck, label, count in zip(lecture_decks, lecture_labels, lecture_counts):
+    next_start = 1
+    active_end = 0
+    active_minutes = 0
+    total = 0
     for index, slide in enumerate(deck_slides(deck), start=1):
         notes = re.findall(r'<aside class="speaker"[^>]*>([\s\S]*?)</aside>', slide)
         if index > count:
             assert not notes, f"{deck} slide {index}: unexpected scheduled appendix"
             continue
         assert len(notes) == 1, f"{deck} slide {index}: speaker note count"
-        timing = re.findall(r"(?:^|約)(\d+)分(?:：|。)", notes[0])
-        assert len(timing) == 1, f"{deck} slide {index}: ambiguous or missing minutes"
-        value = int(timing[0])
-        assert value > 0, f"{deck} slide {index}: nonpositive allocation"
-        minutes.append(value)
-        actual_rows.append((label, str(index), str(value)))
-    assert len(minutes) == count and sum(minutes) == expected, f"{deck}: {minutes} != {expected} minutes"
-    actual_totals.append(sum(minutes))
-assert planned_rows == actual_rows, "plan table and speaker notes disagree"
-assert sum(actual_totals) == 150, actual_totals
-print(f"PASS: {sum(lecture_counts)} scheduled slides, {actual_totals}, exactly 150 minutes; plan matches notes")
+        assert not re.search(r"(?:^|約)\d+分(?:：|。)", notes[0]), f"{deck} slide {index}: obsolete page timing"
+        block = re.match(r"進行枠（(\d+)(?:〜(\d+))?ページ・(\d+)分）：", notes[0])
+        if block:
+            first = int(block[1])
+            last = int(block[2] or block[1])
+            active_minutes = int(block[3])
+            assert index == first == next_start and first <= last <= count, f"{deck} slide {index}: block gap/overlap"
+            assert active_minutes > 0, f"{deck} slide {index}: nonpositive allocation"
+            active_end = last
+            next_start = last + 1
+            actual_rows.append((label, block[1] + ("〜" + block[2] if block[2] else ""), block[3]))
+            total += active_minutes
+        else:
+            assert index <= active_end, f"{deck} slide {index}: no activity block"
+            assert "進行枠（" not in notes[0], f"{deck} slide {index}: malformed block"
+        if 'exercise-start' in slide:
+            assert block and active_end == index, f"{deck} slide {index}: exercise needs its own work block"
+            exercise_minutes += active_minutes
+        covered += 1
+    assert next_start == count + 1, f"{deck}: incomplete activity block coverage"
+    actual_totals.append((label, str(total), str(sum(int(t[1]) for t in actual_totals)), str(sum(int(t[1]) for t in actual_totals) + total)))
+assert planned_rows == actual_rows, "plan table and speaker-note blocks disagree"
+assert planned_totals == actual_totals, "chapter totals and activity blocks disagree"
+assert covered == 52 and int(actual_totals[-1][3]) == 150
+assert len(actual_rows) < covered, "activity blocks must not revert to per-page timing"
+assert exercise_minutes == 57, exercise_minutes
+print(f"PASS: {len(actual_rows)} activity blocks cover {covered} lecture slides, 150 minutes including {exercise_minutes} exercise minutes; plan matches notes")
