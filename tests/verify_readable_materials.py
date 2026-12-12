@@ -179,18 +179,18 @@ lecture_totals = (20, 15, 20, 30, 40, 25)
 plan_path = ROOT.parents[1] / "docs" / "oop_rpg_workshop_plan.md"
 plan = plan_path.read_text(encoding="utf-8")
 plan_table = plan.split("<!-- lecture-timing:start -->", 1)[1].split("<!-- lecture-timing:end -->", 1)[0]
-planned_rows = re.findall(r"^\\| ([^|]+) \\| (\\d+) \\| [^|]+ \\| (\\d+) \\|$", plan_table, re.MULTILINE)
+planned_rows = re.findall(r"^\| ([^|]+) \| (\d+) \| [^|]+ \| (\d+) \|$", plan_table, re.MULTILINE)
 actual_rows = []
 actual_totals = []
 for deck, label, count, expected in zip(lecture_decks, lecture_labels, lecture_counts, lecture_totals):
     minutes = []
     for index, slide in enumerate(deck_slides(deck), start=1):
-        notes = re.findall(r'<aside class="speaker"[^>]*>([\\s\\S]*?)</aside>', slide)
+        notes = re.findall(r'<aside class="speaker"[^>]*>([\s\S]*?)</aside>', slide)
         if index > count:
             assert not notes, f"{deck} slide {index}: unexpected scheduled appendix"
             continue
         assert len(notes) == 1, f"{deck} slide {index}: speaker note count"
-        timing = re.findall(r"(?:^|約)(\\d+)分(?:：|。)", notes[0])
+        timing = re.findall(r"(?:^|約)(\d+)分(?:：|。)", notes[0])
         assert len(timing) == 1, f"{deck} slide {index}: ambiguous or missing minutes"
         value = int(timing[0])
         assert value > 0, f"{deck} slide {index}: nonpositive allocation"
