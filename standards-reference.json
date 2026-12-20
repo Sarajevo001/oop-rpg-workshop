@@ -12,15 +12,15 @@
       "id": "operations",
       "repository": "Sarajevo001/xo-code-busters",
       "path": "standards/operations.md",
-      "version": "1.5.0",
-      "commit": "a9f5f0da90c5dc0f783e2b9e8ca5e90008c2f767"
+      "version": "1.6.0",
+      "commit": "d61c7791cd24c34583fa4d501e1072433f21bc3e"
     },
     {
       "id": "common",
       "repository": "Sarajevo001/xo-code-busters",
       "path": "standards/common.md",
-      "version": "1.11.0",
-      "commit": "d33195ca0d3762879576dee71a0f9658d515c636"
+      "version": "1.16.1",
+      "commit": "2dae9b2bdd5a458e3933ba8e06e977d634c258d9"
     },
     {
       "id": "javascript",
