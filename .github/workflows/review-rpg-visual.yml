@@ -1,0 +1,89 @@
+name: RPG review screenshots (isolated)
+on:
+  push:
+    branches: [review-rpg-20261221-visual]
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '80c16d10db2ec50c1e071d0876740be1d1cf51f6'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install approved pinned browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Render fixed review candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '80c16d10db2ec50c1e071d0876740be1d1cf51f6'
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory src/public >/tmp/rpg-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          mkdir -p review-images
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch();
+            const records = [];
+            try {
+              const decks = {chapter0: 9, chapter1: 14, chapter2: 12, chapter3: 16, chapter4: 13, summary: 11};
+              for (const viewport of [{width: 1280, height: 720}, {width: 393, height: 780}]) {
+                for (const [deck, count] of Object.entries(decks)) {
+                  const page = await browser.newPage({viewport});
+                  await page.goto('http://127.0.0.1:8765/presentations/' + deck + '/index.html', {waitUntil: 'domcontentloaded'});
+                  await page.locator('.slide:visible').waitFor();
+                  assert.equal(await page.locator('.slide').count(), count);
+                  assert.equal(await page.locator('#notes').getAttribute('aria-pressed'), 'true');
+                  for (let i = 1; i <= count; i += 1) {
+                    assert.equal(await page.locator('#count').innerText(), i + ' / ' + count);
+                    const slide = page.locator('.slide:visible');
+                    await slide.evaluate(node => node.scrollTop = 0);
+                    await page.evaluate(async () => {
+                      await document.fonts.ready;
+                      const images = Array.from(document.querySelectorAll('.slide:not([hidden]) img'));
+                      await Promise.race([Promise.allSettled(images.map(img => img.decode())), new Promise(resolve => setTimeout(resolve, 2500))]);
+                    });
+                    const info = await slide.evaluate(node => ({height: node.clientHeight, scrollHeight: node.scrollHeight, images: Array.from(node.querySelectorAll('img')).map(img => ({src: img.getAttribute('src'), loaded: img.complete && img.naturalWidth > 0}))}));
+                    const prefix = viewport.width + '-' + deck + '-' + String(i).padStart(2, '0');
+                    const end = Math.max(0, info.scrollHeight - info.height);
+                    let offsets = [0];
+                    for (let y = Math.max(1, info.height - 70); y < end; y += Math.max(1, info.height - 70)) {
+                      offsets.push(y);
+                    }
+                    if (end > 1) {
+                      offsets.push(end);
+                    }
+                    for (const [n, offset] of offsets.entries()) {
+                      await slide.evaluate((node, y) => node.scrollTop = y, offset);
+                      await page.screenshot({path:'review-images/' + prefix + '-' + String(n).padStart(2,'0') + '.jpg',type:'jpeg',quality:78,animations:'disabled'});
+                    }
+                    records.push({viewport, deck, page: i, scrollOffsets: offsets, ...info});
+                    if (i < count) {
+                      await page.locator('#next').click();
+                    }
+                  }
+                  await page.close();
+                }
+              }
+              assert.equal(records.length, 150);
+              fs.writeFileSync('review-images/manifest.json', JSON.stringify({candidate:'80c16d10db2ec50c1e071d0876740be1d1cf51f6',records},null,2));
+              console.log('CAPTURED', records.length, 'slide renderings');
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
+      - name: Upload isolated visual evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: rpg-review-visual-80c16d10db2e
+          path: review-images/
+          retention-days: 3
