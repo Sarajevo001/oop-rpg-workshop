@@ -99,6 +99,18 @@ def deck_slides(deck):
     document = (ROOT / "presentations" / deck / "index.html").read_text(encoding="utf-8")
     return re.findall(r'<section class="slide[^"]*"[^>]*>[\s\S]*?</section>', document)
 
+# Exercise entry and role labels are deliberate presentation cues.
+for deck in ("chapter1", "chapter2", "chapter3", "chapter4"):
+    slides = deck_slides(deck)
+    exercises = [slide for slide in slides if 'class="slide exercise-slide"' in slide]
+    assert len(exercises) == 2, deck
+    assert sum('class="try-sticker"' in slide for slide in slides) == 2, deck
+    for slide in exercises:
+        assert re.search(r"</h1><div class=\"try-sticker\"[^>]*>LET'S TRY!!</div>", slide), deck
+    for role, label in (("irritation", "イラッとポイント"), ("attention", "注目ポイント")):
+        assert sum(f'class="role-sticker {role}-sticker">{label}</div>' in slide for slide in slides) == 1, deck
+print("PASS: all eight exercises retain LET'S TRY and all eight problem/improvement cues")
+
 def no_early_theory(slide):
     if "<h1>歴史の一場面</h1>" in slide or 'data-reveal-beat="history"' in slide:
         for book_reference in ("Design Patterns", "Design_Patterns", "『デザインパターン』"):
