@@ -192,6 +192,8 @@ actual_rows = []
 actual_totals = []
 covered = 0
 exercise_minutes = 0
+exercise_by_task = {1: 0, 2: 0}
+exercise_counts = {1: 0, 2: 0}
 for deck, label, count in zip(lecture_decks, lecture_labels, lecture_counts):
     next_start = 1
     active_end = 0
@@ -220,7 +222,12 @@ for deck, label, count in zip(lecture_decks, lecture_labels, lecture_counts):
             assert "進行枠（" not in notes[0], f"{deck} slide {index}: malformed block"
         if 'exercise-start' in slide:
             assert block and active_end == index, f"{deck} slide {index}: exercise needs its own work block"
+            task = re.search(r"<h1>課題([12])：", slide)
+            assert task, f"{deck} slide {index}: task number missing"
+            task_number = int(task[1])
             exercise_minutes += active_minutes
+            exercise_by_task[task_number] += active_minutes
+            exercise_counts[task_number] += 1
         covered += 1
     assert next_start == count + 1, f"{deck}: incomplete activity block coverage"
     actual_totals.append((label, str(total), str(sum(int(t[1]) for t in actual_totals)), str(sum(int(t[1]) for t in actual_totals) + total)))
@@ -228,5 +235,8 @@ assert planned_rows == actual_rows, "plan table and speaker-note blocks disagree
 assert planned_totals == actual_totals, "chapter totals and activity blocks disagree"
 assert covered == 61 and int(actual_totals[-1][3]) == 150
 assert len(actual_rows) < covered, "activity blocks must not revert to per-page timing"
-assert exercise_minutes == 57, exercise_minutes
+exercise_plan = re.search(r"\*\*演習枠の合計：(\d+)分（課題1：(\d+)分、課題2：(\d+)分）。\*\*", plan)
+assert exercise_plan, "exercise subtotal missing from canonical plan"
+assert exercise_counts == {1: 4, 2: 4}, exercise_counts
+assert (exercise_minutes, exercise_by_task[1], exercise_by_task[2]) == tuple(map(int, exercise_plan.groups())), "exercise subtotals disagree with canonical plan"
 print(f"PASS: {len(actual_rows)} activity blocks cover {covered} lecture slides, 150 minutes including {exercise_minutes} exercise minutes; plan matches notes")
