@@ -482,6 +482,95 @@ async function checkControlBranches(browser, origin, stage) {
   }
 }
 
+// 完成形ではHPの高い相手を選ぶ。旧段階の最低HP用テストとは分ける。
+async function checkFinalDesign(browser, origin) {
+  const page = await browser.newPage();
+  const errors = [];
+  const reported = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') {
+      reported.push(message.text());
+    }
+  });
+  const next = page.locator('#next-turn');
+  const reset = page.locator('#reset');
+  const select = page.locator('#friend-target');
+  const auto = page.locator('#auto-friend');
+  const log = page.locator('#log');
+  const hp = async () => page.locator('.character p').allTextContents();
+  const initial = ['HP: 40', 'HP: 30', 'HP: 35', 'HP: 30', 'HP: 30', 'HP: 30'];
+  try {
+    for (const automatic of [false, true]) {
+      await page.goto(origin + '/examples/chapter4/solution/demo.html');
+      assert.deepEqual(await hp(), initial);
+      assert.equal(await auto.isChecked(), false);
+      await select.selectOption({ label: '敵スライムA' });
+      await next.click();
+      assert.deepEqual(await hp(), ['HP: 26', 'HP: 30', 'HP: 28', 'HP: 9', 'HP: 30', 'HP: 30']);
+      const first = await log.locator('section').first().innerText();
+      assert.match(first, /敵スライムAの攻撃！ 勇者に7ダメージ/);
+      assert.match(first, /敵スライムBの攻撃！ 勇者に7ダメージ/);
+      assert.match(first, /敵スライムCの攻撃！ 魔法使いに7ダメージ/);
+      await auto.setChecked(automatic);
+      await next.click();
+      const second = await log.locator('section').first().innerText();
+      assert.match(second, /勇者の攻撃！ 敵スライムAに8ダメージ/);
+      if (automatic === true) {
+        assert.match(second, /仲間スライムの攻撃！ 敵スライムBに7ダメージ/);
+        assert.match(second, /魔法使いの魔法！ 敵スライムAに6ダメージ/);
+        assert.deepEqual(await hp(), ['HP: 19', 'HP: 30', 'HP: 21', 'HP: 0', 'HP: 23', 'HP: 30']);
+      } else {
+        assert.match(second, /仲間スライムの攻撃！ 敵スライムAに7ダメージ/);
+        assert.match(second, /魔法使いの魔法！ 敵スライムBに6ダメージ/);
+        assert.deepEqual(await hp(), ['HP: 19', 'HP: 30', 'HP: 21', 'HP: 0', 'HP: 24', 'HP: 30']);
+      }
+      assert.match(second, /敵スライムBの攻撃！ 勇者に7ダメージ/);
+      assert.match(second, /敵スライムCの攻撃！ 魔法使いに7ダメージ/);
+      assert.deepEqual(await select.locator('option').allTextContents(), ['敵スライムB', '敵スライムC']);
+      assert.equal(await select.locator('option:checked').innerText(), '敵スライムB');
+      for (let turn = 2; turn < 12 && await next.isEnabled(); turn++) {
+        await next.click();
+      }
+      assert.equal(await next.isDisabled(), true, 'normal battle ends');
+      assert.match(await log.innerText(), /敵スライムをすべて倒した！|味方が全員倒れた/);
+      const endHp = await hp();
+      const endLog = await log.innerText();
+      // DOM click on a disabled button is a no-op.
+      await next.evaluate(button => button.click());
+      assert.deepEqual(await hp(), endHp);
+      assert.equal(await log.innerText(), endLog);
+      await reset.click();
+      assert.deepEqual(await hp(), initial);
+      assert.equal(await auto.isChecked(), false);
+      assert.equal(await select.locator('option:checked').innerText(), '敵スライムA');
+      assert.equal(await log.locator('section').count(), 0);
+      assert.equal(await next.isEnabled(), true);
+      await next.click();
+      assert.deepEqual(await hp(), ['HP: 26', 'HP: 30', 'HP: 28', 'HP: 9', 'HP: 30', 'HP: 30']);
+    }
+    // 不正な選択値はUIの通常操作では発生しない。異常検出だけを検証する。
+    await reset.click();
+    await select.evaluate(element => {
+      const invalid = document.createElement('option');
+      invalid.value = '9999';
+      element.appendChild(invalid);
+      element.value = '9999';
+    });
+    await next.click();
+    assert.deepEqual(await hp(), initial);
+    assert.equal(await next.isDisabled(), true);
+    assert.match(await log.innerText(), /戦闘を中断しました/);
+    assert.equal(reported.filter(message => message.includes('不正な攻撃対象')).length, 1);
+    await reset.click();
+    assert.equal(await next.isEnabled(), true);
+    assert.deepEqual(await hp(), initial);
+    assert.deepEqual(errors, [], 'uncaught JavaScript errors');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkStarterSelection(browser, origin) {
   const page = await browser.newPage();
   try {
@@ -835,9 +924,10 @@ async function main() {
         await run('behavior unchanged ' + stage, () => compareGameBehavior(browser, origin, stage, baseline));
       }
     }
-    for (const stage of ['chapter3/task2', 'chapter3/solution', 'chapter4/starter', 'chapter4/task1', 'chapter4/task2', 'chapter4/solution']) {
+    for (const stage of ['chapter3/task2', 'chapter3/solution', 'chapter4/starter', 'chapter4/task1', 'chapter4/task2']) {
       await run('explicit control branches ' + stage, () => checkControlBranches(browser, origin, stage));
     }
+    await run('final design real browser tracking, switching, finish, reset, abnormal selection', () => checkFinalDesign(browser, origin));
     await run('chapter3 task1 starter selection contracts', () => checkStarterSelection(browser, origin));
     const chapters = [
       { number: 1, slideCount: 12, tryPages: [3, 5], rolePages: [6, 7], headings: ['どこを修正しましたか？', '改善例：共通化する'] },

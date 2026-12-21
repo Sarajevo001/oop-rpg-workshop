@@ -42,6 +42,29 @@ for (const chapter of ['chapter3', 'chapter4']) {
     const { context, elements } = load(file);
     const run = source => vm.runInContext(source, context);
     assert.equal(run('enemies().length > 0'), true, file);
+    if (chapter === 'chapter4' && stage === 'solution') {
+      assert.doesNotThrow(() => run('validateTarget(getTargets(allies()[0]), enemies()[0])'), file);
+      for (const invalid of ['null', 'allies()[1]', '{team: "enemy", hp: 20}']) {
+        assert.throws(() => run('validateTarget(getTargets(allies()[0]), ' + invalid + ')'), /不正/, file);
+      }
+      assert.equal(run('cpuControl(getTargets(enemies()[0])) === allies()[0]'), true, file);
+      assert.throws(() => run('cpuControl([])'), /攻撃できる相手/, file);
+      const select = elements.get('friend-target');
+      select.appendChild({ value: '9999' });
+      select.value = '9999';
+      assert.throws(() => run('validateTarget(getTargets(allies()[0]), playerControl(getTargets(allies()[0])))'), /不正/, file);
+      select.value = '';
+      assert.throws(() => run('playerControl(getTargets(allies()[0]))'), /選択/, file);
+      run('updateTargetOptions()');
+      assert.equal(run('playerControl(getTargets(allies()[0])) === enemies()[0]'), true, file);
+      run('nextTurn()');
+      assert.equal(run('turnNumber'), 1, file);
+      run('resetGame()');
+      assert.equal(run('turnNumber'), 0, file);
+      cases += 12;
+      console.log('PASS', file);
+      continue;
+    }
     assert.equal(run('validateTarget(allies()[0], enemies(), enemies()[0]) === enemies()[0]'), true, file);
     assert.throws(() => run('validateTarget(allies()[0], enemies(), null)'), /不正/, file);
     assert.throws(() => run('validateTarget(allies()[0], enemies(), allies()[1])'), /不正/, file);

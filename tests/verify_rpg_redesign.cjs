@@ -91,11 +91,11 @@ function load(source) {
       }
     }
   });
-  vm.runInContext(source, context, { filename: 'rpg-final-design-prototype.js' });
+  vm.runInContext(source, context, { filename: 'rpg-redesign-verification.js' });
   return { context, elements, errors };
 }
 
-const complete = fs.readFileSync(path.join(__dirname, 'fixtures', 'rpg-final-design.js'), 'utf8');
+const complete = fs.readFileSync(path.join(__dirname, '../src/public/examples/chapter4/solution/demo.js'), 'utf8');
 function replaceOnce(source, before, after) {
   assert.equal(source.split(before).length, 2, 'reverse-step source changed: ' + before);
   return source.replace(before, after);
@@ -328,4 +328,4 @@ check('戦闘終了後は進まず、通常操作で決着する', () => {
   assert.equal(g.run('turnNumber'), turn);
   assert.equal(g.hp(), hp);
 });
-console.log('PASS 7 design verification groups (simulated DOM; not public teaching materials)');
+console.log('PASS 7 design verification groups (actual final source and simulated intermediate stages; simulated DOM)');
