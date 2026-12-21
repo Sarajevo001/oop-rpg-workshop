@@ -14,7 +14,7 @@ class Hero {
 class Wizard {
   constructor(name) {
     this.name = name;
-    this.hp = 25;
+    this.hp = 35;
     this.sprite = '🧙';
     this.team = 'friend';
   }
@@ -31,16 +31,7 @@ class Slime {
     this.sprite = sprite;
     this.team = team;
   }
-  canAttack(target) {
-    if (this.team !== target.team) {
-      return true;
-    }
-    return false;
-  }
   attack(target) {
-    if (this.canAttack(target) === false) {
-      return `${this.name}は${target.name}を攻撃できない！`;
-    }
     const damage = 7;
     target.hp = Math.max(0, target.hp - damage);
     return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
@@ -53,7 +44,7 @@ let currentTurnLog = null;
 function log(message) {
   const p = document.createElement('p');
   p.textContent = message;
-  if (currentTurnLog === null || currentTurnLog === undefined) {
+  if (currentTurnLog === null) {
     document.getElementById('log').appendChild(p);
   } else {
     currentTurnLog.appendChild(p);
@@ -76,11 +67,14 @@ function enemies() {
 function allies() {
   return living('friend');
 }
+function canAttack(actor, target) {
+  return actor.hp > 0 && target.hp > 0 && actor.team !== target.team;
+}
+function getTargets(actor) {
+  return characters.filter(target => canAttack(actor, target));
+}
 function render() {
-  let host = document.getElementById('actors');
-  if (host === null || host === undefined) {
-    host = document.querySelector('.battle');
-  }
+  const host = document.getElementById('actors');
   host.replaceChildren();
   for (const character of characters) {
     const card = document.createElement('article');
@@ -120,59 +114,54 @@ function updateTargetOptions() {
   }
   select.disabled = select.options.length === 0;
 }
-function playerControl(actor, targets) {
+function validateTarget(targets, target) {
+  if (targets.includes(target) === false) {
+    throw new Error('操作方法が不正な攻撃対象を返しました');
+  }
+}
+function playerControl(targets) {
   const value = document.getElementById('friend-target').value;
   if (value === '') {
-    return null;
+    throw new Error('攻撃対象が選択されていません');
   }
-  const selected = characters[Number(value)];
-  if (selected === null || selected === undefined) {
-    return null;
-  }
-  if (targets.includes(selected) === true && actor.team !== selected.team) {
-    return selected;
-  }
-  return null;
+  return targets.find(target => String(characters.indexOf(target)) === value);
 }
-function cpuControl(actor, targets) {
-  const selected = targets.filter(c => c.hp > 0 && actor.canAttack(c) === true).sort((a, b) => a.hp - b.hp)[0];
-  if (selected === null || selected === undefined) {
-    return null;
+function cpuControl(targets) {
+  if (targets.length === 0) {
+    throw new Error('攻撃できる相手がいません');
+  }
+  let selected = targets[0];
+  for (const target of targets) {
+    if (target.hp > selected.hp) {
+      selected = target;
+    }
   }
   return selected;
 }
-
 function nextTurn() {
   if (finished === true) {
     return;
   }
   beginTurnLog();
-  // 課題1：味方は画面で選んだ敵を攻撃するように変更しよう。
-  // ヒント：playerControl(actor, enemies()) が攻撃対象を返す。
-  for (const actor of allies()) {
-    const target = enemies()[0]; // TODO: プレイヤー操作に変更
-    if (target === undefined || target === null) {
+  for (const actor of characters) {
+    if (actor.hp <= 0) {
+      continue;
+    }
+    const targets = getTargets(actor);
+    if (targets.length === 0) {
       break;
     }
+    const target = cpuControl(targets);
+    validateTarget(targets, target);
     log(actor.attack(target));
-    // 倒された敵を選択肢から除外し、次の味方の攻撃先を有効に保つ。
     updateTargetOptions();
   }
   if (enemies().length === 0) {
     finished = true;
     log('敵スライムをすべて倒した！');
-  } else {
-    for (const enemy of enemies()) {
-      // 敵のCPU操作は準備済み。ここは変更不要。
-      const target = cpuControl(enemy, allies());
-      if (target !== null && target !== undefined) {
-        log(enemy.attack(target));
-      }
-    }
-    if (allies().length === 0) {
-      finished = true;
-      log('味方が全員倒れた');
-    }
+  } else if (allies().length === 0) {
+    finished = true;
+    log('味方が全員倒れた');
   }
   currentTurnLog = null;
   render();
@@ -180,8 +169,8 @@ function nextTurn() {
 function resetGame() {
   characters = [
     new Hero('勇者'),
-    new Wizard('魔法使い'),
     new Slime('仲間スライム', 'friend', '🟩'),
+    new Wizard('魔法使い'),
     new Slime('敵スライムA', 'enemy', '🟦'),
     new Slime('敵スライムB', 'enemy', '🟦')
   ];
@@ -189,14 +178,21 @@ function resetGame() {
   turnNumber = 0;
   currentTurnLog = null;
   document.getElementById('log').replaceChildren();
-  document.getElementById('auto-friend').checked = false;
+  document.getElementById('friend-target').value = '';
   updateTargetOptions();
   log(`${enemies().length}体の敵スライムが現れた！`);
   render();
 }
-document.getElementById('next-turn').addEventListener('click', nextTurn);
-document.getElementById('reset').addEventListener('click', resetGame);
-document.getElementById('auto-friend').addEventListener('change', () => {
-  render();
+document.getElementById('next-turn').addEventListener('click', () => {
+  try {
+    nextTurn();
+  } catch (error) {
+    currentTurnLog = null;
+    finished = true;
+    log('戦闘を中断しました。「最初から」で再開してください。');
+    console.error(error);
+    render();
+  }
 });
+document.getElementById('reset').addEventListener('click', resetGame);
 resetGame();

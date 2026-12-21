@@ -14,7 +14,7 @@ class Hero {
 class Wizard {
   constructor(name) {
     this.name = name;
-    this.hp = 25;
+    this.hp = 35;
     this.sprite = '🧙';
     this.team = 'friend';
   }
@@ -59,6 +59,21 @@ function log(message) {
     currentTurnLog.appendChild(p);
   }
 }
+function renderAttackChecks() {
+  const host = document.getElementById('attack-check');
+  host.replaceChildren();
+  for (const slime of characters.filter(character => character instanceof Slime)) {
+    for (const target of characters) {
+      const row = document.createElement('li');
+      let result = '不可';
+      if (slime.canAttack(target) === true) {
+        result = '可';
+      }
+      row.textContent = slime.name + ' → ' + target.name + '：' + result;
+      host.appendChild(row);
+    }
+  }
+}
 function beginTurnLog() {
   const section = document.createElement('section');
   const heading = document.createElement('h3');
@@ -77,10 +92,7 @@ function allies() {
   return living('friend');
 }
 function render() {
-  let host = document.getElementById('actors');
-  if (host === null || host === undefined) {
-    host = document.querySelector('.battle');
-  }
+  const host = document.getElementById('actors');
   host.replaceChildren();
   for (const character of characters) {
     const card = document.createElement('article');
@@ -96,6 +108,7 @@ function render() {
     host.appendChild(card);
   }
   document.getElementById('next-turn').disabled = finished;
+  renderAttackChecks();
 }
 function nextTurn() {
   if (finished === true) {
@@ -103,10 +116,11 @@ function nextTurn() {
   }
   beginTurnLog();
   for (const actor of allies()) {
-    const target = enemies()[0];
-    if (target === null || target === undefined) {
+    const targets = enemies();
+    if (targets.length === 0) {
       break;
     }
+    const target = targets[0];
     log(actor.attack(target));
   }
   if (enemies().length === 0) {
@@ -114,10 +128,11 @@ function nextTurn() {
     log('敵スライムをすべて倒した！');
   } else {
     for (const enemy of enemies()) {
-      const target = allies()[0];
-      if (target !== null && target !== undefined) {
-        log(enemy.attack(target));
+      const targets = allies();
+      if (targets.length === 0) {
+        break;
       }
+      log(enemy.attack(targets[0]));
     }
     if (allies().length === 0) {
       finished = true;
@@ -128,7 +143,12 @@ function nextTurn() {
   render();
 }
 function resetGame() {
-  characters = [new Hero('勇者'), new Slime('敵スライム', 'enemy', '🟦'), new Slime('仲間スライム', 'friend', '🟩'), new Wizard('魔法使い')];
+  characters = [
+    new Hero('勇者'),
+    new Slime('仲間スライム', 'friend', '🟩'),
+    new Wizard('魔法使い'),
+    new Slime('敵スライム', 'enemy', '🟦')
+  ];
   finished = false;
   turnNumber = 0;
   currentTurnLog = null;

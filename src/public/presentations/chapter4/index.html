@@ -90,32 +90,29 @@
 <section class="slide" hidden aria-label="スライド3"><div class="kicker">RPG WORKSHOP / 第4章</div><h1>課題1：実装例</h1><div class="feature code" data-code-source="chapter4/task1" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">// コンストラクター内（抜粋）
 this.lockedTarget = null;
 
-chooseTarget(targets) {
-  if (this.lockedTarget === null ||
-      this.lockedTarget.hp &lt;= 0 ||
-      targets.includes(this.lockedTarget) === false) {
-    this.lockedTarget = this.controller(this, targets);
-  }
-  return this.lockedTarget;
-}</div><p class="description">標的が未記憶・戦闘不能・候補外の場合だけ選び直す。それ以外は記憶した標的を返す。Slime自身に記憶を持たせる実装は、この要求では合理的。</p><div class="source-links"><a href="../../examples/chapter4/task1/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/task1/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/task1" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task1/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task1/demo.js">JavaScriptコードを見る ↗</a></div><aside class="speaker" hidden>進行枠（3ページ・3分）：task1のコードと挙動を示す。</aside></section>
+  chooseTarget(targets) {
+    if (targets.includes(this.lockedTarget) === false) {
+      this.lockedTarget = this.controller(targets);
+    }
+    return this.lockedTarget;
+  }</div><p class="description">標的が未記憶・戦闘不能・候補外の場合だけ選び直す。それ以外は記憶した標的を返す。Slime自身に記憶を持たせる実装は、この要求では合理的。</p><div class="source-links"><a href="../../examples/chapter4/task1/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/task1/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/task1" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task1/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task1/demo.js">JavaScriptコードを見る ↗</a></div><aside class="speaker" hidden>進行枠（3ページ・3分）：task1のコードと挙動を示す。</aside></section>
 <section class="slide exercise-slide" aria-label="スライド4" hidden><div class="kicker">RPG WORKSHOP / 第4章</div><h1>課題2：連携攻撃、さらに敵C！</h1><div class="try-sticker" aria-label="ここから実装に挑戦">LET'S TRY!!</div><div class="feature ">敵AとB：同じ標的を共有
-敵C：独立して標的を追跡</div><p class="description">A・Bは連携。Cは独立。状態の共有方法を考えよう。</p><div class="exercise-start"><span class="exercise-start-label">課題2の開始コード（課題1の実装例）</span><a href="../../examples/chapter4/task1/demo.html">改修スタート用コードを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/task1/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/task1" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a></div><aside class="speaker" hidden>進行枠（4ページ・10分）：共有と独立の両方が必要。</aside></section>
+敵C：独立して標的を追跡</div><p class="description">敵Cは追加済みで、最初は3体が別々に記憶する。A・Bだけが同じ標的を共有するように変更しよう。</p><div class="exercise-start"><span class="exercise-start-label">課題2の開始コード（講師準備済み）</span><a href="../../examples/chapter4/task2-starter/demo.html">改修スタート用コードを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/task2-starter/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/task2-starter" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a></div><aside class="speaker" hidden>進行枠（4ページ・10分）：共有と独立の両方が必要。</aside></section>
 <section class="slide" hidden aria-label="スライド5"><div class="kicker">RPG WORKSHOP / 第4章</div><h1>課題2：記憶の持ち主は？</h1><div class="role-sticker irritation-sticker">イラッとポイント</div><div class="feature code" data-code-source="chapter4/task2">// コンストラクター内（抜粋）
 this.lockedTarget = null;
 this.targetLeader = null;
 
 // リセット時（抜粋）
-slimeB.targetLeader = slimeA;</div><div class="feature code" data-code-source="chapter4/task2">chooseTarget(targets) {
-  // 連携する相手の記憶領域を直接参照する、課題用の実装例。
-  let owner = this.targetLeader;
-  if (owner === null || owner === undefined) {
-    owner = this;
-  }
-  if (owner.lockedTarget === null || owner.lockedTarget.hp &lt;= 0 || targets.includes(owner.lockedTarget) === false) {
-    owner.lockedTarget = this.controller(this, targets);
-  }
-  return owner.lockedTarget;
-}</div><p class="description">誰の記憶を使う？ 誰の記憶を書き換える？ 連携攻撃のために、スライム本体が記憶の共有関係まで管理することになった。</p><div class="source-links"><a href="../../examples/chapter4/task2/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/task2/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/task2" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task2/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task2/demo.js">JavaScriptコードを見る ↗</a></div><aside class="speaker" hidden>進行枠（5〜7ページ・14分）：BはAの記憶を読み書きし、AとCは自分の記憶を使う。課題1では合理的だった責務配置が、共有要求で複雑化したことを示す。</aside></section>
+slimeB.targetLeader = slimeA;</div><div class="feature code" data-code-source="chapter4/task2">  chooseTarget(targets) {
+    let owner = this.targetLeader;
+    if (owner === null) {
+      owner = this;
+    }
+    if (targets.includes(owner.lockedTarget) === false) {
+      owner.lockedTarget = this.controller(targets);
+    }
+    return owner.lockedTarget;
+  }</div><p class="description">誰の記憶を使う？ 誰の記憶を書き換える？ 連携攻撃のために、スライム本体が記憶の共有関係まで管理することになった。</p><div class="source-links"><a href="../../examples/chapter4/task2/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/task2/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/task2" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task2/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task2/demo.js">JavaScriptコードを見る ↗</a></div><aside class="speaker" hidden>進行枠（5〜7ページ・14分）：BはAの記憶を読み書きし、AとCは自分の記憶を使う。課題1では合理的だった責務配置が、共有要求で複雑化したことを示す。</aside></section>
 <section class="slide" hidden aria-label="スライド6"><div class="kicker">RPG WORKSHOP / 第4章</div><h1>改善例：状態を持つ部品へ</h1><div class="role-sticker attention-sticker">注目ポイント</div><div class="improvement-panel" data-chapter="4"><div class="improvement-body"><div class="improvement-visual"><svg viewBox="0 0 320 232" role="img" aria-label="敵AとBは同じTrackingControllerを参照し、敵Cは別のインスタンスを参照する。標的の具体例を示す模式図"><rect x="4" y="5" width="100" height="62" rx="8" fill="#263c60" stroke="#64a9ed"/><text x="54" y="30" font-size="21">🟦</text><text x="54" y="52" font-size="13">敵スライムA</text><rect x="110" y="5" width="100" height="62" rx="8" fill="#263c60" stroke="#64a9ed"/><text x="160" y="30" font-size="21">🟦</text><text x="160" y="52" font-size="13">敵スライムB</text><rect x="216" y="5" width="100" height="62" rx="8" fill="#263c60" stroke="#64a9ed"/><text x="266" y="30" font-size="21">🟦</text><text x="266" y="52" font-size="13">敵スライムC</text><path d="M54 67 V81 H106 V110 M160 67 V81 H106 M266 67 V110 M100 103 L106 110 L112 103 M260 103 L266 110 L272 103" stroke="#c4d6ed" stroke-width="2" fill="none"/><rect x="10" y="111" width="192" height="94" rx="8" fill="#82e3e8" fill-opacity=".1" stroke="#82e3e8"/><rect x="215" y="111" width="102" height="94" rx="8" fill="#ffc66a" fill-opacity=".1" stroke="#ffc66a"/><text x="106" y="128" font-size="12" fill="#82e3e8">TrackingController</text><text x="266" y="126" font-size="10" fill="#ffc66a">Tracking</text><text x="266" y="138" font-size="10" fill="#ffc66a">Controller</text><rect x="22" y="144" width="168" height="49" rx="5" fill="#263c60"/><rect x="224" y="144" width="84" height="49" rx="5" fill="#263c60"/><text x="106" y="159" font-size="12" fill="#b9d5f1">lockedTarget</text><text x="106" y="181" font-size="14">🧑‍🦱 勇者</text><text x="266" y="159" font-size="10" fill="#b9d5f1">lockedTarget</text><text x="266" y="181" font-size="13">🧙 魔法使い</text><text x="106" y="224" font-size="14" fill="#82e3e8">同じ記憶を共有</text><text x="266" y="224" font-size="13" fill="#ffc66a">独立した記憶</text></svg><p class="improvement-note">標的の具体例を示した模式図。独立した記憶でも、結果として同じ標的を選ぶことはある。</p></div><div class="improvement-code"><div class="improvement-label">記憶と標的選択を部品に移す（実コード）</div><div class="feature code" data-code-source="chapter4/solution" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">class TrackingController {
   constructor() {
     this.lockedTarget = null;
@@ -138,41 +135,24 @@ new Slime('敵スライムC', 'enemy', '🟦', new TrackingController())</div></
 <section class="slide" hidden aria-label="スライド9"><div class="kicker">RPG WORKSHOP / 第4章</div><h1>参考資料：開始コード → 課題1：変更前後</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実ファイルdemo.jsの差分から抜粋。省略部分はソース全文を参照してください。</p></div></div><div class="reference-code"><h2>変更後</h2><pre tabindex="0" aria-label="ソースコード（横スクロール可能）"><code>    this.lockedTarget = null;
   }
   chooseTarget(targets) {
-    if (this.lockedTarget === null || this.lockedTarget.hp &lt;= 0 || targets.includes(this.lockedTarget) === false) {
-      this.lockedTarget = this.controller(this, targets);
+    if (targets.includes(this.lockedTarget) === false) {
+      this.lockedTarget = this.controller(targets);
     }
     return this.lockedTarget;
   }
-  canAttack(target) {
-    if (this.team !== target.team) {
-      return true;
-    }
-    return false;
-  }
-  attack(target) {
-    if (this.canAttack(target) === false) {
-      return `${this.name}は${target.name}を攻撃できない！`;
 // 以下省略</code></pre></div><p>標的の記憶にはターンをまたぐ状態が必要です。</p><div class="source-links"><a href="../../examples/chapter4/task1/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/task1/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/task1" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task1/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task1/demo.js">JavaScriptコードを見る ↗</a></div></section>
 <section class="slide" hidden aria-label="スライド10"><div class="kicker">RPG WORKSHOP / 第4章</div><h1>参考資料：課題1 → 課題2：変更前後</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実ファイルdemo.jsの差分から抜粋。省略部分はソース全文を参照してください。</p></div></div><div class="reference-code"><h2>変更後</h2><pre tabindex="0" aria-label="ソースコード（横スクロール可能）"><code>    this.targetLeader = null;
   }
   chooseTarget(targets) {
-    // 連携する相手の記憶領域を直接参照する、課題用の実装例。
     let owner = this.targetLeader;
-    if (owner === null || owner === undefined) {
+    if (owner === null) {
       owner = this;
     }
-    if (owner.lockedTarget === null || owner.lockedTarget.hp &lt;= 0 || targets.includes(owner.lockedTarget) === false) {
-      owner.lockedTarget = this.controller(this, targets);
+    if (targets.includes(owner.lockedTarget) === false) {
+      owner.lockedTarget = this.controller(targets);
     }
     return owner.lockedTarget;
   }
-  canAttack(target) {
-    if (this.team !== target.team) {
-      return true;
-    }
-    return false;
-  }
-  attack(target) {
 // 以下省略</code></pre></div><p>Slimeに標的を持たせる方法から共有と独立の追加要求へ進みます。</p><div class="source-links"><a href="../../examples/chapter4/task2/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/task2/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/task2" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task2/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task2/demo.js">JavaScriptコードを見る ↗</a></div></section>
 <section class="slide" hidden aria-label="スライド11"><div class="kicker">RPG WORKSHOP / 第4章</div><h1>参考資料：課題2 → 改善例：変更前後</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実ファイルdemo.jsの差分から抜粋。省略部分はソース全文を参照してください。</p></div></div><div class="reference-code"><h2>変更後</h2><pre tabindex="0" aria-label="ソースコード（横スクロール可能）"><code>class TrackingController {
   constructor() {

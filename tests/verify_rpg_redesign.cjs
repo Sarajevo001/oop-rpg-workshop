@@ -67,7 +67,7 @@ function element(tag = 'div') {
 }
 function load(source) {
   const elements = new Map();
-  for (const id of ['friend-target', 'log', 'actors', 'next-turn', 'reset', 'auto-friend']) {
+  for (const id of ['friend-target', 'log', 'actors', 'next-turn', 'reset', 'auto-friend', 'attack-check']) {
     if (id === 'friend-target') {
       elements.set(id, element('select'));
     } else {
@@ -77,6 +77,12 @@ function load(source) {
   const document = {
     getElementById(id) {
       return elements.get(id) ?? null;
+    },
+    querySelector(selector) {
+      if (selector === '.battle') {
+        return elements.get('actors');
+      }
+      return elements.get(selector.slice(1));
     },
     createElement(tag) {
       return element(tag);
@@ -95,71 +101,16 @@ function load(source) {
   return { context, elements, errors };
 }
 
-const complete = fs.readFileSync(path.join(__dirname, '../src/public/examples/chapter4/solution/demo.js'), 'utf8');
-function replaceOnce(source, before, after) {
-  assert.equal(source.split(before).length, 2, 'reverse-step source changed: ' + before);
-  return source.replace(before, after);
+function stage(name) {
+  return fs.readFileSync(path.join(__dirname, '../src/public/examples', name, 'demo.js'), 'utf8');
 }
-
-// Design-only derivations: remove later features from the completed candidate.
-// The public teaching stages are not replaced by these temporary variants.
-const branch = `    let target;
-    // この教材では味方には関数を、追跡する敵にはインスタンスを渡す。
-    if (actor.team === 'friend') {
-      target = actor.controller(targets);
-    } else {
-      target = actor.controller.choose(targets);
-    }`;
-const trackingClass = complete.slice(complete.indexOf('class TrackingController'), complete.indexOf('function nextTurn()'));
-const cLine = ",\n    new Slime('敵スライムC', 'enemy', '🟦', new TrackingController())";
-const aLine = "new Slime('敵スライムA', 'enemy', '🟦', sharedController)";
-const bLine = "new Slime('敵スライムB', 'enemy', '🟦', sharedController)";
-function removeTracking(source) {
-  source = replaceOnce(source, trackingClass, '');
-  source = replaceOnce(source, '  const sharedController = new TrackingController();\n', '');
-  source = replaceOnce(source, aLine, aLine.replace('sharedController', 'cpuControl'));
-  source = replaceOnce(source, bLine, bLine.replace('sharedController', 'cpuControl'));
-  return source;
-}
-const stateless = replaceOnce(removeTracking(replaceOnce(complete, cLine, '')), branch,
-  '    const target = actor.controller(targets);');
-const individualChoose = `  chooseTarget(targets) {
-    if (targets.includes(this.lockedTarget) === false) {
-      this.lockedTarget = this.controller(targets);
-    }
-    return this.lockedTarget;
-  }
-`;
-function individual(source) {
-  source = replaceOnce(source, '    this.team = team;\n  }\n  attack(target)', '    this.team = team;\n    this.lockedTarget = null;\n  }\n' + individualChoose + '  attack(target)');
-  return source;
-}
-let ownMemory = replaceOnce(stateless, '    const target = actor.controller(targets);', branch
-  .replace('actor.controller.choose(targets)', 'actor.chooseTarget(targets)')
-  .replace('この教材では味方には関数を、追跡する敵にはインスタンスを渡す。', 'この段階では敵スライム自身が記憶を持つ。'));
-ownMemory = individual(ownMemory);
-let leader = replaceOnce(ownMemory, individualChoose, `  chooseTarget(targets) {
-    let owner = this.targetLeader;
-    if (owner === null) {
-      owner = this;
-    }
-    if (targets.includes(owner.lockedTarget) === false) {
-      owner.lockedTarget = this.controller(targets);
-    }
-    return owner.lockedTarget;
-  }
-`);
-leader = replaceOnce(leader, '    this.lockedTarget = null;\n', '    this.lockedTarget = null;\n    this.targetLeader = null;\n');
-leader = replaceOnce(leader, "new Slime('敵スライムB', 'enemy', '🟦', cpuControl)", "new Slime('敵スライムB', 'enemy', '🟦', cpuControl),\n    new Slime('敵スライムC', 'enemy', '🟦', cpuControl)");
-leader = replaceOnce(leader, '  ];\n  finished = false;', '  ];\n  characters[4].targetLeader = characters[3];\n  finished = false;');
-const task1Start = replaceOnce(stateless, '    const target = actor.controller(targets);', '    const target = cpuControl(targets);');
-const task1Answer = replaceOnce(stateless, '    const target = actor.controller(targets);', `    let target;
-    if (actor.team === 'friend') {
-      target = playerControl(targets);
-    } else {
-      target = cpuControl(targets);
-    }`);
-const task2Answer = replaceOnce(task1Answer, "actor.team === 'friend'", "actor.team === 'friend' && (actor !== friendlySlime || document.getElementById('auto-friend').checked === false)");
+const complete = stage('chapter4/solution');
+const stateless = stage('chapter3/solution');
+const ownMemory = stage('chapter4/task1');
+const leader = stage('chapter4/task2');
+const task1Start = stage('chapter3/task1-starter');
+const task1Answer = stage('chapter3/task1');
+const task2Answer = stage('chapter3/task2');
 
 function game(source) {
   const g = load(source);
@@ -173,7 +124,9 @@ function game(source) {
   function auto(on) {
     const el = g.elements.get('auto-friend');
     el.checked = on;
-    el.listeners.change();
+    if (el.listeners.change !== undefined) {
+      el.listeners.change();
+    }
   }
   function next() {
     g.elements.get('next-turn').listeners.click();
@@ -328,4 +281,78 @@ check('戦闘終了後は進まず、通常操作で決着する', () => {
   assert.equal(g.run('turnNumber'), turn);
   assert.equal(g.hp(), hp);
 });
-console.log('PASS 7 design verification groups (actual final source and simulated intermediate stages; simulated DOM)');
+check('第1章：コピー方式の攻撃力2か所から共通化後1か所へ。両者の通常戦闘結果が同じ', () => {
+  const starter = game(stage('chapter1/starter'));
+  assert.equal(starter.run("enemySlime.sprite === '🟦'"), true);
+  assert.match(starter.next()[0], /勇者の攻撃/);
+  const first = game(stage('chapter1/task1'));
+  assert.equal(first.run('friendlySlime.hp'), 30);
+  assert.equal(first.run("friendlySlime.sprite === '🟩'"), true);
+  assert.equal(first.run('friendlySlime instanceof FriendlySlime'), true);
+  assert.match(first.next()[1], /仲間スライムの攻撃！ 敵スライムに5ダメージ/);
+  assert.equal((stage('chapter1/task2').match(/const damage = 7;/g) || []).length, 2);
+  assert.equal((stage('chapter1/solution').match(/const damage = 7;/g) || []).length, 1);
+  const copied = game(stage('chapter1/task2'));
+  const shared = game(stage('chapter1/solution'));
+  for (let turn = 0; turn < 10 && copied.run('finished') === false; turn++) {
+    assert.deepEqual(copied.next(), shared.next());
+    const hp = 'JSON.stringify([hero.hp, friendlySlime.hp, enemySlime.hp])';
+    assert.equal(copied.run(hp), shared.run(hp));
+  }
+  assert.equal(copied.run('finished'), true);
+  assert.equal(shared.run('finished'), true);
+});
+check('第2章：課題1の種類判定と追加された魔法使い、課題2の攻撃許可表と改善後の同値性', () => {
+  const first = game(stage('chapter2/task1'));
+  assert.equal(first.run('enemySlime.canAttack(hero)'), true);
+  assert.equal(first.run('friendlySlime.canAttack(enemySlime)'), false);
+  first.next();
+  assert.equal(first.run('enemySlime.hp'), 22);
+  const prepared = game(stage('chapter2/task2-starter'));
+  assert.equal(prepared.run('wizard.hp'), 35);
+  assert.equal(prepared.run('enemySlime.canAttack(wizard)'), false);
+  assert.equal(prepared.run('friendlySlime.canAttack(enemySlime)'), false);
+  const old = game(stage('chapter2/task2'));
+  const better = game(stage('chapter2/solution'));
+  const checks = [
+    '敵スライム → 勇者：可',
+    '敵スライム → 魔法使い：可',
+    '敵スライム → 仲間スライム：可',
+    '敵スライム → 敵スライム：不可',
+    '仲間スライム → 勇者：不可',
+    '仲間スライム → 魔法使い：不可',
+    '仲間スライム → 仲間スライム：不可',
+    '仲間スライム → 敵スライム：可'
+  ].sort();
+  for (const version of [old, better]) {
+    assert.deepEqual(version.g.elements.get('attack-check').children.map(row => row.textContent).sort(), checks);
+  }
+  for (let turn = 0; turn < 10 && old.run('finished') === false; turn++) {
+    assert.deepEqual(old.next(), better.next());
+    assert.equal(old.run('JSON.stringify([hero.hp, friendlySlime.hp, wizard.hp, enemySlime.hp])'), better.run('JSON.stringify(characters.map(actor => actor.hp))'));
+  }
+  assert.equal(old.run('finished'), true);
+  assert.equal(better.run('finished'), true);
+});
+check('第3章：チェック欄を課題2で初開示し、準備版ではチェックしても行動は変わらない', () => {
+  for (const stage of ['task1-starter', 'task1']) {
+    const markup = fs.readFileSync(path.join(__dirname, '../src/public/examples/chapter3', stage, 'demo.html'), 'utf8');
+    assert.equal(markup.includes('id="auto-friend"'), false);
+  }
+  const prepared = game(stage('chapter3/task2-starter'));
+  assert.equal(prepared.run('typeof characters[0].controller'), 'undefined');
+  prepared.next();
+  prepared.auto(true);
+  assert.match(prepared.next()[1], /仲間スライムの攻撃！ 敵スライムA/);
+});
+check('第4章：課題2開始版ではCを用意するが、3体は独立して記憶する', () => {
+  const prepared = game(stage('chapter4/task2-starter'));
+  assert.equal(prepared.run('characters.length'), 6);
+  const log = prepared.next();
+  assert.match(log[3], /敵スライムAの攻撃！ 勇者/);
+  assert.match(log[4], /敵スライムBの攻撃！ 魔法使い/);
+  assert.match(log[5], /敵スライムCの攻撃！ 勇者/);
+  assert.equal(prepared.run('characters[3].targetLeader'), undefined);
+  assert.equal(prepared.run('characters[3].lockedTarget !== characters[4].lockedTarget'), true);
+});
+console.log('PASS 11 design verification groups (actual teaching stages; simulated DOM)');

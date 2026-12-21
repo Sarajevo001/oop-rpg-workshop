@@ -15,15 +15,18 @@ STAGES = (
     "chapter1/solution",
     "chapter2/starter",
     "chapter2/task1",
+    "chapter2/task2-starter",
     "chapter2/task2",
     "chapter2/solution",
     "chapter3/starter",
     "chapter3/task1-starter",
     "chapter3/task1",
+    "chapter3/task2-starter",
     "chapter3/task2",
     "chapter3/solution",
     "chapter4/starter",
     "chapter4/task1",
+    "chapter4/task2-starter",
     "chapter4/task2",
     "chapter4/solution",
 )
@@ -111,7 +114,7 @@ def main() -> int:
         for failure in failures:
             print("FAIL:", failure)
         return 1
-    print("PASS: 18 stages, 72 shared files, 18 legacy redirects, no duplicate JS, download allowlist and material links")
+    print("PASS: 21 stages, 84 shared files, 21 legacy redirects, no duplicate JS, download allowlist and material links")
     return 0
 
 

@@ -136,7 +136,7 @@ friendlySlime = new Slime('仲間スライム', '🟩');</div></div></div><div c
   }
 }
 class Slime {
-  constructor(name, sprite) {
+  constructor(name) {
 // 以下省略</code></pre></div><p>比較の観点：仲間スライムを追加する最初の要求には、既存のスライム処理を参考にする方法があります。</p><div class="source-links"><a href="../../examples/chapter1/task1/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter1/task1/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter1/task1" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter1/task1/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter1/task1/demo.js" target="_blank" rel="noopener">JavaScriptコードを見る ↗</a></div></section>
 <section class="slide" hidden aria-label="スライド9"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>参考資料：課題1 → 課題2：変更前後の比較</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実際の <code>demo.js</code> の変更部分を抜粋しています。省略部分もあるため、必ずソース全文と照合してください。</p></div></div><div class="reference-code"><h2>変更後：課題2</h2><pre tabindex="0" aria-label="ソースコード（横スクロール可能）"><code>    const damage = 7;
     target.hp = Math.max(0, target.hp - damage);

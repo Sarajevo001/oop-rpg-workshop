@@ -11,10 +11,10 @@ class Hero {
   }
 }
 class Slime {
-  constructor(name, sprite) {
+  constructor(name) {
     this.name = name;
     this.hp = 30;
-    this.sprite = sprite;
+    this.sprite = '🟦';
   }
   attack(target) {
     const damage = 7;
@@ -52,7 +52,7 @@ function showMessage(message) {
 function render() {
   const host = document.querySelector('.battle');
   host.replaceChildren();
-  for (const actor of[hero, enemySlime, friendlySlime]) {
+  for (const actor of [hero, enemySlime, friendlySlime]) {
     const card = document.createElement('section');
     card.className = 'character';
     const sprite = document.createElement('div');
@@ -99,7 +99,7 @@ function nextTurn() {
 }
 function resetGame() {
   hero = new Hero('勇者');
-  enemySlime = new Slime('敵スライム', '🟦');
+  enemySlime = new Slime('敵スライム');
   friendlySlime = new FriendlySlime('仲間スライム');
   finished = false;
   turnNumber = 0;

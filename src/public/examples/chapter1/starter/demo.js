@@ -1,4 +1,3 @@
-// 第1章の初期コード。team・操作関数・DIはまだ登場しません。
 class Hero {
   constructor(name) {
     this.name = name;
@@ -12,10 +11,10 @@ class Hero {
   }
 }
 class Slime {
-  constructor(name, sprite) {
+  constructor(name) {
     this.name = name;
     this.hp = 30;
-    this.sprite = sprite;
+    this.sprite = '🟦';
   }
   attack(target) {
     const damage = 5;
@@ -40,7 +39,7 @@ function showMessage(message) {
 function render() {
   const host = document.querySelector('.battle');
   host.replaceChildren();
-  for (const actor of[hero, enemySlime]) {
+  for (const actor of [hero, enemySlime]) {
     const card = document.createElement('section');
     card.className = 'character';
     const sprite = document.createElement('div');
@@ -85,7 +84,7 @@ function nextTurn() {
 }
 function resetGame() {
   hero = new Hero('勇者');
-  enemySlime = new Slime('敵スライム', '🟦');
+  enemySlime = new Slime('敵スライム');
   finished = false;
   turnNumber = 0;
   currentTurnLog = null;

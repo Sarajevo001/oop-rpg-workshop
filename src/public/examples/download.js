@@ -12,15 +12,18 @@ const supportedStages = [
   'chapter1/solution',
   'chapter2/starter',
   'chapter2/task1',
+  'chapter2/task2-starter',
   'chapter2/task2',
   'chapter2/solution',
   'chapter3/starter',
   'chapter3/task1-starter',
   'chapter3/task1',
+  'chapter3/task2-starter',
   'chapter3/task2',
   'chapter3/solution',
   'chapter4/starter',
   'chapter4/task1',
+  'chapter4/task2-starter',
   'chapter4/task2',
   'chapter4/solution'
 ];

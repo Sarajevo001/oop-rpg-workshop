@@ -13,7 +13,7 @@ class Hero {
 class Wizard {
   constructor(name) {
     this.name = name;
-    this.hp = 25;
+    this.hp = 35;
     this.sprite = '🧙';
   }
   attack(target) {
@@ -37,6 +37,9 @@ class Slime {
       return false;
     }
     if (this === enemySlime) {
+      if (target === friendlySlime) {
+        return true;
+      }
       if (target instanceof Hero) {
         return true;
       }
@@ -75,7 +78,7 @@ function showMessage(message) {
 function render() {
   const host = document.querySelector('.battle');
   host.replaceChildren();
-  for (const actor of[hero, enemySlime, friendlySlime, wizard]) {
+  for (const actor of [hero, enemySlime, friendlySlime, wizard]) {
     const card = document.createElement('section');
     card.className = 'character';
     const sprite = document.createElement('div');
@@ -90,6 +93,22 @@ function render() {
     host.appendChild(card);
   }
   document.querySelector('#next-turn').disabled = finished;
+  renderAttackChecks();
+}
+function renderAttackChecks() {
+  const host = document.getElementById('attack-check');
+  host.replaceChildren();
+  for (const slime of [enemySlime, friendlySlime]) {
+    for (const target of [hero, enemySlime, friendlySlime, wizard]) {
+      const row = document.createElement('li');
+      let result = '不可';
+      if (slime.canAttack(target) === true) {
+        result = '可';
+      }
+      row.textContent = slime.name + ' → ' + target.name + '：' + result;
+      host.appendChild(row);
+    }
+  }
 }
 function beginTurnLog() {
   const section = document.createElement('section');

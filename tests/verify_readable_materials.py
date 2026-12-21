@@ -22,7 +22,7 @@ for file in sorted((ROOT / "examples").glob("*/*/demo.js")):
     assert "?" not in tokens, f"{stage}: unexpected conditional shorthand"
     assert not re.search(r"\$\s*\(|\b(?:const|let|function)\s+\$(?=\s|=|\()", tokens), stage
 
-assert len(sources) == 18, "stage count"
+assert len(sources) == 21, "stage count"
 def normalize(text):
     return re.sub(r"\s+", " ", text).strip()
 
@@ -48,7 +48,7 @@ for deck in ("chapter0", "chapter1", "chapter2", "chapter3", "chapter4", "summar
         assert "$('auto-friend')" not in slide, deck
 assert appendix_count == 13, appendix_count
 assert excerpt_count >= 13, excerpt_count
-print(f"PASS: 18 readable sources, {excerpt_count} marked main excerpts, {appendix_count} contiguous appendix excerpts")
+print(f"PASS: 21 readable sources, {excerpt_count} marked main excerpts, {appendix_count} contiguous appendix excerpts")
 
 # The chapter 4 problem and solution must expose the actual complete methods.
 chapter4 = (ROOT / "presentations" / "chapter4" / "index.html").read_text(encoding="utf-8")
@@ -73,7 +73,7 @@ for deck, patterns in (
         r"    if \(this\.canAttack\(target\) === false\) \{[\s\S]*?\n    \}",
     )),
     ("chapter3", (
-        r"  if \(friend\.hp > 0 && enemies\(\)\.length > 0\) \{[\s\S]*?\n  \}",
+        r"    let target;\n    if \(actor\.team === \'friend\'\) \{[\s\S]*?\n    validateTarget\(targets, target\);\n    log\(actor\.attack\(target\)\);",
     )),
     ("chapter4", (
         r"    this\.lockedTarget = null;",

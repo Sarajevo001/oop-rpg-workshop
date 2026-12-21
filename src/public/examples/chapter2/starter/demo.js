@@ -40,7 +40,7 @@ function showMessage(message) {
 function render() {
   const host = document.querySelector('.battle');
   host.replaceChildren();
-  for (const actor of[hero, enemySlime, friendlySlime]) {
+  for (const actor of [hero, enemySlime, friendlySlime]) {
     const card = document.createElement('section');
     card.className = 'character';
     const sprite = document.createElement('div');
