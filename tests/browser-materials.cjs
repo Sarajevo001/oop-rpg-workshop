@@ -277,7 +277,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
         assert.notEqual(slideBounds, null);
         assert.ok(bounds.x >= slideBounds.x && bounds.x + bounds.width <= slideBounds.x + slideBounds.width, 'sticker horizontal bounds');
         assert.ok(bounds.y >= slideBounds.y && bounds.y + bounds.height <= slideBounds.y + slideBounds.height, 'sticker vertical bounds');
-        if (chapter.number === 3 && index === 2) {
+        if (chapter.number === 3 && index === chapter.tryPages[0]) {
           const primary = current.locator('.exercise-start a');
           const reference = current.locator('.source-links a');
           const stage = 'chapter3/task1-starter';
@@ -796,13 +796,34 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
         const response = await page.request.get(origin + '/examples/chapter0/demo/demo.html');
         assert.equal(response.status(), 200);
       }
+      const learning = current.locator('.learning-grid, .learning-panel, .learning-table, .learning-steps');
+      if (await learning.count() > 0) {
+        const learningLayout = await current.evaluate(slide => {
+          const slideBox = slide.getBoundingClientRect();
+          const panels = Array.from(slide.querySelectorAll('.learning-grid, .learning-panel, .learning-table, .learning-steps'));
+          const fits = panels.every(panel => {
+            const box = panel.getBoundingClientRect();
+            return box.width > 0 && box.height > 0 &&
+              box.left >= slideBox.left - 1 && box.right <= slideBox.right + 1 &&
+              panel.scrollWidth <= panel.clientWidth + 1;
+          });
+          const reachable = panels.every(panel => {
+            const bottom = panel.getBoundingClientRect().bottom - slideBox.top + slide.scrollTop;
+            return bottom <= slide.scrollHeight + 1;
+          });
+          return { fits, reachable, slideFits: slide.scrollWidth <= slide.clientWidth + 1 };
+        });
+        assert.deepEqual(learningLayout, { fits: true, reachable: true, slideFits: true },
+          deck + ' slide ' + index + ' learning content layout');
+        console.log('LEARNING_LAYOUT', deck, viewport.width, viewport.height, index);
+      }
       const linkOrder = await current.evaluate(slide => {
         const groups = Array.from(slide.querySelectorAll('.exercise-start, .source-links'));
         if (groups.length === 0) {
           return { valid: true, ranks: [] };
         }
         const content = Array.from(slide.children).filter(element =>
-          element.matches('.feature, .description, .detail, .talk-prompt, .improvement-panel, .reference-code'));
+          element.matches('.feature, .description, .detail, .talk-prompt, .improvement-panel, .reference-code, .learning-grid, .learning-table, .learning-steps'));
         const valid = content.every(element => groups.every(group =>
           (element.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0));
         const ranks = groups.flatMap(group => Array.from(group.querySelectorAll('a'), link => {
@@ -1024,10 +1045,10 @@ async function main() {
     await run('chapter3 task1 starter selection contracts', () => checkStarterSelection(browser, origin));
     await run('prepared stages and learning differences', () => checkPreparedStages(browser, origin));
     const chapters = [
-      { number: 1, slideCount: 12, tryPages: [3, 5], rolePages: [6, 7], headings: ['どこを修正しましたか？', '改善例：共通化する'] },
-      { number: 2, slideCount: 11, tryPages: [2, 4], rolePages: [5, 6], headings: ['課題2：条件が増えていく', '改善例：所属を持たせる'] },
-      { number: 3, slideCount: 12, tryPages: [2, 4], rolePages: [5, 6], headings: ['課題2：分岐が増える', '改善例：関数を渡す'] },
-      { number: 4, slideCount: 11, tryPages: [2, 4], rolePages: [5, 6], headings: ['課題2：記憶の持ち主は？', '改善例：状態を持つ部品へ'] }
+      { number: 1, slideCount: 14, tryPages: [5, 7], rolePages: [8, 9], headings: ['どこを修正しましたか？', '改善例：共通化する'] },
+      { number: 2, slideCount: 12, tryPages: [3, 5], rolePages: [6, 7], headings: ['課題2：条件が増えていく', '改善例：所属を持たせる'] },
+      { number: 3, slideCount: 16, tryPages: [6, 8], rolePages: [9, 10], headings: ['課題2：分岐が増える', '改善例：関数を渡す'] },
+      { number: 4, slideCount: 13, tryPages: [4, 6], rolePages: [7, 8], headings: ['課題2：記憶の持ち主は？', '改善例：状態を持つ部品へ'] }
     ];
     for (const deck of ['chapter0', 'chapter1', 'chapter2', 'chapter3', 'chapter4', 'summary']) {
       for (const viewport of [{ width: 1280, height: 720 }, { width: 393, height: 780 }]) {

@@ -170,7 +170,7 @@ print("PASS: approved illustration on summary slide 9")
 # Lecture timing belongs to activity blocks, not individual pages.
 lecture_decks = ("chapter0", "chapter1", "chapter2", "chapter3", "chapter4", "summary")
 lecture_labels = ("導入・第0章", "第1章", "第2章", "第3章", "第4章", "まとめ・種明かし・質疑")
-lecture_counts = (9, 9, 8, 8, 8, 10)
+lecture_counts = (9, 11, 9, 12, 10, 10)
 plan = (ROOT.parents[1] / "docs" / "oop_rpg_workshop_plan.md").read_text(encoding="utf-8")
 plan_table = plan.split("<!-- lecture-timing:start -->", 1)[1].split("<!-- lecture-timing:end -->", 1)[0]
 planned_rows = re.findall(r"^\| ([^|]+) \| (\d+(?:〜\d+)?) \| [^|]+ \| (\d+) \| [^|]+ \|$", plan_table, re.MULTILINE)
@@ -214,7 +214,7 @@ for deck, label, count in zip(lecture_decks, lecture_labels, lecture_counts):
     actual_totals.append((label, str(total), str(sum(int(t[1]) for t in actual_totals)), str(sum(int(t[1]) for t in actual_totals) + total)))
 assert planned_rows == actual_rows, "plan table and speaker-note blocks disagree"
 assert planned_totals == actual_totals, "chapter totals and activity blocks disagree"
-assert covered == 52 and int(actual_totals[-1][3]) == 150
+assert covered == 61 and int(actual_totals[-1][3]) == 150
 assert len(actual_rows) < covered, "activity blocks must not revert to per-page timing"
 assert exercise_minutes == 57, exercise_minutes
 print(f"PASS: {len(actual_rows)} activity blocks cover {covered} lecture slides, 150 minutes including {exercise_minutes} exercise minutes; plan matches notes")
