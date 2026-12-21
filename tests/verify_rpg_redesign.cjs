@@ -118,7 +118,7 @@ function game(source) {
   function select(name) {
     const el = g.elements.get('friend-target');
     const option = el.options.find(option => option.textContent === name);
-    assert.ok(option, 'missing live target: ' + name);
+    assert.notEqual(option, undefined, 'missing live target: ' + name);
     el.value = option.value;
   }
   function auto(on) {
@@ -290,8 +290,12 @@ check('第1章：コピー方式の攻撃力2か所から共通化後1か所へ�
   assert.equal(first.run("friendlySlime.sprite === '🟩'"), true);
   assert.equal(first.run('friendlySlime instanceof FriendlySlime'), true);
   assert.match(first.next()[1], /仲間スライムの攻撃！ 敵スライムに5ダメージ/);
-  assert.equal((stage('chapter1/task2').match(/const damage = 7;/g) || []).length, 2);
-  assert.equal((stage('chapter1/solution').match(/const damage = 7;/g) || []).length, 1);
+  const copiedDamageDefinitions = stage('chapter1/task2').match(/const damage = 7;/g);
+  const sharedDamageDefinitions = stage('chapter1/solution').match(/const damage = 7;/g);
+  assert.notEqual(copiedDamageDefinitions, null);
+  assert.notEqual(sharedDamageDefinitions, null);
+  assert.equal(copiedDamageDefinitions.length, 2);
+  assert.equal(sharedDamageDefinitions.length, 1);
   const copied = game(stage('chapter1/task2'));
   const shared = game(stage('chapter1/solution'));
   for (let turn = 0; turn < 10 && copied.run('finished') === false; turn++) {

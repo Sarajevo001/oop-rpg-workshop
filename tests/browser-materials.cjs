@@ -545,7 +545,7 @@ async function checkFinalDesign(browser, origin) {
       assert.match(second, /敵スライムCの攻撃！ 魔法使いに7ダメージ/);
       assert.deepEqual(await select.locator('option').allTextContents(), ['敵スライムB', '敵スライムC']);
       assert.equal(await select.locator('option:checked').innerText(), '敵スライムB');
-      for (let turn = 2; turn < 12 && await next.isEnabled(); turn++) {
+      for (let turn = 2; turn < 12 && await next.isEnabled() === true; turn++) {
         await next.click();
       }
       assert.equal(await next.isDisabled(), true, 'normal battle ends');
