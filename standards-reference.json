@@ -19,8 +19,8 @@
       "id": "common",
       "repository": "Sarajevo001/xo-code-busters",
       "path": "standards/common.md",
-      "version": "1.16.1",
-      "commit": "2dae9b2bdd5a458e3933ba8e06e977d634c258d9"
+      "version": "1.17.0",
+      "commit": "ec26026795debabe2f1ddd13207cc4e453d2fd9d"
     },
     {
       "id": "javascript",
