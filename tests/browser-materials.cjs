@@ -319,7 +319,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
               ['2か所', '1か所', '5 → 7 の変更は、もう1か所でいい！'],
               ['種類を個別に判定', '所属だけで判定', 'キャラクターが増えても、判定処理はそのまま！'],
               ['戦闘中に条件分岐', '操作関数を差し替え', '操作方法が変わっても、戦闘処理はそのまま！'],
-              ['スライム同士を参照', '記憶を持つ部品を参照', '同じ部品を渡せば連携。別の部品を渡せば独立！']
+              ['個体と記憶を配列で管理', '各部品が自分の記憶を持つ', '個体と記憶の対応管理が不要に！']
             ][chapter.number - 1];
             assert.deepEqual(await panel.locator('.improvement-compare strong').allTextContents(), expected.slice(0, 2));
             assert.equal(await panel.locator('.improvement-message').innerText(), expected[2]);
@@ -338,7 +338,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
             });
             assert.deepEqual(figure, { contentFits: true, visible: true, widthFits: true });
             if (chapter.number > 1) {
-              const retained = ['','', 'function living(team)', '所属（team）はfriendのまま', 'const sharedController = new TrackingController();'][chapter.number];
+              const retained = ['','', 'function living(team)', '所属（team）はfriendのまま', 'new TrackingController()'][chapter.number];
               assert.ok((await panel.innerText()).includes(retained));
             }
             const codes = panel.locator('[data-code-source]');
@@ -498,7 +498,7 @@ async function checkControlBranches(browser, origin, stage) {
   }
 }
 
-// 完成形の共有・独立と操作切替を実ブラウザで検証する。
+// 完成形の個体別記憶と操作切替を実ブラウザで検証する。
 async function checkFinalDesign(browser, origin) {
   const page = await browser.newPage();
   const errors = [];
@@ -515,7 +515,7 @@ async function checkFinalDesign(browser, origin) {
   const auto = page.locator('#auto-friend');
   const log = page.locator('#log');
   const hp = async () => page.locator('.character p').allTextContents();
-  const initial = ['HP: 40', 'HP: 30', 'HP: 35', 'HP: 30', 'HP: 30', 'HP: 30'];
+  const initial = ['HP: 40', 'HP: 30', 'HP: 35', 'HP: 30', 'HP: 30'];
   try {
     for (const automatic of [false, true]) {
       await page.goto(origin + '/examples/chapter4/solution/demo.html');
@@ -523,11 +523,10 @@ async function checkFinalDesign(browser, origin) {
       assert.equal(await auto.isChecked(), false);
       await select.selectOption({ label: '敵スライムA' });
       await next.click();
-      assert.deepEqual(await hp(), ['HP: 26', 'HP: 30', 'HP: 28', 'HP: 9', 'HP: 30', 'HP: 30']);
+      assert.deepEqual(await hp(), ['HP: 33', 'HP: 30', 'HP: 28', 'HP: 9', 'HP: 30']);
       const first = await log.locator('section').first().innerText();
       assert.match(first, /敵スライムAの攻撃！ 勇者に7ダメージ/);
-      assert.match(first, /敵スライムBの攻撃！ 勇者に7ダメージ/);
-      assert.match(first, /敵スライムCの攻撃！ 魔法使いに7ダメージ/);
+      assert.match(first, /敵スライムBの攻撃！ 魔法使いに7ダメージ/);
       await auto.setChecked(automatic);
       await next.click();
       const second = await log.locator('section').first().innerText();
@@ -535,15 +534,14 @@ async function checkFinalDesign(browser, origin) {
       if (automatic === true) {
         assert.match(second, /仲間スライムの攻撃！ 敵スライムBに7ダメージ/);
         assert.match(second, /魔法使いの魔法！ 敵スライムAに6ダメージ/);
-        assert.deepEqual(await hp(), ['HP: 19', 'HP: 30', 'HP: 21', 'HP: 0', 'HP: 23', 'HP: 30']);
+        assert.deepEqual(await hp(), ['HP: 33', 'HP: 30', 'HP: 21', 'HP: 0', 'HP: 23']);
       } else {
         assert.match(second, /仲間スライムの攻撃！ 敵スライムAに7ダメージ/);
         assert.match(second, /魔法使いの魔法！ 敵スライムBに6ダメージ/);
-        assert.deepEqual(await hp(), ['HP: 19', 'HP: 30', 'HP: 21', 'HP: 0', 'HP: 24', 'HP: 30']);
+        assert.deepEqual(await hp(), ['HP: 33', 'HP: 30', 'HP: 21', 'HP: 0', 'HP: 24']);
       }
-      assert.match(second, /敵スライムBの攻撃！ 勇者に7ダメージ/);
-      assert.match(second, /敵スライムCの攻撃！ 魔法使いに7ダメージ/);
-      assert.deepEqual(await select.locator('option').allTextContents(), ['敵スライムB', '敵スライムC']);
+      assert.match(second, /敵スライムBの攻撃！ 魔法使いに7ダメージ/);
+      assert.deepEqual(await select.locator('option').allTextContents(), ['敵スライムB']);
       assert.equal(await select.locator('option:checked').innerText(), '敵スライムB');
       for (let turn = 2; turn < 12 && await next.isEnabled() === true; turn++) {
         await next.click();
@@ -563,7 +561,7 @@ async function checkFinalDesign(browser, origin) {
       assert.equal(await log.locator('section').count(), 0);
       assert.equal(await next.isEnabled(), true);
       await next.click();
-      assert.deepEqual(await hp(), ['HP: 26', 'HP: 30', 'HP: 28', 'HP: 9', 'HP: 30', 'HP: 30']);
+      assert.deepEqual(await hp(), ['HP: 33', 'HP: 30', 'HP: 28', 'HP: 9', 'HP: 30']);
     }
     // 不正な選択値はUIの通常操作では発生しない。異常検出だけを検証する。
     await reset.click();
@@ -664,26 +662,26 @@ async function checkPreparedStages(browser, origin) {
     assert.match(await latest.innerText(), /仲間スライムの攻撃！ 敵スライムA/);
     for (const stage of ['chapter4/starter', 'chapter4/task1']) {
       await open(stage);
+      await page.locator('#friend-target').selectOption({ label: '敵スライムB' });
       await next.click();
-      assert.match(await latest.innerText(), /敵スライムBの攻撃！ 魔法使い/);
+      await next.click();
       await next.click();
       if (stage === 'chapter4/starter') {
-        assert.match(await latest.innerText(), /敵スライムBの攻撃！ 勇者/);
+        assert.match(await latest.innerText(), /敵スライムAの攻撃！ 仲間スライム/);
       } else {
-        assert.match(await latest.innerText(), /敵スライムBの攻撃！ 魔法使い/);
+        assert.match(await latest.innerText(), /敵スライムAの攻撃！ 勇者/);
       }
     }
     await open('chapter4/task2-starter');
     await next.click();
-    assert.match(await latest.innerText(), /敵スライムBの攻撃！ 魔法使い/);
-    assert.match(await latest.innerText(), /敵スライムCの攻撃！ 勇者/);
-    await open('chapter4/task2');
-    await next.click();
     assert.match(await latest.innerText(), /敵スライムBの攻撃！ 勇者/);
-    assert.match(await latest.innerText(), /敵スライムCの攻撃！ 魔法使い/);
-    await next.click();
-    assert.match(await latest.innerText(), /敵スライムBの攻撃！ 勇者/);
-    assert.match(await latest.innerText(), /敵スライムCの攻撃！ 魔法使い/);
+    for (const stage of ['chapter4/task2', 'chapter4/solution']) {
+      await open(stage);
+      await next.click();
+      assert.match(await latest.innerText(), /敵スライムBの攻撃！ 魔法使い/);
+      await next.click();
+      assert.match(await latest.innerText(), /敵スライムBの攻撃！ 魔法使い/);
+    }
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
@@ -1048,7 +1046,7 @@ async function main() {
       { number: 1, slideCount: 14, tryPages: [5, 7], rolePages: [8, 9], headings: ['どこを修正しましたか？', '改善例：共通化する'] },
       { number: 2, slideCount: 12, tryPages: [3, 5], rolePages: [6, 7], headings: ['課題2：条件が増えていく', '改善例：所属を持たせる'] },
       { number: 3, slideCount: 16, tryPages: [6, 8], rolePages: [9, 10], headings: ['課題2：分岐が増える', '改善例：関数を渡す'] },
-      { number: 4, slideCount: 13, tryPages: [4, 6], rolePages: [7, 8], headings: ['課題2：記憶の持ち主は？', '改善例：状態を持つ部品へ'] }
+      { number: 4, slideCount: 13, tryPages: [4, 6], rolePages: [7, 8], headings: ['課題2：個体ごとの記憶を管理', '改善例：状態を持つ部品へ'] }
     ];
     for (const deck of ['chapter0', 'chapter1', 'chapter2', 'chapter3', 'chapter4', 'summary']) {
       for (const viewport of [{ width: 1280, height: 720 }, { width: 393, height: 780 }]) {

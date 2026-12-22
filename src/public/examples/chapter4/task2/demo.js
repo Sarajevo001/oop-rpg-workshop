@@ -1,55 +1,42 @@
-class Hero {
-  constructor(name, controller) {
+class Character {
+  #hp;
+  constructor(name, hp, attackPower, sprite, team, controller) {
     this.name = name;
-    this.controller = controller;
-    this.hp = 40;
-    this.sprite = '🧑‍🦱';
-    this.team = 'friend';
-  }
-  attack(target) {
-    const damage = 8;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
-  }
-}
-class Wizard {
-  constructor(name, controller) {
-    this.name = name;
-    this.controller = controller;
-    this.hp = 35;
-    this.sprite = '🧙';
-    this.team = 'friend';
-  }
-  attack(target) {
-    const damage = 6;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の魔法！ ${target.name}に${damage}ダメージ！`;
-  }
-}
-class Slime {
-  constructor(name, team, sprite, controller) {
-    this.controller = controller;
-    this.name = name;
-    this.hp = 30;
+    this.#hp = hp;
+    this.attackPower = attackPower;
     this.sprite = sprite;
     this.team = team;
-    this.lockedTarget = null;
-    this.targetLeader = null;
+    this.controller = controller;
+    this.attackName = '攻撃';
   }
-  chooseTarget(targets) {
-    let owner = this.targetLeader;
-    if (owner === null) {
-      owner = this;
-    }
-    if (targets.includes(owner.lockedTarget) === false) {
-      owner.lockedTarget = this.controller(targets);
-    }
-    return owner.lockedTarget;
+  get hp() {
+    return this.#hp;
+  }
+  isAlive() {
+    return this.#hp > 0;
+  }
+  receiveDamage(damage) {
+    this.#hp = Math.max(0, this.#hp - damage);
   }
   attack(target) {
-    const damage = 7;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+    target.receiveDamage(this.attackPower);
+    return { actor: this, target: target, damage: this.attackPower };
+  }
+}
+class Hero extends Character {
+  constructor(name, controller) {
+    super(name, 40, 8, '🧑‍🦱', 'friend', controller);
+  }
+}
+class Wizard extends Character {
+  constructor(name, controller) {
+    super(name, 35, 6, '🧙', 'friend', controller);
+    this.attackName = '魔法';
+  }
+}
+class Slime extends Character {
+  constructor(name, team, sprite, controller) {
+    super(name, 30, 7, sprite, team, controller);
   }
 }
 let characters;
@@ -57,6 +44,9 @@ let friendlySlime;
 let finished;
 let turnNumber = 0;
 let currentTurnLog = null;
+function logAttack(result) {
+  log(`${result.actor.name}の${result.actor.attackName}！ ${result.target.name}に${result.damage}ダメージ！`);
+}
 function log(message) {
   const p = document.createElement('p');
   p.textContent = message;
@@ -75,7 +65,7 @@ function beginTurnLog() {
   currentTurnLog = section;
 }
 function living(team) {
-  return characters.filter(c => c.team === team && c.hp > 0);
+  return characters.filter(c => c.team === team && c.isAlive() === true);
 }
 function enemies() {
   return living('enemy');
@@ -84,7 +74,7 @@ function allies() {
   return living('friend');
 }
 function canAttack(actor, target) {
-  return actor.hp > 0 && target.hp > 0 && actor.team !== target.team;
+  return actor.isAlive() === true && target.isAlive() === true && actor.team !== target.team;
 }
 function getTargets(actor) {
   return characters.filter(target => canAttack(actor, target));
@@ -114,7 +104,7 @@ function updateTargetOptions() {
   const previous = select.value;
   select.replaceChildren();
   characters.forEach((character, index) => {
-    if (character.team !== 'enemy' || character.hp <= 0) {
+    if (character.team !== 'enemy' || character.isAlive() === false) {
       return;
     }
     const option = document.createElement('option');
@@ -154,28 +144,34 @@ function cpuControl(targets) {
   }
   return selected;
 }
+const targetMemories = [];
+function trackingControl(targets, actor) {
+  let memory = targetMemories.find(item => item.actor === actor);
+  if (memory === undefined) {
+    memory = { actor: actor, target: null };
+    targetMemories.push(memory);
+  }
+  if (targets.includes(memory.target) === false) {
+    memory.target = cpuControl(targets);
+  }
+  return memory.target;
+}
 function nextTurn() {
   if (finished === true) {
     return;
   }
   beginTurnLog();
   for (const actor of characters) {
-    if (actor.hp <= 0) {
+    if (actor.isAlive() === false) {
       continue;
     }
     const targets = getTargets(actor);
     if (targets.length === 0) {
       break;
     }
-    let target;
-    // 敵スライムだけが標的を記憶する。
-    if (actor.team === 'friend') {
-      target = actor.controller(targets);
-    } else {
-      target = actor.chooseTarget(targets);
-    }
+    const target = actor.controller(targets, actor);
     validateTarget(targets, target);
-    log(actor.attack(target));
+    logAttack(actor.attack(target));
     updateTargetOptions();
   }
   if (enemies().length === 0) {
@@ -189,17 +185,14 @@ function nextTurn() {
   render();
 }
 function resetGame() {
+  targetMemories.length = 0;
   friendlySlime = new Slime('仲間スライム', 'friend', '🟩', playerControl);
-  const slimeA = new Slime('敵スライムA', 'enemy', '🟦', cpuControl);
-  const slimeB = new Slime('敵スライムB', 'enemy', '🟦', cpuControl);
-  slimeB.targetLeader = slimeA;
   characters = [
     new Hero('勇者', playerControl),
     friendlySlime,
     new Wizard('魔法使い', playerControl),
-    slimeA,
-    slimeB,
-    new Slime('敵スライムC', 'enemy', '🟦', cpuControl)
+    new Slime('敵スライムA', 'enemy', '🟦', trackingControl),
+    new Slime('敵スライムB', 'enemy', '🟦', trackingControl)
   ];
   finished = false;
   turnNumber = 0;

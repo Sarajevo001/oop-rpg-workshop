@@ -1,35 +1,41 @@
-class Hero {
-  constructor(name) {
+class Character {
+  #hp;
+  constructor(name, hp, attackPower, sprite, team) {
     this.name = name;
-    this.hp = 40;
-    this.sprite = '🧑‍🦱';
-    this.team = 'friend';
-  }
-  attack(target) {
-    const damage = 8;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
-  }
-}
-class Wizard {
-  constructor(name) {
-    this.name = name;
-    this.hp = 35;
-    this.sprite = '🧙';
-    this.team = 'friend';
-  }
-  attack(target) {
-    const damage = 6;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の魔法！ ${target.name}に${damage}ダメージ！`;
-  }
-}
-class Slime {
-  constructor(name, team, sprite) {
-    this.name = name;
-    this.hp = 30;
+    this.#hp = hp;
+    this.attackPower = attackPower;
     this.sprite = sprite;
     this.team = team;
+    this.attackName = '攻撃';
+  }
+  get hp() {
+    return this.#hp;
+  }
+  isAlive() {
+    return this.#hp > 0;
+  }
+  receiveDamage(damage) {
+    this.#hp = Math.max(0, this.#hp - damage);
+  }
+  attack(target) {
+    target.receiveDamage(this.attackPower);
+    return { actor: this, target: target, damage: this.attackPower, allowed: true };
+  }
+}
+class Hero extends Character {
+  constructor(name) {
+    super(name, 40, 8, '🧑‍🦱', 'friend');
+  }
+}
+class Wizard extends Character {
+  constructor(name) {
+    super(name, 35, 6, '🧙', 'friend');
+    this.attackName = '魔法';
+  }
+}
+class Slime extends Character {
+  constructor(name, team, sprite) {
+    super(name, 30, 7, sprite, team);
   }
   canAttack(target) {
     if (this.team !== target.team) {
@@ -39,17 +45,22 @@ class Slime {
   }
   attack(target) {
     if (this.canAttack(target) === false) {
-      return `${this.name}は${target.name}を攻撃できない！`;
+      return { actor: this, target: target, damage: 0, allowed: false };
     }
-    const damage = 7;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+    return super.attack(target);
   }
 }
 let characters;
 let finished;
 let turnNumber = 0;
 let currentTurnLog = null;
+function logAttack(result) {
+  if (result.allowed === false) {
+    log(`${result.actor.name}は${result.target.name}を攻撃できない！`);
+    return;
+  }
+  log(`${result.actor.name}の${result.actor.attackName}！ ${result.target.name}に${result.damage}ダメージ！`);
+}
 function log(message) {
   const p = document.createElement('p');
   p.textContent = message;
@@ -83,7 +94,7 @@ function beginTurnLog() {
   currentTurnLog = section;
 }
 function living(team) {
-  return characters.filter(c => c.team === team && c.hp > 0);
+  return characters.filter(c => c.team === team && c.isAlive() === true);
 }
 function enemies() {
   return living('enemy');
@@ -121,7 +132,7 @@ function nextTurn() {
       break;
     }
     const target = targets[0];
-    log(actor.attack(target));
+    logAttack(actor.attack(target));
   }
   if (enemies().length === 0) {
     finished = true;
@@ -132,7 +143,7 @@ function nextTurn() {
       if (targets.length === 0) {
         break;
       }
-      log(enemy.attack(targets[0]));
+      logAttack(enemy.attack(targets[0]));
     }
     if (allies().length === 0) {
       finished = true;

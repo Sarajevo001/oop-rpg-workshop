@@ -53,7 +53,7 @@ print(f"PASS: 21 readable sources, {excerpt_count} marked main excerpts, {append
 # The chapter 4 problem and solution must expose the actual complete methods.
 chapter4 = (ROOT / "presentations" / "chapter4" / "index.html").read_text(encoding="utf-8")
 for stage, marker, pattern in (
-    ("chapter4/task2", "irritation-sticker", r"  chooseTarget\(targets\) \{[\s\S]*?\n  \}"),
+    ("chapter4/task2", "irritation-sticker", r"function trackingControl\(targets, actor\) \{[\s\S]*?\n\}"),
     ("chapter4/solution", "attention-sticker", r"class TrackingController \{[\s\S]*?\n\}"),
 ):
     expected = re.search(pattern, sources[stage]).group()
@@ -64,20 +64,20 @@ for stage, marker, pattern in (
 # or a placeholder for the behavior that the exercise implements.
 for deck, patterns in (
     ("chapter1", (
-        r"class FriendlySlime \{[\s\S]*?\n\}",
+        r"class FriendlySlime extends Character \{[\s\S]*?\n\}",
         r"  friendlySlime = new FriendlySlime\([^\n]+",
-        r"  if \(enemySlime\.hp > 0\) \{\n    showMessage\(friendlySlime\.attack\(enemySlime\)\);\n  \}",
+        r"  if \(enemySlime\.isAlive\(\) === true\) \{\n    logAttack\(friendlySlime\.attack\(enemySlime\)\);\n  \}",
     )),
     ("chapter2", (
         r"  canAttack\(target\) \{[\s\S]*?\n  \}",
         r"    if \(this\.canAttack\(target\) === false\) \{[\s\S]*?\n    \}",
     )),
     ("chapter3", (
-        r"    let target;\n    if \(actor\.team === \'friend\'\) \{[\s\S]*?\n    validateTarget\(targets, target\);\n    log\(actor\.attack\(target\)\);",
+        r"    let target;\n    if \(actor\.team === \'friend\'\) \{[\s\S]*?\n    validateTarget\(targets, target\);\n    logAttack\(actor\.attack\(target\)\);",
     )),
     ("chapter4", (
-        r"    this\.lockedTarget = null;",
-        r"  chooseTarget\(targets\) \{[\s\S]*?\n  \}",
+        r"let lockedTarget = null;",
+        r"function trackingControl\(targets\) \{[\s\S]*?\n\}",
     )),
 ):
     stage = f"{deck}/task1"

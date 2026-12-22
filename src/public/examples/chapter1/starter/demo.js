@@ -1,25 +1,33 @@
-class Hero {
-  constructor(name) {
+class Character {
+  #hp;
+  constructor(name, hp, attackPower, sprite) {
     this.name = name;
-    this.hp = 40;
-    this.sprite = '🧑‍🦱';
+    this.#hp = hp;
+    this.attackPower = attackPower;
+    this.sprite = sprite;
+  }
+  get hp() {
+    return this.#hp;
+  }
+  isAlive() {
+    return this.#hp > 0;
+  }
+  receiveDamage(damage) {
+    this.#hp = Math.max(0, this.#hp - damage);
   }
   attack(target) {
-    const damage = 8;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+    target.receiveDamage(this.attackPower);
+    return { actor: this, target: target, damage: this.attackPower };
   }
 }
-class Slime {
+class Hero extends Character {
   constructor(name) {
-    this.name = name;
-    this.hp = 30;
-    this.sprite = '🟦';
+    super(name, 40, 8, '🧑‍🦱');
   }
-  attack(target) {
-    const damage = 5;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+}
+class Slime extends Character {
+  constructor(name) {
+    super(name, 30, 5, '🟦');
   }
 }
 let hero;
@@ -27,6 +35,9 @@ let enemySlime;
 let finished;
 let turnNumber = 0;
 let currentTurnLog = null;
+function logAttack(result) {
+  showMessage(`${result.actor.name}の攻撃！ ${result.target.name}に${result.damage}ダメージ！`);
+}
 function showMessage(message) {
   const paragraph = document.createElement('p');
   paragraph.textContent = message;
@@ -68,15 +79,15 @@ function nextTurn() {
     return;
   }
   beginTurnLog();
-  showMessage(hero.attack(enemySlime));
-  if (enemySlime.hp === 0) {
+  logAttack(hero.attack(enemySlime));
+  if (enemySlime.isAlive() === false) {
     showMessage(`${enemySlime.name}を倒した！ 勇者の勝ち！`);
     finished = true;
     render();
     return;
   }
-  showMessage(enemySlime.attack(hero));
-  if (hero.hp === 0) {
+  logAttack(enemySlime.attack(hero));
+  if (hero.isAlive() === false) {
     showMessage('勇者は倒れてしまった……。');
     finished = true;
   }

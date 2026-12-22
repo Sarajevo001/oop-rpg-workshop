@@ -1,32 +1,40 @@
-class Hero {
-  constructor(name) {
+class Character {
+  #hp;
+  constructor(name, hp, attackPower, sprite) {
     this.name = name;
-    this.hp = 40;
-    this.sprite = '🧑‍🦱';
-  }
-  attack(target) {
-    const damage = 8;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
-  }
-}
-class Wizard {
-  constructor(name) {
-    this.name = name;
-    this.hp = 35;
-    this.sprite = '🧙';
-  }
-  attack(target) {
-    const damage = 6;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の魔法！ ${target.name}に${damage}ダメージ！`;
-  }
-}
-class Slime {
-  constructor(name, sprite) {
-    this.name = name;
-    this.hp = 30;
+    this.#hp = hp;
+    this.attackPower = attackPower;
     this.sprite = sprite;
+    this.attackName = '攻撃';
+  }
+  get hp() {
+    return this.#hp;
+  }
+  isAlive() {
+    return this.#hp > 0;
+  }
+  receiveDamage(damage) {
+    this.#hp = Math.max(0, this.#hp - damage);
+  }
+  attack(target) {
+    target.receiveDamage(this.attackPower);
+    return { actor: this, target: target, damage: this.attackPower, allowed: true };
+  }
+}
+class Hero extends Character {
+  constructor(name) {
+    super(name, 40, 8, '🧑‍🦱');
+  }
+}
+class Wizard extends Character {
+  constructor(name) {
+    super(name, 35, 6, '🧙');
+    this.attackName = '魔法';
+  }
+}
+class Slime extends Character {
+  constructor(name, sprite) {
+    super(name, 30, 7, sprite);
   }
   canAttack(target) {
     // 既存のクラス判定に、特定の個体を区別する例外が増える。
@@ -52,11 +60,9 @@ class Slime {
   }
   attack(target) {
     if (this.canAttack(target) === false) {
-      return `${this.name}は${target.name}を攻撃できない！`;
+      return { actor: this, target: target, damage: 0, allowed: false };
     }
-    const damage = 7;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+    return super.attack(target);
   }
 }
 let hero;
@@ -66,6 +72,13 @@ let wizard;
 let finished;
 let turnNumber = 0;
 let currentTurnLog = null;
+function logAttack(result) {
+  if (result.allowed === false) {
+    showMessage(`${result.actor.name}は${result.target.name}を攻撃できない！`);
+    return;
+  }
+  showMessage(`${result.actor.name}の${result.actor.attackName}！ ${result.target.name}に${result.damage}ダメージ！`);
+}
 function showMessage(message) {
   const p = document.createElement('p');
   p.textContent = message;
@@ -123,19 +136,19 @@ function nextTurn() {
     return;
   }
   beginTurnLog();
-  showMessage(hero.attack(enemySlime));
-  if (enemySlime.hp > 0) {
-    showMessage(friendlySlime.attack(enemySlime));
+  logAttack(hero.attack(enemySlime));
+  if (enemySlime.isAlive() === true) {
+    logAttack(friendlySlime.attack(enemySlime));
   }
-  if (enemySlime.hp > 0) {
-    showMessage(wizard.attack(enemySlime));
+  if (enemySlime.isAlive() === true) {
+    logAttack(wizard.attack(enemySlime));
   }
-  if (enemySlime.hp === 0) {
+  if (enemySlime.isAlive() === false) {
     showMessage('敵スライムを倒した！');
     finished = true;
   } else {
-    showMessage(enemySlime.attack(hero));
-    if (hero.hp === 0) {
+    logAttack(enemySlime.attack(hero));
+    if (hero.isAlive() === false) {
       showMessage('勇者は倒れた……。');
       finished = true;
     }

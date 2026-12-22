@@ -1,37 +1,38 @@
-class Hero {
-  constructor(name) {
+class Character {
+  #hp;
+  constructor(name, hp, attackPower, sprite) {
     this.name = name;
-    this.hp = 40;
-    this.sprite = '🧑‍🦱';
+    this.#hp = hp;
+    this.attackPower = attackPower;
+    this.sprite = sprite;
+  }
+  get hp() {
+    return this.#hp;
+  }
+  isAlive() {
+    return this.#hp > 0;
+  }
+  receiveDamage(damage) {
+    this.#hp = Math.max(0, this.#hp - damage);
   }
   attack(target) {
-    const damage = 8;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+    target.receiveDamage(this.attackPower);
+    return { actor: this, target: target, damage: this.attackPower };
   }
 }
-class Slime {
+class Hero extends Character {
   constructor(name) {
-    this.name = name;
-    this.hp = 30;
-    this.sprite = '🟦';
-  }
-  attack(target) {
-    const damage = 7;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+    super(name, 40, 8, '🧑‍🦱');
   }
 }
-class FriendlySlime {
+class Slime extends Character {
   constructor(name) {
-    this.name = name;
-    this.hp = 30;
-    this.sprite = '🟩';
+    super(name, 30, 7, '🟦');
   }
-  attack(target) {
-    const damage = 7;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+}
+class FriendlySlime extends Character {
+  constructor(name) {
+    super(name, 30, 7, '🟩');
   }
 }
 let hero;
@@ -40,6 +41,9 @@ let friendlySlime;
 let finished;
 let turnNumber = 0;
 let currentTurnLog = null;
+function logAttack(result) {
+  showMessage(`${result.actor.name}の攻撃！ ${result.target.name}に${result.damage}ダメージ！`);
+}
 function showMessage(message) {
   const p = document.createElement('p');
   p.textContent = message;
@@ -81,16 +85,16 @@ function nextTurn() {
     return;
   }
   beginTurnLog();
-  showMessage(hero.attack(enemySlime));
-  if (enemySlime.hp > 0) {
-    showMessage(friendlySlime.attack(enemySlime));
+  logAttack(hero.attack(enemySlime));
+  if (enemySlime.isAlive() === true) {
+    logAttack(friendlySlime.attack(enemySlime));
   }
-  if (enemySlime.hp === 0) {
+  if (enemySlime.isAlive() === false) {
     showMessage('敵スライムを倒した！');
     finished = true;
   } else {
-    showMessage(enemySlime.attack(hero));
-    if (hero.hp === 0) {
+    logAttack(enemySlime.attack(hero));
+    if (hero.isAlive() === false) {
       showMessage('勇者は倒れた……。');
       finished = true;
     }

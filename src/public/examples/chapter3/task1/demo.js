@@ -1,46 +1,50 @@
-class Hero {
-  constructor(name) {
+class Character {
+  #hp;
+  constructor(name, hp, attackPower, sprite, team) {
     this.name = name;
-    this.hp = 40;
-    this.sprite = '🧑‍🦱';
-    this.team = 'friend';
-  }
-  attack(target) {
-    const damage = 8;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
-  }
-}
-class Wizard {
-  constructor(name) {
-    this.name = name;
-    this.hp = 35;
-    this.sprite = '🧙';
-    this.team = 'friend';
-  }
-  attack(target) {
-    const damage = 6;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の魔法！ ${target.name}に${damage}ダメージ！`;
-  }
-}
-class Slime {
-  constructor(name, team, sprite) {
-    this.name = name;
-    this.hp = 30;
+    this.#hp = hp;
+    this.attackPower = attackPower;
     this.sprite = sprite;
     this.team = team;
+    this.attackName = '攻撃';
+  }
+  get hp() {
+    return this.#hp;
+  }
+  isAlive() {
+    return this.#hp > 0;
+  }
+  receiveDamage(damage) {
+    this.#hp = Math.max(0, this.#hp - damage);
   }
   attack(target) {
-    const damage = 7;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+    target.receiveDamage(this.attackPower);
+    return { actor: this, target: target, damage: this.attackPower };
+  }
+}
+class Hero extends Character {
+  constructor(name) {
+    super(name, 40, 8, '🧑‍🦱', 'friend');
+  }
+}
+class Wizard extends Character {
+  constructor(name) {
+    super(name, 35, 6, '🧙', 'friend');
+    this.attackName = '魔法';
+  }
+}
+class Slime extends Character {
+  constructor(name, team, sprite) {
+    super(name, 30, 7, sprite, team);
   }
 }
 let characters;
 let finished;
 let turnNumber = 0;
 let currentTurnLog = null;
+function logAttack(result) {
+  log(`${result.actor.name}の${result.actor.attackName}！ ${result.target.name}に${result.damage}ダメージ！`);
+}
 function log(message) {
   const p = document.createElement('p');
   p.textContent = message;
@@ -59,7 +63,7 @@ function beginTurnLog() {
   currentTurnLog = section;
 }
 function living(team) {
-  return characters.filter(c => c.team === team && c.hp > 0);
+  return characters.filter(c => c.team === team && c.isAlive() === true);
 }
 function enemies() {
   return living('enemy');
@@ -68,7 +72,7 @@ function allies() {
   return living('friend');
 }
 function canAttack(actor, target) {
-  return actor.hp > 0 && target.hp > 0 && actor.team !== target.team;
+  return actor.isAlive() === true && target.isAlive() === true && actor.team !== target.team;
 }
 function getTargets(actor) {
   return characters.filter(target => canAttack(actor, target));
@@ -98,7 +102,7 @@ function updateTargetOptions() {
   const previous = select.value;
   select.replaceChildren();
   characters.forEach((character, index) => {
-    if (character.team !== 'enemy' || character.hp <= 0) {
+    if (character.team !== 'enemy' || character.isAlive() === false) {
       return;
     }
     const option = document.createElement('option');
@@ -144,7 +148,7 @@ function nextTurn() {
   }
   beginTurnLog();
   for (const actor of characters) {
-    if (actor.hp <= 0) {
+    if (actor.isAlive() === false) {
       continue;
     }
     const targets = getTargets(actor);
@@ -158,7 +162,7 @@ function nextTurn() {
       target = cpuControl(targets);
     }
     validateTarget(targets, target);
-    log(actor.attack(target));
+    logAttack(actor.attack(target));
     updateTargetOptions();
   }
   if (enemies().length === 0) {

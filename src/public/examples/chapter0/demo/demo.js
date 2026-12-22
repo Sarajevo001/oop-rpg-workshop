@@ -1,31 +1,40 @@
 // 第0章：クラスの基本を説明するための最小例（演習なし）
-class Hero {
-  constructor(name) {
+class Character {
+  #hp;
+  constructor(name, hp, attackPower) {
     this.name = name;
-    // プロパティ
-    this.hp = 40;
-    // プロパティ
+    this.#hp = hp;
+    this.attackPower = attackPower;
+  }
+  get hp() {
+    return this.#hp;
+  }
+  isAlive() {
+    return this.#hp > 0;
+  }
+  receiveDamage(damage) {
+    this.#hp = Math.max(0, this.#hp - damage);
   }
   attack(target) {
-    // メソッド
-    const damage = 8;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+    target.receiveDamage(this.attackPower);
+    return { actor: this, target: target, damage: this.attackPower };
   }
 }
-class Slime {
+class Hero extends Character {
   constructor(name) {
-    this.name = name;
-    this.hp = 30;
+    super(name, 40, 8);
   }
-  attack(target) {
-    const damage = 5;
-    target.hp = Math.max(0, target.hp - damage);
-    return `${this.name}の攻撃！ ${target.name}に${damage}ダメージ！`;
+}
+class Slime extends Character {
+  constructor(name) {
+    super(name, 30, 5);
   }
+}
+function formatAttack(result) {
+  return `${result.actor.name}の攻撃！ ${result.target.name}に${result.damage}ダメージ！`;
 }
 const hero = new Hero('勇者');
 const enemySlime = new Slime('敵スライム');
 document.querySelector('#before').textContent = `${hero.name} HP:${hero.hp} / ${enemySlime.name} HP:${enemySlime.hp}`;
-document.querySelector('#action').textContent = hero.attack(enemySlime);
+document.querySelector('#action').textContent = formatAttack(hero.attack(enemySlime));
 document.querySelector('#after').textContent = `${hero.name} HP:${hero.hp} / ${enemySlime.name} HP:${enemySlime.hp}`;
