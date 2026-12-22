@@ -263,7 +263,7 @@ for (const block of document.querySelectorAll('.feature.code, .reference-code pr
   for (const [index, line] of lines.entries()) {
     const row = document.createElement('span');
     row.className = 'code-line';
-    if (problem === true && /instanceof|this ===|target ===|auto-friend|Control\(friend|targetLeader|lockedTarget|owner|5 → 7/.test(line)) {
+    if (problem === true && /targetMemories|memory\.target|memory =|actor\.controller\(targets, actor\)/.test(line)) {
       row.classList.add('code-problem');
     }
     if (solution === true && /damage = 7|team = team|team !==|controller|TrackingController|lockedTarget/.test(line)) {
