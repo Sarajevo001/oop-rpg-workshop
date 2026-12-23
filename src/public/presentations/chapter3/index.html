@@ -73,16 +73,16 @@
 .slide .reference-code pre:focus-visible{outline:2px solid #ffc66a;outline-offset:2px}
 
 /* Improvement examples: shared visual grammar, with code preserved at narrow widths. */
-.slide .improvement-panel{display:grid;gap:.55rem;flex:none;min-width:0;max-width:100%}
+.slide .improvement-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;flex:none;min-width:0;max-width:100%}
 .improvement-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(.6rem,1.4vw,1.1rem)}
-.improvement-visual,.improvement-code{min-width:0;display:grid;gap:.4rem;align-content:center}
+.improvement-visual,.improvement-code{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;align-content:center}
 .improvement-visual svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto;overflow:visible}
 .improvement-visual svg text{font-family:system-ui,sans-serif;text-anchor:middle}
 .improvement-visual svg text:not([fill]){fill:#f7f9ff}
 .improvement-label{font-size:clamp(.8rem,1.15vw,1.05rem);color:#ffc66a;font-weight:750}
 .improvement-note{font-size:clamp(.72rem,1vw,.9rem);color:#bdcde2;text-align:center;margin:0;line-height:1.45}
 .slide .improvement-panel .feature.code{min-width:0;max-width:100%;padding:.65rem .8rem;font:clamp(.82rem,1.35vw,1.25rem)/1.45 ui-monospace,Consolas,monospace;white-space:pre;overflow-x:auto;overflow-wrap:normal;border-radius:.65rem}
-.slide .improvement-panel .key-code{border-left:4px solid #ffc66a}
+.slide .improvement-panel .key-code{min-width:0;max-width:100%;border-left:4px solid #ffc66a}
 .slide .improvement-panel .key-code .feature.code{color:#ffc66a}
 .improvement-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;text-align:center}
 .improvement-compare>div{padding:.45rem;background:#263c60;border-radius:.55rem;min-width:0}
