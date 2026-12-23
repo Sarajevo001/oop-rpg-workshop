@@ -688,6 +688,66 @@ async function checkPreparedStages(browser, origin) {
   }
 }
 
+// Copy the learner-visible script verbatim, rather than repeating the scenario in the test.
+async function checkReselectionInstructions(browser, origin, viewport) {
+  const page = await browser.newPage({ viewport });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin === origin || url.hostname === 'fiddle.test') {
+        return route.continue();
+      }
+      return route.abort();
+    });
+    const scripts = [];
+    await page.goto(origin + '/presentations/chapter4/index.html');
+    for (const lessonPage of [4, 6]) {
+      while (Number((await page.locator('#count').innerText()).split(' / ')[0]) < lessonPage) {
+        await page.locator('#next').click();
+      }
+      const current = page.locator('.slide:visible');
+      const details = current.locator('.reselection-check');
+      assert.equal(await details.getAttribute('open'), null);
+      await details.locator('summary').click();
+      const code = details.locator('[data-check-script]');
+      assert.equal(await code.isVisible(), true);
+      await code.scrollIntoViewIfNeeded();
+      const layout = await code.evaluate(element => {
+        const slide = element.closest('.slide');
+        element.scrollLeft = element.scrollWidth;
+        const reached = element.scrollLeft >= element.scrollWidth - element.clientWidth - 1;
+        element.scrollLeft = 0;
+        return { reached, fits: slide.scrollWidth <= slide.clientWidth + 1 };
+      });
+      assert.deepEqual(layout, { reached: true, fits: true });
+      scripts.push(await code.textContent());
+      await details.locator('summary').click();
+      assert.equal(await code.isVisible(), false);
+    }
+    assert.equal(scripts[0], scripts[1]);
+    for (const [stage, targetB] of [['chapter4/task1', '仲間スライム'], ['chapter4/task2', '魔法使い'], ['chapter4/solution', '魔法使い']]) {
+      const script = fs.readFileSync(material(stage, 'demo.js'), 'utf8') + '\n' + scripts[0];
+      const scriptRoute = '**/' + stage + '/demo.js';
+      await page.route(scriptRoute, route => route.fulfill({ contentType: 'application/javascript; charset=utf-8', body: script }));
+      for (const url of [origin + '/examples/' + stage + '/demo.html', origin.replace('localhost', 'fiddle.test') + '/fiddle/' + stage + '/']) {
+        await page.goto(url);
+        const latest = page.locator('#log section').first();
+        const log = await latest.innerText();
+        assert.match(log, /ターン2/);
+        assert.match(log, /敵スライムAの攻撃！ 仲間スライム/);
+        assert.match(log, new RegExp('敵スライムBの攻撃！ ' + targetB));
+        assert.equal(await page.locator('#next-turn').isEnabled(), true);
+      }
+      await page.unroute(scriptRoute);
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkExcerptLayout(browser, origin, deck, viewport) {
   const page = await browser.newPage({ viewport });
   const errors = [];
@@ -1042,6 +1102,10 @@ async function main() {
     await run('final design real browser tracking, switching, finish, reset, abnormal selection', () => checkFinalDesign(browser, origin));
     await run('chapter3 task1 starter selection contracts', () => checkStarterSelection(browser, origin));
     await run('prepared stages and learning differences', () => checkPreparedStages(browser, origin));
+    for (const viewport of [{ width: 1280, height: 720 }, { width: 393, height: 780 }]) {
+      await run('learner reselection check ' + viewport.width + 'x' + viewport.height,
+        () => checkReselectionInstructions(browser, origin, viewport));
+    }
     const chapters = [
       { number: 1, slideCount: 14, tryPages: [5, 7], rolePages: [8, 9], headings: ['どこを修正しましたか？', '改善例：共通化する'] },
       { number: 2, slideCount: 12, tryPages: [3, 5], rolePages: [6, 7], headings: ['課題2：条件が増えていく', '改善例：所属を持たせる'] },

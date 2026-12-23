@@ -34,6 +34,11 @@ function element(tag = 'div') {
     addEventListener(type, fn) {
       this.listeners[type] = fn;
     },
+    click() {
+      if (this.disabled === false && this.listeners.click !== undefined) {
+        this.listeners.click();
+      }
+    },
     get options() {
       if (this.tag === 'select') {
         return this.children;
@@ -239,6 +244,52 @@ check('第4章：追跡対象が倒れたらその個体だけ選び直し、リ
   assert.equal(g.hp(), '40,30,35,30,30');
   assert.match(g.next()[3], /敵スライムAの攻撃！ 勇者/);
   assert.equal(g.g.elements.get('auto-friend').checked, false);
+});
+check('第4章：受講者向け再選択確認コードをそのまま実行し、誤実装を区別', () => {
+  const deck = fs.readFileSync(path.join(__dirname, '../src/public/presentations/chapter4/index.html'), 'utf8');
+  const snippets = Array.from(deck.matchAll(/<pre data-check-script tabindex="0">([\s\S]*?)<\/pre>/g), match => match[1]);
+  assert.equal(snippets.length, 2);
+  assert.equal(snippets[0], snippets[1], '両課題で同じ確認条件を使用する');
+  for (const [source, targetB] of [[ownMemory, '仲間スライム'], [arrayMemory, '魔法使い'], [complete, '魔法使い']]) {
+    const g = game(source);
+    g.run(snippets[0]);
+    const log = g.g.elements.get('log').children[0].children.map(item => item.textContent).join(' ');
+    assert.equal(g.g.errors.length, 0);
+    assert.equal(g.run('finished'), false);
+    assert.match(log, /敵スライムAの攻撃！ 仲間スライム/);
+    assert.match(log, new RegExp('敵スライムBの攻撃！ ' + targetB));
+    assert.equal(g.run('characters[0].hp'), 0);
+    assert.equal(g.run('characters[3].hp'), 9);
+    assert.equal(g.run('characters[4].hp'), 17);
+    g.run('resetGame()');
+    if (source === ownMemory) {
+      assert.equal(g.run('lockedTarget'), null);
+    } else if (source === arrayMemory) {
+      assert.equal(g.run('targetMemories.length'), 0);
+    }
+    assert.equal(g.hp(), '40,30,35,30,30');
+  }
+  // Mutation: only check for null, so the dead previous target is returned and refused.
+  for (const [source, original, defective] of [
+    [ownMemory, 'targets.includes(lockedTarget) === false', 'lockedTarget === null'],
+    [arrayMemory, 'targets.includes(memory.target) === false', 'memory.target === null'],
+  ]) {
+    assert.equal(source.includes(original), true);
+    const g = game(source.replace(original, defective));
+    g.run(snippets[0]);
+    assert.equal(g.g.errors.length, 1);
+    assert.match(g.g.errors[0], /不正な攻撃対象/);
+    assert.equal(g.run('finished'), true);
+  }
+  // Mutation: discard even the valid remembered target; B would attack the higher-HP ally.
+  const forget = 'if (targets.includes(memory.target) === false)';
+  assert.equal(arrayMemory.includes(forget), true);
+  const g = game(arrayMemory.replace(forget, 'if (true)'));
+  g.run(snippets[0]);
+  const log = g.g.elements.get('log').children[0].children.map(item => item.textContent).join(' ');
+  assert.equal(g.g.errors.length, 0);
+  assert.match(log, /敵スライムBの攻撃！ 仲間スライム/);
+  assert.doesNotMatch(log, /敵スライムBの攻撃！ 魔法使い/);
 });
 check('正常な対象選択・異常な戻り値・空候補・不正な画面選択', () => {
   const g = game(complete);
