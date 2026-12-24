@@ -196,7 +196,7 @@
       "from": "chapter0/demo",
       "to": "chapter1/starter",
       "kind": "preparation",
-      "reviewed_changes": "第0章の攻撃1回の実演から反復ターン制へ。Characterにsprite（4番目）を追加。既存のisAlive・attack・攻撃結果の形式を利用し、生成・表示・ログ・リセット・勝敗判定、HTML/CSSの戦闘画面を追加。",
+      "reviewed_changes": "第0章の攻撃1回の実演から反復ターン制へ。Characterにsprite（4番目）を追加。既存のisAlive・attack・攻撃結果の形式を利用し、生成・表示・ログ・リセット・勝敗判定、HTML/CSSの戦闘画面を追加。 isAliveは第0章のソースには存在するが講義抜粋で未提示だったため、最初に使う第1章4ページで意味を説明する。",
       "evidence": [
         {
           "deck": "chapter1",
@@ -222,7 +222,9 @@
             "resetGame",
             "render",
             "nextTurn",
-            "logAttack"
+            "logAttack",
+            "isAlive()はHPが0より大きければtrueを返す",
+            "finishedは戦闘終了ならtrue"
           ]
         }
       ]
@@ -284,7 +286,8 @@
           "slide": 9,
           "anchors": [
             "super(name, 30, 7, sprite);",
-            "名前と色は作るときに指定"
+            "名前と色は作るときに指定",
+            "constructor(name, sprite)"
           ]
         }
       ]
