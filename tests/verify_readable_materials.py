@@ -40,9 +40,13 @@ for stage, source in sources.items():
             "function showAttack(container, attackResult)",
             "function renderBattleStatus(battle)",
             "for (const character of battle.characters)",
-            "const nameElement", "const hpElement", "const spriteElement",
         ):
             assert expected in source, f"{stage}: naming regression: {expected}"
+        # These three temporary DOM references are no longer needed:
+        # construct, configure, and append each card child as one operation.
+        assert not re.search(r"\b(?:spriteElement|nameElement|hpElement)\b", source), stage
+        for tag in ("'div'", "'h2'", "'p'"):
+            assert f"card.append(Object.assign(document.createElement({tag}), {{" in source, stage
         if "function renderAttackChecks(" in source:
             assert "let permissionText = '不可';" in source, stage
         if "function renderTargetOptions(" in source:

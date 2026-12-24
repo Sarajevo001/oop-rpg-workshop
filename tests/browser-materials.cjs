@@ -397,6 +397,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
 async function snapshotGame(page) {
   return page.evaluate(() => ({
     text: document.body.innerText,
+    characterCards: Array.from(document.querySelectorAll('.character')).map(card => card.outerHTML),
     controls: Array.from(document.querySelectorAll('input, select, button')).map(element => ({
       id: element.id,
       value: element.value,

@@ -230,14 +230,16 @@ function renderBattleStatus(battle) {
   for (const character of battle.characters) {
     const card = document.createElement('article');
     card.className = 'character';
-    const spriteElement = document.createElement('div');
-    spriteElement.className = 'sprite';
-    spriteElement.textContent = character.sprite;
-    const nameElement = document.createElement('h2');
-    nameElement.textContent = character.name;
-    const hpElement = document.createElement('p');
-    hpElement.textContent = 'HP: ' + character.hp;
-    card.append(spriteElement, nameElement, hpElement);
+    card.append(Object.assign(document.createElement('div'), {
+      className: 'sprite',
+      textContent: character.sprite
+    }));
+    card.append(Object.assign(document.createElement('h2'), {
+      textContent: character.name
+    }));
+    card.append(Object.assign(document.createElement('p'), {
+      textContent: 'HP: ' + character.hp
+    }));
     characterListElement.appendChild(card);
   }
   document.getElementById('next-turn').disabled = battle.finished;
