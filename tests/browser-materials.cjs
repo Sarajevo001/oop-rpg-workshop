@@ -340,8 +340,14 @@ async function chapterStickers(browser, origin, viewport, chapter) {
             });
             assert.deepEqual(figure, { contentFits: true, visible: true, widthFits: true });
             if (chapter.number > 1) {
-              const retained = ['','', 'function living(team)', '所属（team）はfriendのまま', 'new TrackingTargetSelector()'][chapter.number];
-              assert.ok((await panel.innerText()).includes(retained));
+              const retained = ['','', 'getLivingCharacters(team)', '所属（team）はfriendのまま', 'new TrackingTargetSelector()'][chapter.number];
+              const panelText = await panel.innerText();
+              assert.ok(panelText.includes(retained));
+              if (chapter.number === 2) {
+                assert.ok(panelText.includes('actor.team !== target.team'));
+                assert.ok(panelText.includes('this.characters.filter(character => character.team === team && character.isAlive() === true)'));
+                assert.ok(panelText.includes("this.getLivingCharacters('enemy')"));
+              }
             }
             const codes = panel.locator('[data-code-source]');
             assert.equal(await codes.count(), 2);
