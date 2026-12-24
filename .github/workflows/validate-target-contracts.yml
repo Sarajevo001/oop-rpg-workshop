@@ -16,6 +16,8 @@ jobs:
         run: python3 tests/verify_shared_materials.py
       - name: Verify readable source and presentation excerpts
         run: python3 tests/verify_readable_materials.py
+      - name: Require reviewed stage transitions and explanation evidence
+        run: python3 tests/verify_stage_transitions.py
       - name: Syntax check all JavaScript examples
         shell: bash
         run: |

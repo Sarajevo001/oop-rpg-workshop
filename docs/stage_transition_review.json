@@ -1,0 +1,634 @@
+{
+  "reviewed_main": "eb740c3d70829ed8908cf7ac40581b0ecec07b6f",
+  "stages": [
+    {
+      "stage": "chapter0/demo",
+      "sha256": {
+        "demo.js": "2301d6db0ea3e74a8d704fba1e91e04ae994a4ffbe30ea8f674b6447cc0fd4d5",
+        "demo.html": "2e06f0a7a3ff4c9a5f87d2ac74285d341c5147afaa0a0c68d60cf9b869a27c3c",
+        "demo.css": "d35bec99584a4f4f9297e778e3bf84f98cd9363bb7ed900158f62cad02da0da7",
+        "demo.details": "fb9756858a17b7242a0d34afef0849190e3b63ba2ee092ff0022d7159b7b52f9"
+      }
+    },
+    {
+      "stage": "chapter1/starter",
+      "sha256": {
+        "demo.js": "d0bd0c3d99addc4bfd9315ab1508feed8b64b90be3378f81f1c64becdb8bd2c6",
+        "demo.html": "330c09a38963f0591728b7cd2e66631e55b506536691a22219c8333cd309cae6",
+        "demo.css": "ba8f9104df497f182808d3872f3c923206f9af52fb31898c1512008d1ebc9f9b",
+        "demo.details": "f52c2a4eeb988e6af2a564c2686081a14cb5d4f05b93f999e532afe73a570d12"
+      }
+    },
+    {
+      "stage": "chapter1/task1",
+      "sha256": {
+        "demo.js": "f11dd60aef0d6857ec98caecee504423baca324d6a834c24d4f666912f2b6fa9",
+        "demo.html": "3dbafbafe5ebd5c419c8edb5523df66ab6b7311a22b48acdd3782c35c44b680a",
+        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.details": "a73ec851dc2a8a0deabe00f4348bb3312cc084253f4df33da966d33b4c7cf13b"
+      }
+    },
+    {
+      "stage": "chapter1/task2",
+      "sha256": {
+        "demo.js": "3d969a88ae96fabcab2bb7b399dbcc0a96f700f2e1df9c3a79e0bdbdac871acf",
+        "demo.html": "3dbafbafe5ebd5c419c8edb5523df66ab6b7311a22b48acdd3782c35c44b680a",
+        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.details": "a4fd20a449b0d53230195110f5305939de7659c014eb72d93dcbb380267051e4"
+      }
+    },
+    {
+      "stage": "chapter1/solution",
+      "sha256": {
+        "demo.js": "e514de7c367687479905d564dbfb5c0c44d53df41553bb0fbcef216a56dc64b9",
+        "demo.html": "3dbafbafe5ebd5c419c8edb5523df66ab6b7311a22b48acdd3782c35c44b680a",
+        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.details": "c67b34b4f8f4812e825d91bda675d10289c92d21d1be20df7bebb945960ba926"
+      }
+    },
+    {
+      "stage": "chapter2/starter",
+      "sha256": {
+        "demo.js": "e514de7c367687479905d564dbfb5c0c44d53df41553bb0fbcef216a56dc64b9",
+        "demo.html": "3dbafbafe5ebd5c419c8edb5523df66ab6b7311a22b48acdd3782c35c44b680a",
+        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.details": "6fe8180e578a469ee5b0eed05a23b58d77fd25132891f4082ea28d06b31ef4e3"
+      }
+    },
+    {
+      "stage": "chapter2/task1",
+      "sha256": {
+        "demo.js": "98fd02db094154c5d8725e11e1211b7d591ce0da0105d9b832c29fc9cf6209d5",
+        "demo.html": "7d412706ded415f841de112cd6f976396ba88b321921d68156cd5d49fd35724f",
+        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.details": "490c569c0d90ba6a5ef634a96a31a60aa0c87e9d083304ca2921988ad158b422"
+      }
+    },
+    {
+      "stage": "chapter2/task2-starter",
+      "sha256": {
+        "demo.js": "d024d52a025fab7ec790afb063088eea8d22de55ecf4f5081051f35e214f002a",
+        "demo.html": "73a7d183f5b00a17535270676a149a2629200aa95da062701d269578e888857c",
+        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.details": "60a1a03dc50d20a9dab34d189cf97d43d3582247c747916628a8116b63a81d6c"
+      }
+    },
+    {
+      "stage": "chapter2/task2",
+      "sha256": {
+        "demo.js": "39cc8c33ef1ecf1b0f66f216fba330b523600400d73453986eb8bc80b685746b",
+        "demo.html": "73a7d183f5b00a17535270676a149a2629200aa95da062701d269578e888857c",
+        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.details": "13361df183be0f207453e397ccdf90a670f33c4ca43bb71dfe6393882b9ca2c7"
+      }
+    },
+    {
+      "stage": "chapter2/solution",
+      "sha256": {
+        "demo.js": "930c760c854f24f0ae3dae4a45c32f3d69a176ebd954b1945a76d2c88a8c0aa0",
+        "demo.html": "a39953608727aff01f6f83f18b81f448f35e14b50fbd19f6ebb5a458334ae8e0",
+        "demo.css": "e8c667fdf0cc423b28ce185c8c0d412bec448cc12cb8db7b5a1da136cd7af90c",
+        "demo.details": "738114a838e92b5b043567348f1722f18f6576eddbfba34eee7da978f2c3eb98"
+      }
+    },
+    {
+      "stage": "chapter3/starter",
+      "sha256": {
+        "demo.js": "930c760c854f24f0ae3dae4a45c32f3d69a176ebd954b1945a76d2c88a8c0aa0",
+        "demo.html": "a39953608727aff01f6f83f18b81f448f35e14b50fbd19f6ebb5a458334ae8e0",
+        "demo.css": "e8c667fdf0cc423b28ce185c8c0d412bec448cc12cb8db7b5a1da136cd7af90c",
+        "demo.details": "b07859d5109d92d17cd275095b13ba279f55b0839c1587b04aa679d2c97aef4c"
+      }
+    },
+    {
+      "stage": "chapter3/task1-starter",
+      "sha256": {
+        "demo.js": "78de1f97ddd7608d82f35ae413746b2cb1a3075f6178cd29de4781fe08ed052d",
+        "demo.html": "f9ce6b496cfb1afe5e74f9b8d56e8f5ee9f380810ac89f2fd85b014b622cb1b7",
+        "demo.css": "6958e333e0fe0ca221b353a9bab091535e79d2528d5f0b84e01c4dfd70250769",
+        "demo.details": "ecdd3594a69601ae7bd54335f606eb9f7fa3babdd676acd4ce99648802ea44db"
+      }
+    },
+    {
+      "stage": "chapter3/task1",
+      "sha256": {
+        "demo.js": "afcbc6342a28f1a8395d68ddbc09f180ad721e46c9a2e56c196e9202aba4cc47",
+        "demo.html": "f9ce6b496cfb1afe5e74f9b8d56e8f5ee9f380810ac89f2fd85b014b622cb1b7",
+        "demo.css": "6958e333e0fe0ca221b353a9bab091535e79d2528d5f0b84e01c4dfd70250769",
+        "demo.details": "41e58b2699d9c1745b7cf6ca6d01acb87c6973494212a01a719d724583988aec"
+      }
+    },
+    {
+      "stage": "chapter3/task2-starter",
+      "sha256": {
+        "demo.js": "055baba2d415ad45918c107e113a9f4e7c5be3750da3d8fd6df745998abd796e",
+        "demo.html": "db074818e73928e3df45731bf939fffbc4d1032aed8cc7c95aaa82c0904f2fd2",
+        "demo.css": "6958e333e0fe0ca221b353a9bab091535e79d2528d5f0b84e01c4dfd70250769",
+        "demo.details": "e73b37a3c06d00126b3aedd224dce5b2686589aeadf17ca30afa831cbc1921b7"
+      }
+    },
+    {
+      "stage": "chapter3/task2",
+      "sha256": {
+        "demo.js": "7b5f545f4b487c24f53857a626d1c5a3617b89f38195ab00aad9ac84168d2d6c",
+        "demo.html": "db074818e73928e3df45731bf939fffbc4d1032aed8cc7c95aaa82c0904f2fd2",
+        "demo.css": "6958e333e0fe0ca221b353a9bab091535e79d2528d5f0b84e01c4dfd70250769",
+        "demo.details": "aa729e284ed264640401648d53efe034ee030bdd0392227154a3d45471612d2a"
+      }
+    },
+    {
+      "stage": "chapter3/solution",
+      "sha256": {
+        "demo.js": "d31e55493973ef3203541bea5794341a0115973f969bee156cf6281142b8632e",
+        "demo.html": "db074818e73928e3df45731bf939fffbc4d1032aed8cc7c95aaa82c0904f2fd2",
+        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.details": "e58b876f84b8debb553cc40012779527aef526c5f0fb2fc14d7453d07d4c15e2"
+      }
+    },
+    {
+      "stage": "chapter4/starter",
+      "sha256": {
+        "demo.js": "d31e55493973ef3203541bea5794341a0115973f969bee156cf6281142b8632e",
+        "demo.html": "db074818e73928e3df45731bf939fffbc4d1032aed8cc7c95aaa82c0904f2fd2",
+        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.details": "8ad8045393fe792c5710e74c4569ad6a9d3143d1ad2fc62139b39b25ae86c76f"
+      }
+    },
+    {
+      "stage": "chapter4/task1",
+      "sha256": {
+        "demo.js": "3e726c8db28323632f7089da00b64f793b1fbbc1cade3c6d6be27638e4d3595a",
+        "demo.html": "d0a8ba857b09a2c3cc90241906ecab627198d82b5ff45af0cfadd9e89d54ff8d",
+        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.details": "2dcc29de954d2388d52b0dd3a0486cff12c6a4f94025dff88d5f008e9f640e8f"
+      }
+    },
+    {
+      "stage": "chapter4/task2-starter",
+      "sha256": {
+        "demo.js": "13c22c2b380cc62fe00d972eb95264dbaa8d8b9a22be475df8f32d2be76c2897",
+        "demo.html": "d0a8ba857b09a2c3cc90241906ecab627198d82b5ff45af0cfadd9e89d54ff8d",
+        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.details": "dfbb8c4145e3b76755575c18b113c90c4f53f05e0f1cbe91f68a640b85dbccf7"
+      }
+    },
+    {
+      "stage": "chapter4/task2",
+      "sha256": {
+        "demo.js": "221f1fa48f6dea1bc9b2e53ff45104740665389979407e8b04fc6a841b76727a",
+        "demo.html": "d0a8ba857b09a2c3cc90241906ecab627198d82b5ff45af0cfadd9e89d54ff8d",
+        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.details": "d5e7d42eba40773c2c17c16f83e1bccef5ac17759d0043030854657da07d6d0f"
+      }
+    },
+    {
+      "stage": "chapter4/solution",
+      "sha256": {
+        "demo.js": "c608fb4f1280f8b3cf379529beba8ed9c059e772a76d53ca7d8e3d0a333efbcc",
+        "demo.html": "d0a8ba857b09a2c3cc90241906ecab627198d82b5ff45af0cfadd9e89d54ff8d",
+        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.details": "b24337230e8bd08024197f95d645c1873d169badbb300cb109ce76c6237401de"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "chapter0/demo",
+      "to": "chapter1/starter",
+      "kind": "preparation",
+      "reviewed_changes": "第0章の攻撃1回の実演から反復ターン制へ。Characterにsprite（4番目）を追加。既存のisAlive・attack・攻撃結果の形式を利用し、生成・表示・ログ・リセット・勝敗判定、HTML/CSSの戦闘画面を追加。",
+      "evidence": [
+        {
+          "deck": "chapter1",
+          "slide": 2,
+          "anchors": [
+            "第0章は攻撃1回の実演だった",
+            "講師が画面表示・ターン進行・リセットを追加した"
+          ]
+        },
+        {
+          "deck": "chapter1",
+          "slide": 3,
+          "anchors": [
+            "constructor(name, hp, attackPower, sprite)",
+            "this.sprite = sprite;",
+            "第0章の3つの引数に、画面に表示する絵文字（sprite）を講師が追加した"
+          ]
+        },
+        {
+          "deck": "chapter1",
+          "slide": 4,
+          "anchors": [
+            "resetGame",
+            "render",
+            "nextTurn",
+            "logAttack"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter1/starter",
+      "to": "chapter1/task1",
+      "kind": "exercise",
+      "reviewed_changes": "仲間用FriendlySlime、変数・生成・描画・攻撃、勝利判定の変更。HTMLの表示テキストとCSSの体裁変更（既存のflex表示で3体を表示できるので受講者のHTML/CSS改修は不要）。ログ内のローカル変数名や余白の変更は学習上の新たな前提ではない。",
+      "evidence": [
+        {
+          "deck": "chapter1",
+          "slide": 5,
+          "anchors": [
+            "仲間は緑色、HP30、攻撃力5",
+            "HTML/CSSは変更不要"
+          ]
+        },
+        {
+          "deck": "chapter1",
+          "slide": 6,
+          "anchors": [
+            "class FriendlySlime extends Character",
+            "変数宣言・生成・表示・攻撃の処理を追加する"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter1/task1",
+      "to": "chapter1/task2",
+      "kind": "exercise",
+      "reviewed_changes": "敵・仲間両クラスの攻撃力5→7。",
+      "evidence": [
+        {
+          "deck": "chapter1",
+          "slide": 7,
+          "anchors": [
+            "両方5から7に変更"
+          ]
+        },
+        {
+          "deck": "chapter1",
+          "slide": 8,
+          "anchors": [
+            "片方だけ直すと、もう片方は5のままになる"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter1/task2",
+      "to": "chapter1/solution",
+      "kind": "improvement",
+      "reviewed_changes": "FriendlySlimeを除去し、Slimeのconstructor(name, sprite)と生成時の色指定に統一。",
+      "evidence": [
+        {
+          "deck": "chapter1",
+          "slide": 9,
+          "anchors": [
+            "super(name, 30, 7, sprite);",
+            "名前と色は作るときに指定"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter1/solution",
+      "to": "chapter2/starter",
+      "kind": "same",
+      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。",
+      "evidence": [
+        {
+          "deck": "chapter2",
+          "slide": 1,
+          "anchors": [
+            "敵と仲間は同じSlimeクラス"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter2/starter",
+      "to": "chapter2/task1",
+      "kind": "exercise",
+      "reviewed_changes": "SlimeのcanAttack、attack上書き・拒否結果。Character.attackの成功結果allowed: trueと、ログの拒否分岐を追加。HTML章名変更。",
+      "evidence": [
+        {
+          "deck": "chapter2",
+          "slide": 3,
+          "anchors": [
+            "allowed: false",
+            "logAttack"
+          ]
+        },
+        {
+          "deck": "chapter2",
+          "slide": 4,
+          "anchors": [
+            "成功ならallowed: true、拒否ならallowed: false",
+            "成功時の値はCharacter.attackにも追加した"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter2/task1",
+      "to": "chapter2/task2-starter",
+      "kind": "preparation",
+      "reviewed_changes": "Wizard追加・生成・描画・攻撃、attackNameで攻撃ログを区別、8組の攻撃可否確認UIとrenderAttackChecks。",
+      "evidence": [
+        {
+          "deck": "chapter2",
+          "slide": 5,
+          "anchors": [
+            "講師が魔法使いの生成・表示・攻撃と「攻撃可否」の確認欄を追加した",
+            "ログ用のattackNameは通常「攻撃」、魔法使いは「魔法」",
+            "確認欄はcanAttackの結果を表示する"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter2/task2-starter",
+      "to": "chapter2/task2",
+      "kind": "exercise",
+      "reviewed_changes": "canAttackを敵・仲間の個体条件と種類の列挙で8組の要求に対応させる。",
+      "evidence": [
+        {
+          "deck": "chapter2",
+          "slide": 5,
+          "anchors": [
+            "表の8組について可ならtrue、不可ならfalse"
+          ]
+        },
+        {
+          "deck": "chapter2",
+          "slide": 6,
+          "anchors": [
+            "敵と仲間は同じSlimeなのに、攻撃できる相手が違う"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter2/task2",
+      "to": "chapter2/solution",
+      "kind": "improvement",
+      "reviewed_changes": "Characterのteam（5番目）、Slimeの引数順（name, team, sprite）、所属判定へ。全員をcharacters配列にまとめ、living/enemies/allies・描画とターン進行を一般化、ログ関数名変更、#actors追加。攻撃可否8組は維持するが、敵は生存味方の先頭を攻撃し全員戦闘不能で敗北という別の準備改修も含む。",
+      "evidence": [
+        {
+          "deck": "chapter2",
+          "slide": 7,
+          "anchors": [
+            "Characterの第5引数に所属（team）を追加",
+            "Slimeは名前・所属・絵文字を受け取る",
+            "講師が全員をcharacters配列にまとめた",
+            "敵は生存する味方の先頭を攻撃し、味方全員が倒れると敗北する",
+            "ここで比較するのは8組の攻撃可否"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter2/solution",
+      "to": "chapter3/starter",
+      "kind": "same",
+      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。",
+      "evidence": [
+        {
+          "deck": "chapter3",
+          "slide": 1,
+          "anchors": [
+            "課題1に向けた準備済みの改修"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter3/starter",
+      "to": "chapter3/task1-starter",
+      "kind": "preparation",
+      "reviewed_changes": "敵A/B、選択欄、全員CPU操作。canAttackを共通関数へ、getTargetsで生存候補抽出。Slime.attack上書き・allowed・攻撃可否表を除去。playerControl/cpuControl、validateTarget、updateTargetOptions、全員のターンループとエラー処理、描画更新を追加。",
+      "evidence": [
+        {
+          "deck": "chapter3",
+          "slide": 1,
+          "anchors": [
+            "敵をA・Bの2体に増やし",
+            "今はプログラムが攻撃相手を決める"
+          ]
+        },
+        {
+          "deck": "chapter3",
+          "slide": 2,
+          "anchors": [
+            "講師が共通のcanAttack関数に置き換え、攻撃結果のallowedと攻撃可否の確認欄を除いた",
+            "function getTargets(actor)"
+          ]
+        },
+        {
+          "deck": "chapter3",
+          "slide": 3,
+          "anchors": [
+            "playerControl",
+            "攻撃相手を決めるだけ"
+          ]
+        },
+        {
+          "deck": "chapter3",
+          "slide": 4,
+          "anchors": [
+            "cpuControl",
+            "HPが最も多い相手"
+          ]
+        },
+        {
+          "deck": "chapter3",
+          "slide": 5,
+          "anchors": [
+            "validateTargetで候補内か確認して攻撃する",
+            "updateTargetOptionsで倒れた敵を選択欄から除く"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter3/task1-starter",
+      "to": "chapter3/task1",
+      "kind": "exercise",
+      "reviewed_changes": "nextTurnで味方のteamならplayerControl、敵ならcpuControlを選択。以後の処理は維持。",
+      "evidence": [
+        {
+          "deck": "chapter3",
+          "slide": 6,
+          "anchors": [
+            "味方はプレイヤー操作、敵はCPU操作",
+            "候補作成・攻撃・画面は変更不要"
+          ]
+        },
+        {
+          "deck": "chapter3",
+          "slide": 7,
+          "anchors": [
+            "どちらも標的を1体返すので、その後の攻撃処理は変える必要がない"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter3/task1",
+      "to": "chapter3/task2-starter",
+      "kind": "preparation",
+      "reviewed_changes": "チェック欄とfriendlySlime変数を追加（characters配列と同一インスタンス）。初期値は未チェックで、操作切替はまだ未実装。",
+      "evidence": [
+        {
+          "deck": "chapter3",
+          "slide": 8,
+          "anchors": [
+            "講師がチェック欄と変数",
+            "characters配列に入る仲間と同じ個体を指す",
+            "まだチェックしても仲間はプレイヤー操作のまま"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter3/task2-starter",
+      "to": "chapter3/task2",
+      "kind": "exercise",
+      "reviewed_changes": "仲間の個体比較とチェック状態の分岐を追加。",
+      "evidence": [
+        {
+          "deck": "chapter3",
+          "slide": 8,
+          "anchors": [
+            "チェックありなら仲間スライムだけCPU操作"
+          ]
+        },
+        {
+          "deck": "chapter3",
+          "slide": 9,
+          "anchors": [
+            "仲間だけ違う操作になったので"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter3/task2",
+      "to": "chapter3/solution",
+      "kind": "improvement",
+      "reviewed_changes": "Characterのcontroller（6番目）を追加し、各具象クラスへ関数を渡す。nextTurnはcontrollerを呼ぶ。チェックchangeイベントで仲間のcontrollerのみ変更、リセット時にも設定。CSS体裁変更。",
+      "evidence": [
+        {
+          "deck": "chapter3",
+          "slide": 10,
+          "anchors": [
+            "Characterの第6引数にcontrollerを追加",
+            "constructor(name, hp, attackPower, sprite, team, controller)",
+            "チェック変更時は仲間の関数だけを入れ替える",
+            "actor.controller(targets)"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter3/solution",
+      "to": "chapter4/starter",
+      "kind": "same",
+      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。",
+      "evidence": [
+        {
+          "deck": "chapter4",
+          "slide": 1,
+          "anchors": [
+            "第3章の改善例から始めよう"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter4/starter",
+      "to": "chapter4/task1",
+      "kind": "exercise",
+      "reviewed_changes": "lockedTargetとtrackingControlを追加。Aのみ追跡関数、初回・候補外時に選び直し、リセットで消去。HTML章名変更。",
+      "evidence": [
+        {
+          "deck": "chapter4",
+          "slide": 4,
+          "anchors": [
+            "敵Aだけ、最初の標的を追い続ける"
+          ]
+        },
+        {
+          "deck": "chapter4",
+          "slide": 5,
+          "anchors": [
+            "関数の外のlockedTargetに標的を保存する",
+            "Aだけにこの関数を渡し、リセット時には記憶を消す"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter4/task1",
+      "to": "chapter4/task2-starter",
+      "kind": "preparation",
+      "reviewed_changes": "講師がBにもtrackingControlを設定し、AとBが1件のlockedTargetを共有する意図的な初期状態。",
+      "evidence": [
+        {
+          "deck": "chapter4",
+          "slide": 6,
+          "anchors": [
+            "講師がBにもAと同じ追跡関数を渡した",
+            "BまでAが覚えた勇者を攻撃する"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter4/task2-starter",
+      "to": "chapter4/task2",
+      "kind": "exercise",
+      "reviewed_changes": "targetMemoriesにactorとtargetの組を保存、検索・登録・更新。追跡関数にactorを渡し、リセットで全件消去。",
+      "evidence": [
+        {
+          "deck": "chapter4",
+          "slide": 6,
+          "anchors": [
+            "同じ追跡関数を使ったまま、A・Bの記憶を分けよう"
+          ]
+        },
+        {
+          "deck": "chapter4",
+          "slide": 7,
+          "anchors": [
+            "const targetMemories = [];",
+            "actor.controller(targets, actor)",
+            "リセット時には全件消す"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "chapter4/task2",
+      "to": "chapter4/solution",
+      "kind": "improvement",
+      "reviewed_changes": "配列による対応管理を除去しTrackingControllerの独立インスタンスへ。状態不要な関数は維持、型に応じて関数またはchooseを呼ぶ。リセットでは部品ごと再生成。",
+      "evidence": [
+        {
+          "deck": "chapter4",
+          "slide": 8,
+          "anchors": [
+            "A用とB用に別々のTrackingControllerを作る",
+            "リセット時も部品を作り直すだけ"
+          ]
+        },
+        {
+          "deck": "chapter4",
+          "slide": 9,
+          "anchors": [
+            "渡されたものが関数ならその関数を、インスタンスならchooseを呼ぶ"
+          ]
+        }
+      ]
+    }
+  ]
+}

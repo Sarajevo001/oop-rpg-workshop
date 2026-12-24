@@ -103,12 +103,18 @@ main{width:100vw;height:100dvh;display:grid;place-items:center;padding:1rem 1rem
  .improvement-message{font-size:17px}
 }
 </style><style>.slide.expanded-explanation .feature.code{padding:.65rem .8rem}.slide.expanded-explanation{gap:clamp(.5rem,1vw,.85rem)}</style></head><body><main id="deck"><section class="slide"  aria-label="スライド1"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>第1章：仲間スライム、誕生！</h1><div class="feature ">敵スライム 🟦　＋　仲間スライム 🟩</div><p class="description">今あるRPGに仲間を増やしてみよう。</p><aside class="speaker" hidden>進行枠（1〜4ページ・5分）：第0章の続き。改善策は先に示さない。</aside></section>
-<section class="slide" hidden aria-label="スライド2"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>まずは、現在のゲーム</h1><div class="feature">勇者 HP40　⚔　敵スライム HP30</div><div class="learning-grid"><div class="learning-panel"><strong>現在の戦闘</strong>勇者が8ダメージ、敵が5ダメージ。勇者と敵だけが交互に攻撃する。</div><div class="learning-panel"><strong>コードの役割</strong>HeroとSlimeはそれぞれHPを持ち、攻撃する。画面表示や戦闘の進め方は別の関数で決めている。</div></div><p class="description">次の2ページで、仲間を増やす前のJavaScriptを確認しよう。</p><aside class="speaker" hidden>開始コードを開く前に、何がクラスで何が関数かを確認する。第0章のnewとattackを思い出してもらう。</aside></section>
-<section class="slide" hidden aria-label="スライド3"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>敵スライムはどう作られる？</h1><div class="detail excerpt-label">JavaScript（実コード抜粋）</div><div class="feature code" data-code-source="chapter1/starter">class Slime extends Character {
+<section class="slide" hidden aria-label="スライド2"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>まずは、現在のゲーム</h1><div class="feature">勇者 HP40　⚔　敵スライム HP30</div><div class="learning-grid"><div class="learning-panel"><strong>現在の戦闘</strong>勇者が8ダメージ、敵が5ダメージ。勇者と敵だけが交互に攻撃する。</div><div class="learning-panel"><strong>コードの役割</strong>HeroとSlimeはそれぞれHPを持ち、攻撃する。画面表示や戦闘の進め方は別の関数で決めている。</div></div><p class="description">第0章は攻撃1回の実演だった。第1章では、講師が画面表示・ターン進行・リセットを追加した。次の2ページで、仲間を増やす前のコードを確認しよう。</p><aside class="speaker" hidden>開始コードを開く前に、何がクラスで何が関数かを確認する。第0章のnewとattackを思い出してもらう。</aside></section>
+<section class="slide" hidden aria-label="スライド3"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>敵スライムはどう作られる？</h1><div class="detail excerpt-label">JavaScript（実コード抜粋）</div><div class="feature code" data-code-source="chapter1/starter">// Characterのコンストラクター（抜粋）
+  constructor(name, hp, attackPower, sprite) {
+    // 名前・HP・攻撃力の設定は省略
+    this.sprite = sprite;
+  }
+// Slimeの定義
+class Slime extends Character {
   constructor(name) {
     super(name, 30, 5, '🟦');
   }
-}</div><p class="description">SlimeはCharacterを継承しており、攻撃処理を書く必要はない。superで名前・HP30・攻撃力5・青い絵文字を指定する。</p><aside class="speaker">仲間も同じHP・攻撃力で色だけ緑にしたい。既存のSlimeと同じような種類の定義を作る方法を考えてもらう。</aside></section>
+}</div><p class="description">第0章の3つの引数に、画面に表示する絵文字（sprite）を講師が追加した。renderがこの値を表示する。SlimeはCharacterを継承し、superに名前・HP30・攻撃力5・青い絵文字を渡す。</p><aside class="speaker">spriteは見た目の情報で、renderが画面に表示する。攻撃力やHPの計算には使わない。Heroも同じ4引数でsuperを呼ぶ。仲間も同じHP・攻撃力で色だけ緑にしたい。既存のSlimeと同じような種類の定義を作る方法を考えてもらう。</aside></section>
 <section class="slide expanded-explanation" hidden aria-label="スライド4"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>生成・表示・ターン進行</h1><div class="detail excerpt-label">JavaScript（実コード抜粋）</div><div class="feature code" data-code-source="chapter1/starter" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">// resetGame：個体の生成
   hero = new Hero('勇者');
   enemySlime = new Slime('敵スライム');
