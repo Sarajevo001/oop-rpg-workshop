@@ -37,18 +37,6 @@ class Slime extends Character {
   constructor(name, sprite, team) {
     super(name, 30, 7, sprite, team);
   }
-  canAttack(target) {
-    if (this.team !== target.team) {
-      return true;
-    }
-    return false;
-  }
-  attack(target) {
-    if (this.canAttack(target) === false) {
-      return { actor: this, target: target, damage: 0, allowed: false };
-    }
-    return super.attack(target);
-  }
 }
 
 // 戦闘の進行と状態
@@ -85,6 +73,18 @@ class Battle {
   get attackResults() {
     return this.#attackResults;
   }
+  canAttack(actor, target) {
+    if (actor.team !== target.team) {
+      return true;
+    }
+    return false;
+  }
+  resolveAttack(actor, target) {
+    if (this.canAttack(actor, target) === false) {
+      return { actor: actor, target: target, damage: 0, allowed: false };
+    }
+    return actor.attack(target);
+  }
   advanceTurn() {
     if (this.finished === true) {
       return;
@@ -96,7 +96,7 @@ class Battle {
       if (targets.length === 0) {
         break;
       }
-      this.#attackResults.push(actor.attack(targets[0]));
+      this.#attackResults.push(this.resolveAttack(actor, targets[0]));
     }
     if (this.getLivingEnemies().length === 0) {
       this.#outcome = 'victory';
@@ -106,7 +106,7 @@ class Battle {
         if (targets.length === 0) {
           break;
         }
-        this.#attackResults.push(enemy.attack(targets[0]));
+        this.#attackResults.push(this.resolveAttack(enemy, targets[0]));
       }
       if (this.getLivingAllies().length === 0) {
         this.#outcome = 'defeat';
@@ -151,7 +151,7 @@ function renderAttackChecks(battle) {
     for (const target of battle.characters) {
       const row = document.createElement('li');
       let permissionText = '不可';
-      if (slime.canAttack(target) === true) {
+      if (battle.canAttack(slime, target) === true) {
         permissionText = '可';
       }
       row.textContent = slime.name + ' → ' + target.name + '：' + permissionText;
@@ -181,23 +181,34 @@ function renderBattleStatus(battle) {
   renderAttackChecks(battle);
 }
 
-// 操作の受付と画面更新
-let battle;
-function resetGame() {
-  battle = new Battle();
+function showBattleStart(battle) {
   const log = document.getElementById('log');
   log.replaceChildren();
   showMessage(log, `${battle.getLivingEnemies().length}体の敵スライムが現れた！`);
   renderBattleStatus(battle);
 }
-function nextTurn() {
-  if (battle.finished === true) {
-    return;
+
+// ゲームの進行と現在の戦闘の管理
+class Game {
+  #battle;
+  constructor() {
+    this.startBattle();
   }
-  battle.advanceTurn();
-  showTurn(battle);
-  renderBattleStatus(battle);
+  startBattle() {
+    this.#battle = new Battle();
+    showBattleStart(this.#battle);
+  }
+  nextTurn() {
+    if (this.#battle.finished === true) {
+      return;
+    }
+    this.#battle.advanceTurn();
+    showTurn(this.#battle);
+    renderBattleStatus(this.#battle);
+  }
 }
-document.getElementById('next-turn').addEventListener('click', nextTurn);
-document.getElementById('reset').addEventListener('click', resetGame);
-resetGame();
+
+// 操作の受付
+const game = new Game();
+document.getElementById('next-turn').addEventListener('click', () => game.nextTurn());
+document.getElementById('reset').addEventListener('click', () => game.startBattle());

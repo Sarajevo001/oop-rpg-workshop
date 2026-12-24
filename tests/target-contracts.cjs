@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
+const { withBattleTestAccess } = require('./fixtures/game-test-access.cjs');
 
 function element(tag = 'div') {
   const el = {
@@ -32,7 +33,7 @@ function load(file) {
     createElement(tag) { return element(tag); }
   };
   const context = vm.createContext({ document, console });
-  vm.runInContext(fs.readFileSync(file, 'utf8'), context, { filename: file });
+  vm.runInContext(withBattleTestAccess(fs.readFileSync(file, 'utf8')), context, { filename: file });
   return { context, elements };
 }
 let cases = 0;
@@ -45,27 +46,27 @@ for (const chapter of ['chapter3', 'chapter4']) {
     const file = path.join('src/public/examples', chapter, stage, 'demo.js');
     const { context, elements } = load(file);
     const run = source => vm.runInContext(source, context);
-    assert.equal(run('battle.getLivingEnemies().length > 0'), true, file);
-    assert.doesNotThrow(() => run('validateTarget(battle.getTargets(battle.getLivingAllies()[0]), battle.getLivingEnemies()[0])'), file);
-    for (const invalid of ['null', 'battle.getLivingAllies()[1]', '{team: "enemy", hp: 20}']) {
-      assert.throws(() => run('validateTarget(battle.getTargets(battle.getLivingAllies()[0]), ' + invalid + ')'), /不正/, file);
+    assert.equal(run('game.battleForTest.getLivingEnemies().length > 0'), true, file);
+    assert.doesNotThrow(() => run('validateTarget(game.battleForTest.getTargets(game.battleForTest.getLivingAllies()[0]), game.battleForTest.getLivingEnemies()[0])'), file);
+    for (const invalid of ['null', 'game.battleForTest.getLivingAllies()[1]', '{team: "enemy", hp: 20}']) {
+      assert.throws(() => run('validateTarget(game.battleForTest.getTargets(game.battleForTest.getLivingAllies()[0]), ' + invalid + ')'), /不正/, file);
     }
-    assert.equal(run('chooseCpuTarget(battle.getTargets(battle.getLivingEnemies()[0])) === battle.getLivingAllies()[0]'), true, file);
+    assert.equal(run('chooseCpuTarget(game.battleForTest.getTargets(game.battleForTest.getLivingEnemies()[0])) === game.battleForTest.getLivingAllies()[0]'), true, file);
     assert.throws(() => run('chooseCpuTarget([])'), /攻撃できる相手/, file);
     const select = elements.get('friend-target');
     select.appendChild({ value: '9999' });
     select.value = '9999';
-    run('playerSelection.select(readSelectedTarget(battle))');
-    assert.throws(() => run('validateTarget(battle.getTargets(battle.getLivingAllies()[0]), choosePlayerTarget(battle.getTargets(battle.getLivingAllies()[0])))'), /不正/, file);
+    run('playerSelection.select(readSelectedTarget(game.battleForTest))');
+    assert.throws(() => run('validateTarget(game.battleForTest.getTargets(game.battleForTest.getLivingAllies()[0]), choosePlayerTarget(game.battleForTest.getTargets(game.battleForTest.getLivingAllies()[0])))'), /不正/, file);
     select.value = '';
-    run('playerSelection.select(readSelectedTarget(battle))');
-    assert.throws(() => run('choosePlayerTarget(battle.getTargets(battle.getLivingAllies()[0]))'), /選択/, file);
-    run('playerSelection.refresh(battle.getLivingEnemies()); renderTargetOptions(battle)');
-    assert.equal(run('choosePlayerTarget(battle.getTargets(battle.getLivingAllies()[0])) === battle.getLivingEnemies()[0]'), true, file);
-    run('nextTurn()');
-    assert.equal(run('battle.turnNumber'), 1, file);
-    run('resetGame()');
-    assert.equal(run('battle.turnNumber'), 0, file);
+    run('playerSelection.select(readSelectedTarget(game.battleForTest))');
+    assert.throws(() => run('choosePlayerTarget(game.battleForTest.getTargets(game.battleForTest.getLivingAllies()[0]))'), /選択/, file);
+    run('playerSelection.refresh(game.battleForTest.getLivingEnemies()); renderTargetOptions(game.battleForTest)');
+    assert.equal(run('choosePlayerTarget(game.battleForTest.getTargets(game.battleForTest.getLivingAllies()[0])) === game.battleForTest.getLivingEnemies()[0]'), true, file);
+    run('game.nextTurn()');
+    assert.equal(run('game.battleForTest.turnNumber'), 1, file);
+    run('game.startBattle()');
+    assert.equal(run('game.battleForTest.turnNumber'), 0, file);
     cases += 12;
     console.log('PASS', file);
   }

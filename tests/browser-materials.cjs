@@ -1,4 +1,5 @@
 'use strict';
+const { withReselectionCheck } = require('./fixtures/game-test-access.cjs');
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -92,10 +93,11 @@ async function game(browser, stage, url, checkRequests = true) {
         assert.ok(await page.locator('#friend-target option').count() > 0, 'target options');
       }
       await page.locator('#next-turn').click();
-      assert.equal(await page.evaluate(() => battle.turnNumber), 1, 'turn advances');
+      assert.equal(await page.locator('#log section').count(), 1, 'turn advances');
+      assert.equal(await page.evaluate(() => typeof battle), 'undefined', 'no global current battle');
       assert.match(await page.locator('#log').innerText(), /ターン1/);
       await page.locator('#reset').click();
-      assert.equal(await page.evaluate(() => battle.turnNumber), 0, 'turn reset');
+      assert.equal(await page.locator('#log section').count(), 0, 'turn reset');
       assert.deepEqual(await actors.allTextContents(), initial, 'initial character state restored');
     }
     assert.deepEqual(errors, [], 'uncaught JavaScript errors');
@@ -591,6 +593,7 @@ async function checkStarterSelection(browser, origin) {
   try {
     await page.goto(origin + '/examples/chapter3/task1-starter/demo.html');
     const result = await page.evaluate(() => {
+      const battle = new Battle();
       const targets = battle.getTargets(battle.getLivingAllies()[0]);
       const select = document.getElementById('friend-target');
       select.value = String(battle.characters.indexOf(targets[0]));
@@ -732,11 +735,16 @@ async function checkReselectionInstructions(browser, origin, viewport) {
     }
     assert.equal(scripts[0], scripts[1]);
     for (const [stage, targetB] of [['chapter4/task1', '仲間スライム'], ['chapter4/task2', '魔法使い'], ['chapter4/solution', '魔法使い']]) {
-      const script = fs.readFileSync(material(stage, 'demo.js'), 'utf8') + '\n' + scripts[0];
+      const script = withReselectionCheck(fs.readFileSync(material(stage, 'demo.js'), 'utf8'), scripts[0]);
       const scriptRoute = '**/' + stage + '/demo.js';
       await page.route(scriptRoute, route => route.fulfill({ contentType: 'application/javascript; charset=utf-8', body: script }));
       for (const url of [origin + '/examples/' + stage + '/demo.html', origin.replace('localhost', 'fiddle.test') + '/fiddle/' + stage + '/']) {
         await page.goto(url);
+        await page.locator('#reset').click();
+        await page.locator('#friend-target').selectOption({ label: '敵スライムA' });
+        await page.locator('#next-turn').click();
+        await page.locator('#friend-target').selectOption({ label: '敵スライムB' });
+        await page.locator('#next-turn').click();
         const latest = page.locator('#log section').first();
         const log = await latest.innerText();
         assert.match(log, /ターン2/);

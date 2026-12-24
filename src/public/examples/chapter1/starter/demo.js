@@ -120,23 +120,34 @@ function renderBattleStatus(battle) {
   document.getElementById('next-turn').disabled = battle.finished;
 }
 
-// 操作の受付と画面更新
-let battle;
-function resetGame() {
-  battle = new Battle();
+function showBattleStart(battle) {
   const log = document.getElementById('log');
   log.replaceChildren();
   showMessage(log, '敵スライムが現れた！');
   renderBattleStatus(battle);
 }
-function nextTurn() {
-  if (battle.finished === true) {
-    return;
+
+// ゲームの進行と現在の戦闘の管理
+class Game {
+  #battle;
+  constructor() {
+    this.startBattle();
   }
-  battle.advanceTurn();
-  showTurn(battle);
-  renderBattleStatus(battle);
+  startBattle() {
+    this.#battle = new Battle();
+    showBattleStart(this.#battle);
+  }
+  nextTurn() {
+    if (this.#battle.finished === true) {
+      return;
+    }
+    this.#battle.advanceTurn();
+    showTurn(this.#battle);
+    renderBattleStatus(this.#battle);
+  }
 }
-document.getElementById('next-turn').addEventListener('click', nextTurn);
-document.getElementById('reset').addEventListener('click', resetGame);
-resetGame();
+
+// 操作の受付
+const game = new Game();
+document.getElementById('next-turn').addEventListener('click', () => game.nextTurn());
+document.getElementById('reset').addEventListener('click', () => game.startBattle());

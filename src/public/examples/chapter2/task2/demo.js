@@ -36,34 +36,6 @@ class Slime extends Character {
   constructor(name, sprite) {
     super(name, 30, 7, sprite);
   }
-  canAttack(target) {
-    // 既存のクラス判定に、特定の個体を区別する例外が増える。
-    if (this === battle.friendlySlime) {
-      if (target === battle.enemySlime) {
-        return true;
-      }
-      return false;
-    }
-    if (this === battle.enemySlime) {
-      if (target === battle.friendlySlime) {
-        return true;
-      }
-      if (target instanceof Hero) {
-        return true;
-      }
-      if (target instanceof Wizard) {
-        return true;
-      }
-      return false;
-    }
-    return false;
-  }
-  attack(target) {
-    if (this.canAttack(target) === false) {
-      return { actor: this, target: target, damage: 0, allowed: false };
-    }
-    return super.attack(target);
-  }
 }
 
 // 戦闘の進行と状態
@@ -92,23 +64,54 @@ class Battle {
   get attackResults() {
     return this.#attackResults;
   }
+  canAttack(actor, target) {
+    if ((actor instanceof Slime) === false) {
+      return true;
+    }
+    // 既存のクラス判定に、特定の個体を区別する例外が増える。
+    if (actor === this.friendlySlime) {
+      if (target === this.enemySlime) {
+        return true;
+      }
+      return false;
+    }
+    if (actor === this.enemySlime) {
+      if (target === this.friendlySlime) {
+        return true;
+      }
+      if (target instanceof Hero) {
+        return true;
+      }
+      if (target instanceof Wizard) {
+        return true;
+      }
+      return false;
+    }
+    return false;
+  }
+  resolveAttack(actor, target) {
+    if (this.canAttack(actor, target) === false) {
+      return { actor: actor, target: target, damage: 0, allowed: false };
+    }
+    return actor.attack(target);
+  }
   advanceTurn() {
     if (this.finished === true) {
       return;
     }
     this.#turnNumber++;
     this.#attackResults = [];
-    this.#attackResults.push(this.hero.attack(this.enemySlime));
+    this.#attackResults.push(this.resolveAttack(this.hero, this.enemySlime));
     if (this.enemySlime.isAlive() === true) {
-      this.#attackResults.push(this.friendlySlime.attack(this.enemySlime));
+      this.#attackResults.push(this.resolveAttack(this.friendlySlime, this.enemySlime));
     }
     if (this.enemySlime.isAlive() === true) {
-      this.#attackResults.push(this.wizard.attack(this.enemySlime));
+      this.#attackResults.push(this.resolveAttack(this.wizard, this.enemySlime));
     }
     if (this.enemySlime.isAlive() === false) {
       this.#outcome = 'victory';
     } else {
-      this.#attackResults.push(this.enemySlime.attack(this.hero));
+      this.#attackResults.push(this.resolveAttack(this.enemySlime, this.hero));
       if (this.hero.isAlive() === false) {
         this.#outcome = 'defeat';
       }
@@ -152,7 +155,7 @@ function renderAttackChecks(battle) {
     for (const target of [battle.hero, battle.enemySlime, battle.friendlySlime, battle.wizard]) {
       const row = document.createElement('li');
       let permissionText = '不可';
-      if (slime.canAttack(target) === true) {
+      if (battle.canAttack(slime, target) === true) {
         permissionText = '可';
       }
       row.textContent = slime.name + ' → ' + target.name + '：' + permissionText;
@@ -183,23 +186,34 @@ function renderBattleStatus(battle) {
   renderAttackChecks(battle);
 }
 
-// 操作の受付と画面更新
-let battle;
-function resetGame() {
-  battle = new Battle();
+function showBattleStart(battle) {
   const log = document.getElementById('log');
   log.replaceChildren();
   showMessage(log, 'スライムの攻撃可否ルールを検証中');
   renderBattleStatus(battle);
 }
-function nextTurn() {
-  if (battle.finished === true) {
-    return;
+
+// ゲームの進行と現在の戦闘の管理
+class Game {
+  #battle;
+  constructor() {
+    this.startBattle();
   }
-  battle.advanceTurn();
-  showTurn(battle);
-  renderBattleStatus(battle);
+  startBattle() {
+    this.#battle = new Battle();
+    showBattleStart(this.#battle);
+  }
+  nextTurn() {
+    if (this.#battle.finished === true) {
+      return;
+    }
+    this.#battle.advanceTurn();
+    showTurn(this.#battle);
+    renderBattleStatus(this.#battle);
+  }
 }
-document.getElementById('next-turn').addEventListener('click', nextTurn);
-document.getElementById('reset').addEventListener('click', resetGame);
-resetGame();
+
+// 操作の受付
+const game = new Game();
+document.getElementById('next-turn').addEventListener('click', () => game.nextTurn());
+document.getElementById('reset').addEventListener('click', () => game.startBattle());

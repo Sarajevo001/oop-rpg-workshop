@@ -36,12 +36,15 @@ for stage, source in sources.items():
     else:
         for expected in (
             "#outcome", "#attackResults",
+            "class Game {", "#battle;", "this.#battle = new Battle();",
+            "function showBattleStart(battle)", "const game = new Game();",
             "for (const attackResult of battle.attackResults)",
             "function showAttack(container, attackResult)",
             "function renderBattleStatus(battle)",
             "for (const character of battle.characters)",
         ):
             assert expected in source, f"{stage}: naming regression: {expected}"
+        assert not re.search(r"^(?:let|var) battle\b|^function resetGame\(", source, re.MULTILINE), stage
         # These three temporary DOM references are no longer needed:
         # construct, configure, and append each card child as one operation.
         assert not re.search(r"\b(?:spriteElement|nameElement|hpElement)\b", source), stage
@@ -61,7 +64,7 @@ excerpt_count = 0
 for deck in ("chapter0", "chapter1", "chapter2", "chapter3", "chapter4", "summary"):
     html = (ROOT / "presentations" / deck / "index.html").read_text(encoding="utf-8")
     for slide in re.findall(r'<section class="slide[^"]*"[^>]*>[\s\S]*?</section>', html):
-        for stage, content in re.findall(r'<div class="feature code" data-code-source="([^"]+)"[^>]*>([\s\S]*?)</div>', slide):
+        for stage, content in re.findall(r'<div class="feature code"[^>]*?\bdata-code-source="([^"]+)"[^>]*>([\s\S]*?)</div>', slide):
             assert stage in sources, stage
             for line in unescape(content).splitlines():
                 line = line.strip()
@@ -99,8 +102,8 @@ for deck, patterns in (
         r"    if \(this\.enemySlime\.isAlive\(\) === true\) \{\n      this\.#attackResults.push\(this\.friendlySlime\.attack\(this\.enemySlime\)\);\n    \}",
     )),
     ("chapter2", (
-        r"  canAttack\(target\) \{[\s\S]*?\n  \}",
-        r"    if \(this\.canAttack\(target\) === false\) \{[\s\S]*?\n    \}",
+        r"  canAttack\(actor, target\) \{[\s\S]*?\n  \}",
+        r"  resolveAttack\(actor, target\) \{[\s\S]*?\n  \}",
     )),
     ("chapter3", (
         r"      let target;\n      if \(actor\.team === \'friend\'\) \{[\s\S]*?\n      validateTarget\(targets, target\);\n      this\.#attackResults.push\(actor\.attack\(target\)\);",
@@ -116,7 +119,7 @@ for deck, patterns in (
         item for item in re.findall(r'<section class="slide[^"]*"[^>]*>[\s\S]*?</section>', html)
         if re.search(r"<h1>課題1：実装例(?:を確認)?</h1>", item)
     )
-    blocks = re.findall(r'<div class="feature code" data-code-source="([^"]+)"[^>]*>([\s\S]*?)</div>', slide)
+    blocks = re.findall(r'<div class="feature code"[^>]*?\bdata-code-source="([^"]+)"[^>]*>([\s\S]*?)</div>', slide)
     excerpts = [normalize(unescape(content)) for source, content in blocks if source == stage]
     for pattern in patterns:
         expected = normalize(re.search(pattern, sources[stage]).group())

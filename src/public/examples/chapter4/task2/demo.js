@@ -207,6 +207,9 @@ function showTurn(battle) {
     showMessage(section, '味方が全員倒れた');
   }
   document.getElementById('log').prepend(section);
+  if (battle.outcome === 'interrupted') {
+    showMessage(document.getElementById('log'), '戦闘を中断しました。「最初から」で再開してください。');
+  }
 }
 function renderTargetOptions(battle) {
   const targetSelectElement = document.getElementById('friend-target');
@@ -257,45 +260,53 @@ function renderBattleStatus(battle) {
   renderTargetOptions(battle);
 }
 
-// 操作の受付と画面更新
-let battle;
-function resetGame() {
-  targetMemories.length = 0;
-  battle = new Battle();
-  playerSelection.select(null);
-  playerSelection.refresh(battle.getLivingEnemies());
+function showBattleStart(battle) {
   document.getElementById('auto-friend').checked = false;
   const log = document.getElementById('log');
   log.replaceChildren();
   showMessage(log, `${battle.getLivingEnemies().length}体の敵スライムが現れた！`);
   renderBattleStatus(battle);
 }
-function nextTurn() {
-  if (battle.finished === true) {
-    return;
+
+// ゲームの進行と現在の戦闘の管理
+class Game {
+  #battle;
+  constructor() {
+    this.startBattle();
   }
-  playerSelection.select(readSelectedTarget(battle));
-  try {
-    battle.advanceTurn();
-  } catch (error) {
-    battle.interrupt();
-    console.error(error);
+  startBattle() {
+    targetMemories.length = 0;
+    this.#battle = new Battle();
+    playerSelection.select(null);
+    playerSelection.refresh(this.#battle.getLivingEnemies());
+    showBattleStart(this.#battle);
   }
-  playerSelection.refresh(battle.getLivingEnemies());
-  showTurn(battle);
-  if (battle.outcome === 'interrupted') {
-    showMessage(document.getElementById('log'), '戦闘を中断しました。「最初から」で再開してください。');
+  nextTurn() {
+    if (this.#battle.finished === true) {
+      return;
+    }
+    playerSelection.select(readSelectedTarget(this.#battle));
+    try {
+      this.#battle.advanceTurn();
+    } catch (error) {
+      this.#battle.interrupt();
+      console.error(error);
+    }
+    playerSelection.refresh(this.#battle.getLivingEnemies());
+    showTurn(this.#battle);
+    renderBattleStatus(this.#battle);
   }
-  renderBattleStatus(battle);
+  changeFriendlySlimeControl(cpuEnabled) {
+    if (cpuEnabled === true) {
+      this.#battle.friendlySlime.setTargetSelector(chooseCpuTarget);
+    } else {
+      this.#battle.friendlySlime.setTargetSelector(choosePlayerTarget);
+    }
+  }
 }
-function changeFriendlySlimeControl() {
-  if (document.getElementById('auto-friend').checked === true) {
-    battle.friendlySlime.setTargetSelector(chooseCpuTarget);
-  } else {
-    battle.friendlySlime.setTargetSelector(choosePlayerTarget);
-  }
-}
-document.getElementById('auto-friend').addEventListener('change', changeFriendlySlimeControl);
-document.getElementById('next-turn').addEventListener('click', nextTurn);
-document.getElementById('reset').addEventListener('click', resetGame);
-resetGame();
+
+// 操作の受付
+const game = new Game();
+document.getElementById('auto-friend').addEventListener('change', () => game.changeFriendlySlimeControl(document.getElementById('auto-friend').checked));
+document.getElementById('next-turn').addEventListener('click', () => game.nextTurn());
+document.getElementById('reset').addEventListener('click', () => game.startBattle());

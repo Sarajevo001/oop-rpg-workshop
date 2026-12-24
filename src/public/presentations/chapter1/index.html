@@ -115,7 +115,10 @@ class Slime extends Character {
     super(name, 30, 5, '🟦');
   }
 }</div><p class="description">第0章の3つの引数に、画面に表示する絵文字（sprite）を講師が追加した。renderBattleStatusがこの値を表示する。SlimeはCharacterを継承し、superに名前・HP30・攻撃力5・青い絵文字を渡す。</p><aside class="speaker">spriteは見た目の情報で、renderBattleStatusが画面に表示する。攻撃力やHPの計算には使わない。Heroも同じ4引数でsuperを呼ぶ。仲間も同じHP・攻撃力で色だけ緑にしたい。既存のSlimeと同じような種類の定義を作る方法を考えてもらう。</aside></section>
-<section class="slide expanded-explanation" hidden aria-label="スライド4"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>生成・表示・ターン進行</h1><div class="detail excerpt-label">JavaScript（実コード抜粋）</div><div class="feature code" data-code-source="chapter1/starter" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">// Battleのコンストラクター
+<section class="slide expanded-explanation" hidden aria-label="スライド4"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>生成・表示・ターン進行</h1><div class="detail excerpt-label">JavaScript（実コード抜粋）</div><div class="feature code" data-code-source="chapter1/starter" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">// Gameの現在の戦闘（抜粋）
+  #battle;
+    this.#battle = new Battle();
+// Battleのコンストラクター
     this.hero = new Hero('勇者');
     this.enemySlime = new Slime('敵スライム');
 // characters：表示する個体
@@ -126,7 +129,7 @@ class Slime extends Character {
       this.#outcome = 'victory';
       return;
     }
-    this.#attackResults.push(this.enemySlime.attack(this.hero));</div><p class="description">「最初から」でresetGameが新しいBattleを作る。Battleは参加者・ターン数・勝敗を管理し、advanceTurnで1ターン進める。charactersは画面に表示する個体を返す。renderBattleStatusは表示だけを行う。isAlive()はHPが0より大きければtrueを返す。finishedは戦闘終了ならtrue。showAttackは攻撃結果を文章にする。</p><aside class="speaker">resetGameはBattleを作り直し、初期状態を表示する。Battleのコンストラクターで個体を作り、charactersで一覧を返す。advanceTurnは勇者の攻撃、勝利判定、敵の攻撃、敗北判定の順。攻撃結果を配列に記録し、進行が終わってからshowTurnとrenderBattleStatusで表示する。クラスを定義しただけでは、ゲームへの参加や表示はされない。どの関数で何をするか確認する。HTML/CSSやボタンのイベント登録は変更不要。</aside></section>
+    this.#attackResults.push(this.enemySlime.attack(this.hero));</div><p class="description">Gameは現在の戦闘を#battleに保持する。#battleはGameの中だけで扱える。「最初から」でstartBattleが新しいBattleを作る。Battleは参加者・ターン数・勝敗を管理し、advanceTurnで1ターン進める。charactersは画面に表示する個体を返す。renderBattleStatusは表示だけを行う。isAlive()はHPが0より大きければtrueを返す。finishedは戦闘終了ならtrue。showAttackは攻撃結果を文章にする。</p><aside class="speaker">Gameはゲーム全体の進行役。#battleはGameの中だけで扱う。「最初から」はstartBattleを呼び、Battleを作り直してshowBattleStartに渡す。「次のターン」はnextTurnを呼び、戦闘を進めてから結果を表示する。Battleのコンストラクターで個体を作り、charactersで一覧を返す。advanceTurnは勇者の攻撃、勝利判定、敵の攻撃、敗北判定の順。攻撃結果を配列に記録し、進行が終わってからshowTurnとrenderBattleStatusで表示する。クラスを定義しただけでは、ゲームへの参加や表示はされない。どの関数で何をするか確認する。HTML/CSSやボタンのイベント登録は変更不要。</aside></section>
 <section class="slide exercise-slide" aria-label="スライド5" hidden><div class="kicker">RPG WORKSHOP / 第1章</div><h1>課題1：仲間スライムを追加しよう</h1><div class="try-sticker" aria-label="ここから実装に挑戦">LET'S TRY!!</div><div class="feature">🧑‍🦱 勇者 ＋ 🟩 仲間スライム VS 🟦 敵スライム</div><div class="learning-grid"><div class="learning-panel"><strong>追加要求</strong><ul class="learning-steps"><li>仲間は緑色、HP30、攻撃力5。敵スライムを参考に作る。</li><li>勇者と仲間は敵を、敵は勇者を攻撃する。順番は勇者、仲間、敵。敵を倒した時点で終了する。</li></ul></div><div class="learning-panel"><strong>動作確認</strong><ul class="learning-steps"><li>最初のターンで敵HPは30から17、勇者HPは40から35。</li><li>「最初から」で3体のHPと表示・ログが初期状態に戻る。</li></ul></div></div><p class="description">JavaScriptで仲間を作り、画面に表示し、戦闘に参加させよう。仲間の作り方は自由。HTML/CSSは変更不要。</p><div class="exercise-start"><span class="exercise-start-label">課題1の開始コード</span><a href="../../examples/chapter1/starter/demo.html">改修スタート用コードを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter1/starter/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter1/starter" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a></div><aside class="speaker" hidden>進行枠（5ページ・8分）：まず要求を読み合わせ、既存のクラスと処理を手掛かりに着手してもらう。最初のターンを実行して攻撃ログとHPを確認。勝利・リセットも確認。時間到達時は実装例へ進む。</aside></section>
 <section class="slide expanded-explanation" hidden aria-label="スライド6"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>課題1：実装例を確認</h1><div class="feature code" data-code-source="chapter1/task1" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">class FriendlySlime extends Character {
   constructor(name) {
