@@ -45,25 +45,27 @@ for (const chapter of ['chapter3', 'chapter4']) {
     const file = path.join('src/public/examples', chapter, stage, 'demo.js');
     const { context, elements } = load(file);
     const run = source => vm.runInContext(source, context);
-    assert.equal(run('enemies().length > 0'), true, file);
-    assert.doesNotThrow(() => run('validateTarget(getTargets(allies()[0]), enemies()[0])'), file);
-    for (const invalid of ['null', 'allies()[1]', '{team: "enemy", hp: 20}']) {
-      assert.throws(() => run('validateTarget(getTargets(allies()[0]), ' + invalid + ')'), /不正/, file);
+    assert.equal(run('battle.getLivingEnemies().length > 0'), true, file);
+    assert.doesNotThrow(() => run('validateTarget(battle.getTargets(battle.getLivingAllies()[0]), battle.getLivingEnemies()[0])'), file);
+    for (const invalid of ['null', 'battle.getLivingAllies()[1]', '{team: "enemy", hp: 20}']) {
+      assert.throws(() => run('validateTarget(battle.getTargets(battle.getLivingAllies()[0]), ' + invalid + ')'), /不正/, file);
     }
-    assert.equal(run('cpuControl(getTargets(enemies()[0])) === allies()[0]'), true, file);
-    assert.throws(() => run('cpuControl([])'), /攻撃できる相手/, file);
+    assert.equal(run('chooseCpuTarget(battle.getTargets(battle.getLivingEnemies()[0])) === battle.getLivingAllies()[0]'), true, file);
+    assert.throws(() => run('chooseCpuTarget([])'), /攻撃できる相手/, file);
     const select = elements.get('friend-target');
     select.appendChild({ value: '9999' });
     select.value = '9999';
-    assert.throws(() => run('validateTarget(getTargets(allies()[0]), playerControl(getTargets(allies()[0])))'), /不正/, file);
+    run('playerSelection.select(readSelectedTarget(battle))');
+    assert.throws(() => run('validateTarget(battle.getTargets(battle.getLivingAllies()[0]), getPlayerTarget(battle.getTargets(battle.getLivingAllies()[0])))'), /不正/, file);
     select.value = '';
-    assert.throws(() => run('playerControl(getTargets(allies()[0]))'), /選択/, file);
-    run('updateTargetOptions()');
-    assert.equal(run('playerControl(getTargets(allies()[0])) === enemies()[0]'), true, file);
+    run('playerSelection.select(readSelectedTarget(battle))');
+    assert.throws(() => run('getPlayerTarget(battle.getTargets(battle.getLivingAllies()[0]))'), /選択/, file);
+    run('playerSelection.refresh(battle.getLivingEnemies()); renderTargetOptions(battle)');
+    assert.equal(run('getPlayerTarget(battle.getTargets(battle.getLivingAllies()[0])) === battle.getLivingEnemies()[0]'), true, file);
     run('nextTurn()');
-    assert.equal(run('turnNumber'), 1, file);
+    assert.equal(run('battle.turnNumber'), 1, file);
     run('resetGame()');
-    assert.equal(run('turnNumber'), 0, file);
+    assert.equal(run('battle.turnNumber'), 0, file);
     cases += 12;
     console.log('PASS', file);
   }

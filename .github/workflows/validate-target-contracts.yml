@@ -27,7 +27,12 @@ jobs:
           done < <(find src/public/examples -name '*.js' -print0)
       - name: Test normal and abnormal target selection
         run: node tests/target-contracts.cjs
+      - name: Fetch responsibility migration baseline
+        if: github.ref == 'refs/heads/improve/responsibility-layout-20261224' || github.head_ref == 'improve/responsibility-layout-20261224' || (github.ref == 'refs/heads/main' && github.event.before == '8e4545d4fcfaaf56f79a9128f25ad29d46e6b980')
+        run: git fetch --no-tags --depth=1 origin 8e4545d4fcfaaf56f79a9128f25ad29d46e6b980
       - name: Verify actual RPG teaching stages and design comparisons
+        env:
+          RPG_BEHAVIOR_BASELINE: ${{ (github.ref == 'refs/heads/improve/responsibility-layout-20261224' || github.head_ref == 'improve/responsibility-layout-20261224' || (github.ref == 'refs/heads/main' && github.event.before == '8e4545d4fcfaaf56f79a9128f25ad29d46e6b980')) && '8e4545d4fcfaaf56f79a9128f25ad29d46e6b980' || '' }}
         run: node tests/verify_rpg_redesign.cjs
       - name: Install pinned browser test dependency
         run: npm install --no-save --no-package-lock playwright@1.56.1
@@ -39,5 +44,5 @@ jobs:
         run: git fetch --no-tags --depth=1 origin 23e3cc3d1e36ffa8e38b4f9cf9948e48159a1542
       - name: Test actual Chromium rendering and file saving
         env:
-          RPG_BEHAVIOR_BASELINE: ${{ (github.ref == 'refs/heads/feature-readable-rpg-layout' || (github.ref == 'refs/heads/main' && github.event.before == '2be5b89807b8158db41707ad8915d16f4ea2d89c')) && '23e3cc3d1e36ffa8e38b4f9cf9948e48159a1542' || '' }}
+          RPG_BEHAVIOR_BASELINE: ${{ (github.ref == 'refs/heads/feature-readable-rpg-layout' || (github.ref == 'refs/heads/main' && github.event.before == '2be5b89807b8158db41707ad8915d16f4ea2d89c')) && '23e3cc3d1e36ffa8e38b4f9cf9948e48159a1542' || (github.ref == 'refs/heads/improve/responsibility-layout-20261224' || github.head_ref == 'improve/responsibility-layout-20261224' || (github.ref == 'refs/heads/main' && github.event.before == '8e4545d4fcfaaf56f79a9128f25ad29d46e6b980')) && '8e4545d4fcfaaf56f79a9128f25ad29d46e6b980' || '' }}
         run: node tests/browser-materials.cjs

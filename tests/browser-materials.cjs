@@ -92,10 +92,10 @@ async function game(browser, stage, url, checkRequests = true) {
         assert.ok(await page.locator('#friend-target option').count() > 0, 'target options');
       }
       await page.locator('#next-turn').click();
-      assert.equal(await page.evaluate(() => turnNumber), 1, 'turn advances');
+      assert.equal(await page.evaluate(() => battle.turnNumber), 1, 'turn advances');
       assert.match(await page.locator('#log').innerText(), /ターン1/);
       await page.locator('#reset').click();
-      assert.equal(await page.evaluate(() => turnNumber), 0, 'turn reset');
+      assert.equal(await page.evaluate(() => battle.turnNumber), 0, 'turn reset');
       assert.deepEqual(await actors.allTextContents(), initial, 'initial character state restored');
     }
     assert.deepEqual(errors, [], 'uncaught JavaScript errors');
@@ -590,14 +590,16 @@ async function checkStarterSelection(browser, origin) {
   try {
     await page.goto(origin + '/examples/chapter3/task1-starter/demo.html');
     const result = await page.evaluate(() => {
-      const targets = getTargets(allies()[0]);
+      const targets = battle.getTargets(battle.getLivingAllies()[0]);
       const select = document.getElementById('friend-target');
-      select.value = String(characters.indexOf(targets[0]));
-      const valid = playerControl(targets) === targets[0];
+      select.value = String(battle.characters.indexOf(targets[0]));
+      playerSelection.select(readSelectedTarget(battle));
+      const valid = getPlayerTarget(targets) === targets[0];
       select.value = '';
+      playerSelection.select(readSelectedTarget(battle));
       let emptyRejected = false;
       try {
-        playerControl(targets);
+        getPlayerTarget(targets);
       } catch (error) {
         emptyRejected = error.message.includes('選択');
       }
@@ -605,15 +607,16 @@ async function checkStarterSelection(browser, origin) {
       option.value = '9999';
       select.appendChild(option);
       select.value = '9999';
+      playerSelection.select(readSelectedTarget(battle));
       let invalidRejected = false;
       try {
-        validateTarget(targets, playerControl(targets));
+        validateTarget(targets, getPlayerTarget(targets));
       } catch (error) {
         invalidRejected = error.message.includes('不正');
       }
       let cpuEmptyRejected = false;
       try {
-        cpuControl([]);
+        chooseCpuTarget([]);
       } catch (error) {
         cpuEmptyRejected = error.message.includes('攻撃できる相手');
       }

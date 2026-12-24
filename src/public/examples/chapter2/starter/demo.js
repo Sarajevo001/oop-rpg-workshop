@@ -30,28 +30,82 @@ class Slime extends Character {
     super(name, 30, 7, sprite);
   }
 }
-let hero;
-let enemySlime;
-let friendlySlime;
-let finished;
-let turnNumber = 0;
-let currentTurnLog = null;
-function logAttack(result) {
-  showMessage(`${result.actor.name}の攻撃！ ${result.target.name}に${result.damage}ダメージ！`);
-}
-function showMessage(message) {
-  const p = document.createElement('p');
-  p.textContent = message;
-  if (currentTurnLog === null || currentTurnLog === undefined) {
-    document.querySelector('#log').appendChild(p);
-  } else {
-    currentTurnLog.appendChild(p);
+
+// 戦闘の進行と状態
+class Battle {
+  #turnNumber = 0;
+  #result = null;
+  #attacks = [];
+  constructor() {
+    this.hero = new Hero('勇者');
+    this.enemySlime = new Slime('敵スライム', '🟦');
+    this.friendlySlime = new Slime('仲間スライム', '🟩');
+  }
+  get characters() {
+    return [this.hero, this.enemySlime, this.friendlySlime];
+  }
+  get turnNumber() {
+    return this.#turnNumber;
+  }
+  get result() {
+    return this.#result;
+  }
+  get finished() {
+    return this.#result !== null;
+  }
+  get attacks() {
+    return this.#attacks;
+  }
+  advanceTurn() {
+    if (this.finished === true) {
+      return;
+    }
+    this.#turnNumber++;
+    this.#attacks = [];
+    this.#attacks.push(this.hero.attack(this.enemySlime));
+    if (this.enemySlime.isAlive() === true) {
+      this.#attacks.push(this.friendlySlime.attack(this.enemySlime));
+    }
+    if (this.enemySlime.isAlive() === false) {
+      this.#result = 'victory';
+    } else {
+      this.#attacks.push(this.enemySlime.attack(this.hero));
+      if (this.hero.isAlive() === false) {
+        this.#result = 'defeat';
+      }
+    }
   }
 }
-function render() {
-  const host = document.querySelector('.battle');
-  host.replaceChildren();
-  for (const actor of [hero, enemySlime, friendlySlime]) {
+
+// 画面表示
+function showMessage(container, message) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = message;
+  container.appendChild(paragraph);
+}
+function showAttack(container, result) {
+  showMessage(container, `${result.actor.name}の攻撃！ ${result.target.name}に${result.damage}ダメージ！`);
+}
+function showTurn(battle) {
+  const section = document.createElement('section');
+  const heading = document.createElement('h3');
+  heading.textContent = 'ターン' + battle.turnNumber;
+  section.appendChild(heading);
+  for (const attack of battle.attacks) {
+    showAttack(section, attack);
+  }
+  if (battle.result === 'victory') {
+    showMessage(section, '敵スライムを倒した！');
+  }
+  if (battle.result === 'defeat') {
+    showMessage(section, '勇者は倒れた……。');
+  }
+  document.getElementById('log').prepend(section);
+}
+function render(battle) {
+  const characterList = document.querySelector('.battle');
+  characterList.replaceChildren();
+  for (const actor of battle.characters) {
     const card = document.createElement('section');
     card.className = 'character';
     const sprite = document.createElement('div');
@@ -63,50 +117,28 @@ function render() {
     hp.className = 'hp';
     hp.textContent = `HP: ${actor.hp}`;
     card.append(sprite, name, hp);
-    host.appendChild(card);
+    characterList.appendChild(card);
   }
-  document.querySelector('#next-turn').disabled = finished;
+  document.getElementById('next-turn').disabled = battle.finished;
 }
-function beginTurnLog() {
-  const section = document.createElement('section');
-  const heading = document.createElement('h3');
-  heading.textContent = 'ターン' + (++turnNumber);
-  section.appendChild(heading);
-  document.querySelector('#log').prepend(section);
-  currentTurnLog = section;
+
+// 操作の受付と画面更新
+let battle;
+function resetGame() {
+  battle = new Battle();
+  const log = document.getElementById('log');
+  log.replaceChildren();
+  showMessage(log, '仲間スライムが加勢した！');
+  render(battle);
 }
 function nextTurn() {
-  if (finished === true) {
+  if (battle.finished === true) {
     return;
   }
-  beginTurnLog();
-  logAttack(hero.attack(enemySlime));
-  if (enemySlime.isAlive() === true) {
-    logAttack(friendlySlime.attack(enemySlime));
-  }
-  if (enemySlime.isAlive() === false) {
-    showMessage('敵スライムを倒した！');
-    finished = true;
-  } else {
-    logAttack(enemySlime.attack(hero));
-    if (hero.isAlive() === false) {
-      showMessage('勇者は倒れた……。');
-      finished = true;
-    }
-  }
-  render();
+  battle.advanceTurn();
+  showTurn(battle);
+  render(battle);
 }
-function resetGame() {
-  hero = new Hero('勇者');
-  enemySlime = new Slime('敵スライム', '🟦');
-  friendlySlime = new Slime('仲間スライム', '🟩');
-  finished = false;
-  turnNumber = 0;
-  currentTurnLog = null;
-  document.querySelector('#log').replaceChildren();
-  showMessage('仲間スライムが加勢した！');
-  render();
-}
-document.querySelector('#next-turn').addEventListener('click', nextTurn);
-document.querySelector('#reset').addEventListener('click', resetGame);
+document.getElementById('next-turn').addEventListener('click', nextTurn);
+document.getElementById('reset').addEventListener('click', resetGame);
 resetGame();

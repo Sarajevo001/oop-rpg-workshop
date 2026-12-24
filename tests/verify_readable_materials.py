@@ -65,15 +65,15 @@ for stage, marker, pattern in (
 for deck, patterns in (
     ("chapter1", (
         r"class FriendlySlime extends Character \{[\s\S]*?\n\}",
-        r"  friendlySlime = new FriendlySlime\([^\n]+",
-        r"  if \(enemySlime\.isAlive\(\) === true\) \{\n    logAttack\(friendlySlime\.attack\(enemySlime\)\);\n  \}",
+        r"    this\.friendlySlime = new FriendlySlime\([^\n]+",
+        r"    if \(this\.enemySlime\.isAlive\(\) === true\) \{\n      this\.#attacks.push\(this\.friendlySlime\.attack\(this\.enemySlime\)\);\n    \}",
     )),
     ("chapter2", (
         r"  canAttack\(target\) \{[\s\S]*?\n  \}",
         r"    if \(this\.canAttack\(target\) === false\) \{[\s\S]*?\n    \}",
     )),
     ("chapter3", (
-        r"    let target;\n    if \(actor\.team === \'friend\'\) \{[\s\S]*?\n    validateTarget\(targets, target\);\n    logAttack\(actor\.attack\(target\)\);",
+        r"      let target;\n      if \(actor\.team === \'friend\'\) \{[\s\S]*?\n      validateTarget\(targets, target\);\n      this\.#attacks.push\(actor\.attack\(target\)\);",
     )),
     ("chapter4", (
         r"let lockedTarget = null;",
