@@ -1,8 +1,8 @@
 # 第3章「仲間スライム、誰が操作するねん！」
 
 - starter：第2章改善例をそのまま引き継ぐ章冒頭デモ。
-- task1-starter：敵A/B、選択欄、Battle.getTargets・chooseCpuTarget・getPlayerTarget・validateTargetを準備。全員CPUで操作。チェック欄なし。
-- task1：味方はgetPlayerTarget、敵はchooseCpuTarget。所属による条件分岐の例。
+- task1-starter：敵A/B、選択欄、Battle.getTargets・chooseCpuTarget・choosePlayerTarget・validateTargetを準備。全員CPUで操作。チェック欄なし。
+- task1：味方はchoosePlayerTarget、敵はchooseCpuTarget。所属による条件分岐の例。
 - task2-starter：チェック欄・仲間参照を準備したが、操作方式は課題1のまま。
 - task2：仲間だけCPUにする条件を追加。
 - solution：各個体に操作関数を渡し、チェック変更時に仲間だけ差し替える。

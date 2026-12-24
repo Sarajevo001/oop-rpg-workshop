@@ -114,19 +114,19 @@ class Slime extends Character {
   constructor(name) {
     super(name, 30, 5, '🟦');
   }
-}</div><p class="description">第0章の3つの引数に、画面に表示する絵文字（sprite）を講師が追加した。renderがこの値を表示する。SlimeはCharacterを継承し、superに名前・HP30・攻撃力5・青い絵文字を渡す。</p><aside class="speaker">spriteは見た目の情報で、renderが画面に表示する。攻撃力やHPの計算には使わない。Heroも同じ4引数でsuperを呼ぶ。仲間も同じHP・攻撃力で色だけ緑にしたい。既存のSlimeと同じような種類の定義を作る方法を考えてもらう。</aside></section>
+}</div><p class="description">第0章の3つの引数に、画面に表示する絵文字（sprite）を講師が追加した。renderBattleStatusがこの値を表示する。SlimeはCharacterを継承し、superに名前・HP30・攻撃力5・青い絵文字を渡す。</p><aside class="speaker">spriteは見た目の情報で、renderBattleStatusが画面に表示する。攻撃力やHPの計算には使わない。Heroも同じ4引数でsuperを呼ぶ。仲間も同じHP・攻撃力で色だけ緑にしたい。既存のSlimeと同じような種類の定義を作る方法を考えてもらう。</aside></section>
 <section class="slide expanded-explanation" hidden aria-label="スライド4"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>生成・表示・ターン進行</h1><div class="detail excerpt-label">JavaScript（実コード抜粋）</div><div class="feature code" data-code-source="chapter1/starter" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">// Battleのコンストラクター
     this.hero = new Hero('勇者');
     this.enemySlime = new Slime('敵スライム');
 // characters：表示する個体
     return [this.hero, this.enemySlime];
 // advanceTurn：攻撃と終了判定
-    this.#attacks.push(this.hero.attack(this.enemySlime));
+    this.#attackResults.push(this.hero.attack(this.enemySlime));
     if (this.enemySlime.isAlive() === false) {
-      this.#result = 'victory';
+      this.#outcome = 'victory';
       return;
     }
-    this.#attacks.push(this.enemySlime.attack(this.hero));</div><p class="description">「最初から」でresetGameが新しいBattleを作る。Battleは参加者・ターン数・勝敗を管理し、advanceTurnで1ターン進める。charactersは画面に表示する個体を返す。renderは表示だけを行う。isAlive()はHPが0より大きければtrueを返す。finishedは戦闘終了ならtrue。showAttackは攻撃結果を文章にする。</p><aside class="speaker">resetGameはBattleを作り直し、初期状態を表示する。Battleのコンストラクターで個体を作り、charactersで一覧を返す。advanceTurnは勇者の攻撃、勝利判定、敵の攻撃、敗北判定の順。攻撃結果を配列に記録し、進行が終わってからshowTurnとrenderで表示する。クラスを定義しただけでは、ゲームへの参加や表示はされない。どの関数で何をするか確認する。HTML/CSSやボタンのイベント登録は変更不要。</aside></section>
+    this.#attackResults.push(this.enemySlime.attack(this.hero));</div><p class="description">「最初から」でresetGameが新しいBattleを作る。Battleは参加者・ターン数・勝敗を管理し、advanceTurnで1ターン進める。charactersは画面に表示する個体を返す。renderBattleStatusは表示だけを行う。isAlive()はHPが0より大きければtrueを返す。finishedは戦闘終了ならtrue。showAttackは攻撃結果を文章にする。</p><aside class="speaker">resetGameはBattleを作り直し、初期状態を表示する。Battleのコンストラクターで個体を作り、charactersで一覧を返す。advanceTurnは勇者の攻撃、勝利判定、敵の攻撃、敗北判定の順。攻撃結果を配列に記録し、進行が終わってからshowTurnとrenderBattleStatusで表示する。クラスを定義しただけでは、ゲームへの参加や表示はされない。どの関数で何をするか確認する。HTML/CSSやボタンのイベント登録は変更不要。</aside></section>
 <section class="slide exercise-slide" aria-label="スライド5" hidden><div class="kicker">RPG WORKSHOP / 第1章</div><h1>課題1：仲間スライムを追加しよう</h1><div class="try-sticker" aria-label="ここから実装に挑戦">LET'S TRY!!</div><div class="feature">🧑‍🦱 勇者 ＋ 🟩 仲間スライム VS 🟦 敵スライム</div><div class="learning-grid"><div class="learning-panel"><strong>追加要求</strong><ul class="learning-steps"><li>仲間は緑色、HP30、攻撃力5。敵スライムを参考に作る。</li><li>勇者と仲間は敵を、敵は勇者を攻撃する。順番は勇者、仲間、敵。敵を倒した時点で終了する。</li></ul></div><div class="learning-panel"><strong>動作確認</strong><ul class="learning-steps"><li>最初のターンで敵HPは30から17、勇者HPは40から35。</li><li>「最初から」で3体のHPと表示・ログが初期状態に戻る。</li></ul></div></div><p class="description">JavaScriptで仲間を作り、画面に表示し、戦闘に参加させよう。仲間の作り方は自由。HTML/CSSは変更不要。</p><div class="exercise-start"><span class="exercise-start-label">課題1の開始コード</span><a href="../../examples/chapter1/starter/demo.html">改修スタート用コードを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter1/starter/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter1/starter" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a></div><aside class="speaker" hidden>進行枠（5ページ・8分）：まず要求を読み合わせ、既存のクラスと処理を手掛かりに着手してもらう。最初のターンを実行して攻撃ログとHPを確認。勝利・リセットも確認。時間到達時は実装例へ進む。</aside></section>
 <section class="slide expanded-explanation" hidden aria-label="スライド6"><div class="kicker">RPG WORKSHOP / 第1章</div><h1>課題1：実装例を確認</h1><div class="feature code" data-code-source="chapter1/task1" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">class FriendlySlime extends Character {
   constructor(name) {
@@ -136,14 +136,14 @@ class Slime extends Character {
     this.friendlySlime = new FriendlySlime('仲間スライム');
 // advanceTurn（抜粋）
     if (this.enemySlime.isAlive() === true) {
-      this.#attacks.push(this.friendlySlime.attack(this.enemySlime));
+      this.#attackResults.push(this.friendlySlime.attack(this.enemySlime));
     }</div><div class="feature code" data-code-source="chapter1/task1" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">// 表示対象（characters）
     return [this.hero, this.enemySlime, this.friendlySlime];
 // 勝利判定と敵の攻撃（advanceTurn）
     if (this.enemySlime.isAlive() === false) {
-      this.#result = 'victory';
+      this.#outcome = 'victory';
     } else {
-      this.#attacks.push(this.enemySlime.attack(this.hero));
+      this.#attackResults.push(this.enemySlime.attack(this.hero));
       // 敗北判定（省略）
     }</div><p class="description">仲間用のクラスを作る方法で実装した。クラスを定義したうえで、Battleのコンストラクターで生成し、charactersの一覧とadvanceTurnに仲間を追加する。勇者や仲間が敵を倒したら次の攻撃はしない。別の方法も正解。</p><div class="source-links"><a href="../../examples/chapter1/task1/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter1/task1/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter1/task1" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter1/task1/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter1/task1/demo.js" target="_blank" rel="noopener">JavaScriptコードを見る ↗</a></div><aside class="speaker" hidden>進行枠（6ページ・3分）：FriendlySlimeの定義だけではカードも攻撃も増えない。Battleのコンストラクターで生成、charactersの一覧、advanceTurnで仲間の攻撃を追加。勇者が敵を倒したら仲間は攻撃しない。仲間が敵を倒しても敵は攻撃しない。全変更箇所と最初のターンを示す。共通クラスで実現した別解も正解。</aside></section>
 <section class="slide exercise-slide" aria-label="スライド7" hidden><div class="kicker">RPG WORKSHOP / 第1章</div><h1>課題2：仕様変更です！</h1><div class="try-sticker" aria-label="ここから実装に挑戦">LET'S TRY!!</div><div class="feature">スライムの攻撃ダメージ 5 → 7</div><p class="description">課題1の実装例を開き、敵スライムと仲間スライムの攻撃力を両方5から7に変更しよう。勇者は8のまま。</p><div class="learning-grid"><div class="learning-panel"><strong>動作確認</strong>最初のターンで敵HP15、勇者HP33。仲間と敵の攻撃ログに7ダメージが出る。</div><div class="learning-panel"><strong>今回の作業</strong>JavaScriptを変更して、何か所変更したか控える。</div></div><div class="exercise-start"><span class="exercise-start-label">課題2の開始コード（課題1の実装例）</span><a href="../../examples/chapter1/task1/demo.html">改修スタート用コードを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter1/task1/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter1/task1" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a></div><aside class="speaker" hidden>進行枠（7ページ・3分）：課題1の配布例を共通の開始点にする。残り時間になったら手を止め、修正した場所を尋ねる。改善策はまだ見せない。</aside></section>

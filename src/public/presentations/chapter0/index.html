@@ -209,7 +209,7 @@ for (const block of document.querySelectorAll('.feature.code, .reference-code pr
     if (problem === true && /instanceof|this ===|target ===|auto-friend|Control\(friend|targetLeader|lockedTarget|5 → 7/.test(line)) {
       row.classList.add('code-problem');
     }
-    if (solution === true && /damage = 7|team = team|team !==|controller|TrackingController|lockedTarget/.test(line)) {
+    if (solution === true && /damage = 7|team = team|team !==|targetSelector|TrackingTargetSelector|lockedTarget/.test(line)) {
       row.classList.add('code-solution');
     }
     const tokens = /\/\/.*|\/\*.*?\*\/|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\x60(?:\\.|[^\x60\\])*\x60|\b(?:class|constructor|const|let|function|return|if|else|new|this|instanceof|for|of|true|false|null|undefined)\b|\b\d+\b/g;

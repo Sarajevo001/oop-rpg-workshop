@@ -30,8 +30,8 @@ class Slime extends Character {
     super(name, 30, 5);
   }
 }
-function formatAttack(result) {
-  return `${result.actor.name}の攻撃！ ${result.target.name}に${result.damage}ダメージ！`;
+function formatAttack(attackResult) {
+  return `${attackResult.actor.name}の攻撃！ ${attackResult.target.name}に${attackResult.damage}ダメージ！`;
 }
 const hero = new Hero('勇者');
 const enemySlime = new Slime('敵スライム');

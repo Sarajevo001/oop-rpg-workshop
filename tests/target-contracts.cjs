@@ -56,12 +56,12 @@ for (const chapter of ['chapter3', 'chapter4']) {
     select.appendChild({ value: '9999' });
     select.value = '9999';
     run('playerSelection.select(readSelectedTarget(battle))');
-    assert.throws(() => run('validateTarget(battle.getTargets(battle.getLivingAllies()[0]), getPlayerTarget(battle.getTargets(battle.getLivingAllies()[0])))'), /不正/, file);
+    assert.throws(() => run('validateTarget(battle.getTargets(battle.getLivingAllies()[0]), choosePlayerTarget(battle.getTargets(battle.getLivingAllies()[0])))'), /不正/, file);
     select.value = '';
     run('playerSelection.select(readSelectedTarget(battle))');
-    assert.throws(() => run('getPlayerTarget(battle.getTargets(battle.getLivingAllies()[0]))'), /選択/, file);
+    assert.throws(() => run('choosePlayerTarget(battle.getTargets(battle.getLivingAllies()[0]))'), /選択/, file);
     run('playerSelection.refresh(battle.getLivingEnemies()); renderTargetOptions(battle)');
-    assert.equal(run('getPlayerTarget(battle.getTargets(battle.getLivingAllies()[0])) === battle.getLivingEnemies()[0]'), true, file);
+    assert.equal(run('choosePlayerTarget(battle.getTargets(battle.getLivingAllies()[0])) === battle.getLivingEnemies()[0]'), true, file);
     run('nextTurn()');
     assert.equal(run('battle.turnNumber'), 1, file);
     run('resetGame()');

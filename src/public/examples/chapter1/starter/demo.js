@@ -34,8 +34,8 @@ class Slime extends Character {
 // 戦闘の進行と状態
 class Battle {
   #turnNumber = 0;
-  #result = null;
-  #attacks = [];
+  #outcome = null;
+  #attackResults = [];
   constructor() {
     this.hero = new Hero('勇者');
     this.enemySlime = new Slime('敵スライム');
@@ -46,29 +46,29 @@ class Battle {
   get turnNumber() {
     return this.#turnNumber;
   }
-  get result() {
-    return this.#result;
+  get outcome() {
+    return this.#outcome;
   }
   get finished() {
-    return this.#result !== null;
+    return this.#outcome !== null;
   }
-  get attacks() {
-    return this.#attacks;
+  get attackResults() {
+    return this.#attackResults;
   }
   advanceTurn() {
     if (this.finished === true) {
       return;
     }
     this.#turnNumber++;
-    this.#attacks = [];
-    this.#attacks.push(this.hero.attack(this.enemySlime));
+    this.#attackResults = [];
+    this.#attackResults.push(this.hero.attack(this.enemySlime));
     if (this.enemySlime.isAlive() === false) {
-      this.#result = 'victory';
+      this.#outcome = 'victory';
       return;
     }
-    this.#attacks.push(this.enemySlime.attack(this.hero));
+    this.#attackResults.push(this.enemySlime.attack(this.hero));
     if (this.hero.isAlive() === false) {
-      this.#result = 'defeat';
+      this.#outcome = 'defeat';
     }
   }
 }
@@ -79,41 +79,41 @@ function showMessage(container, message) {
   paragraph.textContent = message;
   container.appendChild(paragraph);
 }
-function showAttack(container, result) {
-  showMessage(container, `${result.actor.name}の攻撃！ ${result.target.name}に${result.damage}ダメージ！`);
+function showAttack(container, attackResult) {
+  showMessage(container, `${attackResult.actor.name}の攻撃！ ${attackResult.target.name}に${attackResult.damage}ダメージ！`);
 }
 function showTurn(battle) {
   const section = document.createElement('section');
   const heading = document.createElement('h3');
   heading.textContent = 'ターン' + battle.turnNumber;
   section.appendChild(heading);
-  for (const attack of battle.attacks) {
-    showAttack(section, attack);
+  for (const attackResult of battle.attackResults) {
+    showAttack(section, attackResult);
   }
-  if (battle.result === 'victory') {
+  if (battle.outcome === 'victory') {
     showMessage(section, `${battle.enemySlime.name}を倒した！ 勇者の勝ち！`);
   }
-  if (battle.result === 'defeat') {
+  if (battle.outcome === 'defeat') {
     showMessage(section, '勇者は倒れてしまった……。');
   }
   document.getElementById('log').prepend(section);
 }
-function render(battle) {
-  const characterList = document.querySelector('.battle');
-  characterList.replaceChildren();
-  for (const actor of battle.characters) {
+function renderBattleStatus(battle) {
+  const characterListElement = document.querySelector('.battle');
+  characterListElement.replaceChildren();
+  for (const character of battle.characters) {
     const card = document.createElement('section');
     card.className = 'character';
-    const sprite = document.createElement('div');
-    sprite.className = 'sprite';
-    sprite.textContent = actor.sprite;
-    const name = document.createElement('h2');
-    name.textContent = actor.name;
-    const hp = document.createElement('p');
-    hp.className = 'hp';
-    hp.textContent = `HP: ${actor.hp}`;
-    card.append(sprite, name, hp);
-    characterList.appendChild(card);
+    const spriteElement = document.createElement('div');
+    spriteElement.className = 'sprite';
+    spriteElement.textContent = character.sprite;
+    const nameElement = document.createElement('h2');
+    nameElement.textContent = character.name;
+    const hpElement = document.createElement('p');
+    hpElement.className = 'hp';
+    hpElement.textContent = `HP: ${character.hp}`;
+    card.append(spriteElement, nameElement, hpElement);
+    characterListElement.appendChild(card);
   }
   document.getElementById('next-turn').disabled = battle.finished;
 }
@@ -125,7 +125,7 @@ function resetGame() {
   const log = document.getElementById('log');
   log.replaceChildren();
   showMessage(log, '敵スライムが現れた！');
-  render(battle);
+  renderBattleStatus(battle);
 }
 function nextTurn() {
   if (battle.finished === true) {
@@ -133,7 +133,7 @@ function nextTurn() {
   }
   battle.advanceTurn();
   showTurn(battle);
-  render(battle);
+  renderBattleStatus(battle);
 }
 document.getElementById('next-turn').addEventListener('click', nextTurn);
 document.getElementById('reset').addEventListener('click', resetGame);

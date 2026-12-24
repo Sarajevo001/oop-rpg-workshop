@@ -178,8 +178,8 @@ check('第3章：Aを2ターン指定、仲間だけがCPUのとき第2ターン
     assert.match(log[0], /勇者の攻撃！ 敵スライムA/);
     assert.match(log[1], on === true ? /仲間スライムの攻撃！ 敵スライムB/ : /仲間スライムの攻撃！ 敵スライムA/);
     assert.match(log[2], on === true ? /魔法使いの魔法！ 敵スライムA/ : /魔法使いの魔法！ 敵スライムB/);
-    assert.equal(g.run('battle.friendlySlime.controller === chooseCpuTarget'), on);
-    assert.equal(g.run('battle.characters[0].controller === getPlayerTarget && battle.characters[2].controller === getPlayerTarget'), true);
+    assert.equal(g.run('battle.friendlySlime.targetSelector === chooseCpuTarget'), on);
+    assert.equal(g.run('battle.characters[0].targetSelector === choosePlayerTarget && battle.characters[2].targetSelector === choosePlayerTarget'), true);
     assert.equal(g.run('battle.characters[3].hp'), 0);
     assert.equal(g.run('battle.characters[4].hp'), on === true ? 23 : 24);
   }
@@ -204,7 +204,7 @@ check('第4章：配列版とインスタンス版は同一入力で各ターン
         g.select(name);
         g.auto(automatic);
       }
-      assert.equal(improved.run('battle.characters[3].controller !== battle.characters[4].controller'), true);
+      assert.equal(improved.run('battle.characters[3].targetSelector !== battle.characters[4].targetSelector'), true);
       for (let turn = 0; turn < 12 && improved.run('battle.finished') === false; turn++) {
         const log = improved.next();
         assert.deepEqual(old.next(), log);
@@ -227,19 +227,19 @@ check('第4章：追跡対象が倒れたらその個体だけ選び直し、リ
   g.next();
   assert.equal(g.run(`
     (() => {
-      const a = battle.characters[3].controller;
-      const b = battle.characters[4].controller;
+      const a = battle.characters[3].targetSelector;
+      const b = battle.characters[4].targetSelector;
       battle.characters[0].receiveDamage(40);
       return a.choose(battle.getTargets(battle.characters[3])) === battle.friendlySlime &&
         b.choose(battle.getTargets(battle.characters[4])) === battle.characters[2];
     })()`), true);
   assert.equal(g.run(`
     (() => {
-      const a = battle.characters[3].controller;
+      const a = battle.characters[3].targetSelector;
       resetGame();
-      return a !== battle.characters[3].controller &&
-        battle.characters[3].controller !== battle.characters[4].controller &&
-        battle.friendlySlime.controller === getPlayerTarget;
+      return a !== battle.characters[3].targetSelector &&
+        battle.characters[3].targetSelector !== battle.characters[4].targetSelector &&
+        battle.friendlySlime.targetSelector === choosePlayerTarget;
     })()`), true);
   assert.equal(g.hp(), '40,30,35,30,30');
   assert.match(g.next()[3], /敵スライムAの攻撃！ 勇者/);
@@ -272,7 +272,7 @@ check('第4章：受講者向け再選択確認コードをそのまま実行し
   // Mutation: only check for null, so the dead previous target is returned and refused.
   for (const [source, original, defective] of [
     [ownMemory, 'targets.includes(lockedTarget) === false', 'lockedTarget === null'],
-    [arrayMemory, 'targets.includes(memory.target) === false', 'memory.target === null'],
+    [arrayMemory, 'targets.includes(memory.lockedTarget) === false', 'memory.lockedTarget === null'],
   ]) {
     assert.equal(source.includes(original), true);
     const g = game(source.replace(original, defective));
@@ -282,7 +282,7 @@ check('第4章：受講者向け再選択確認コードをそのまま実行し
     assert.equal(g.run('battle.finished'), true);
   }
   // Mutation: discard even the valid remembered target; B would attack the higher-HP ally.
-  const forget = 'if (targets.includes(memory.target) === false)';
+  const forget = 'if (targets.includes(memory.lockedTarget) === false)';
   assert.equal(arrayMemory.includes(forget), true);
   const g = game(arrayMemory.replace(forget, 'if (true)'));
   g.run(snippets[0]);
@@ -303,7 +303,7 @@ check('正常な対象選択・異常な戻り値・空候補・不正な画面�
   const select = g.g.elements.get('friend-target');
   select.value = '';
   g.run('playerSelection.select(readSelectedTarget(battle))');
-  assert.throws(() => g.run('getPlayerTarget(battle.getTargets(battle.characters[0]))'), /選択されていません/);
+  assert.throws(() => g.run('choosePlayerTarget(battle.getTargets(battle.characters[0]))'), /選択されていません/);
   select.appendChild({ value: '999', textContent: '不正' });
   select.value = '999';
   g.g.elements.get('next-turn').listeners.click();
@@ -390,7 +390,7 @@ check('第3章：チェック欄を課題2で初開示し、準備版ではチ�
     assert.equal(markup.includes('id="auto-friend"'), false);
   }
   const prepared = game(stage('chapter3/task2-starter'));
-  assert.equal(prepared.run('typeof battle.characters[0].controller'), 'undefined');
+  assert.equal(prepared.run('typeof battle.characters[0].targetSelector'), 'undefined');
   prepared.next();
   prepared.auto(true);
   assert.match(prepared.next()[1], /仲間スライムの攻撃！ 敵スライムA/);
@@ -401,7 +401,7 @@ check('第4章：課題2開始版は同一の記憶1件を共有し、初回に�
   const log = prepared.next();
   assert.match(log[3], /敵スライムAの攻撃！ 勇者/);
   assert.match(log[4], /敵スライムBの攻撃！ 勇者/);
-  assert.equal(prepared.run('battle.characters[3].controller === battle.characters[4].controller'), true);
+  assert.equal(prepared.run('battle.characters[3].targetSelector === battle.characters[4].targetSelector'), true);
 });
 check('全21段階：共通クラスのHPと攻撃処理、個体の状態独立', () => {
   for (const chapter of fs.readdirSync(path.join(__dirname, '../src/public/examples')).filter(x => /^chapter/.test(x))) {
@@ -415,8 +415,8 @@ check('全21段階：共通クラスのHPと攻撃処理、個体の状態独立
         (() => {
           const a = new Character('A', 30, 7);
           const b = new Character('B', 30, 7);
-          const result = a.attack(b);
-          if (result.actor !== a || result.target !== b || result.damage !== 7) return false;
+          const attackResult = a.attack(b);
+          if (attackResult.actor !== a || attackResult.target !== b || attackResult.damage !== 7) return false;
           if (a.hp !== 30 || b.hp !== 23 || !b.isAlive()) return false;
           b.receiveDamage(40);
           return b.hp === 0 && !b.isAlive() && a.hp === 30;
@@ -443,9 +443,9 @@ for (const chapter of ['chapter0', 'chapter1', 'chapter2', 'chapter3', 'chapter4
     g.run('battle.advanceTurn()');
     assert.equal(g.run('battle.turnNumber'), 1, name);
     g.g.context.document = originalDocument;
-    const before = [g.hp(), g.run('battle.result'), g.run('battle.turnNumber')];
-    g.run('render(battle); render(battle); showTurn(battle)');
-    assert.deepEqual([g.hp(), g.run('battle.result'), g.run('battle.turnNumber')], before, name);
+    const before = [g.hp(), g.run('battle.outcome'), g.run('battle.turnNumber')];
+    g.run('renderBattleStatus(battle); renderBattleStatus(battle); showTurn(battle)');
+    assert.deepEqual([g.hp(), g.run('battle.outcome'), g.run('battle.turnNumber')], before, name);
     g.run('resetGame()');
     assert.equal(g.run('battle.turnNumber'), 0, name);
   }

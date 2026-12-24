@@ -54,8 +54,8 @@ class Slime extends Character {
 // 戦闘の進行と状態
 class Battle {
   #turnNumber = 0;
-  #result = null;
-  #attacks = [];
+  #outcome = null;
+  #attackResults = [];
   constructor() {
     this.characters = [
       new Hero('勇者'),
@@ -76,40 +76,40 @@ class Battle {
   get turnNumber() {
     return this.#turnNumber;
   }
-  get result() {
-    return this.#result;
+  get outcome() {
+    return this.#outcome;
   }
   get finished() {
-    return this.#result !== null;
+    return this.#outcome !== null;
   }
-  get attacks() {
-    return this.#attacks;
+  get attackResults() {
+    return this.#attackResults;
   }
   advanceTurn() {
     if (this.finished === true) {
       return;
     }
     this.#turnNumber++;
-    this.#attacks = [];
+    this.#attackResults = [];
     for (const actor of this.getLivingAllies()) {
       const targets = this.getLivingEnemies();
       if (targets.length === 0) {
         break;
       }
-      this.#attacks.push(actor.attack(targets[0]));
+      this.#attackResults.push(actor.attack(targets[0]));
     }
     if (this.getLivingEnemies().length === 0) {
-      this.#result = 'victory';
+      this.#outcome = 'victory';
     } else {
       for (const enemy of this.getLivingEnemies()) {
         const targets = this.getLivingAllies();
         if (targets.length === 0) {
           break;
         }
-        this.#attacks.push(enemy.attack(targets[0]));
+        this.#attackResults.push(enemy.attack(targets[0]));
       }
       if (this.getLivingAllies().length === 0) {
-        this.#result = 'defeat';
+        this.#outcome = 'defeat';
       }
     }
   }
@@ -121,25 +121,25 @@ function showMessage(container, message) {
   paragraph.textContent = message;
   container.appendChild(paragraph);
 }
-function showAttack(container, result) {
-  if (result.allowed === false) {
-    showMessage(container, `${result.actor.name}は${result.target.name}を攻撃できない！`);
+function showAttack(container, attackResult) {
+  if (attackResult.allowed === false) {
+    showMessage(container, `${attackResult.actor.name}は${attackResult.target.name}を攻撃できない！`);
     return;
   }
-  showMessage(container, `${result.actor.name}の${result.actor.attackName}！ ${result.target.name}に${result.damage}ダメージ！`);
+  showMessage(container, `${attackResult.actor.name}の${attackResult.actor.attackName}！ ${attackResult.target.name}に${attackResult.damage}ダメージ！`);
 }
 function showTurn(battle) {
   const section = document.createElement('section');
   const heading = document.createElement('h3');
   heading.textContent = 'ターン' + battle.turnNumber;
   section.appendChild(heading);
-  for (const attack of battle.attacks) {
-    showAttack(section, attack);
+  for (const attackResult of battle.attackResults) {
+    showAttack(section, attackResult);
   }
-  if (battle.result === 'victory') {
+  if (battle.outcome === 'victory') {
     showMessage(section, '敵スライムをすべて倒した！');
   }
-  if (battle.result === 'defeat') {
+  if (battle.outcome === 'defeat') {
     showMessage(section, '味方が全員倒れた');
   }
   document.getElementById('log').prepend(section);
@@ -150,30 +150,30 @@ function renderAttackChecks(battle) {
   for (const slime of battle.characters.filter(character => character instanceof Slime)) {
     for (const target of battle.characters) {
       const row = document.createElement('li');
-      let result = '不可';
+      let permissionText = '不可';
       if (slime.canAttack(target) === true) {
-        result = '可';
+        permissionText = '可';
       }
-      row.textContent = slime.name + ' → ' + target.name + '：' + result;
+      row.textContent = slime.name + ' → ' + target.name + '：' + permissionText;
       attackChecks.appendChild(row);
     }
   }
 }
-function render(battle) {
-  const characterList = document.getElementById('actors');
-  characterList.replaceChildren();
+function renderBattleStatus(battle) {
+  const characterListElement = document.getElementById('actors');
+  characterListElement.replaceChildren();
   for (const character of battle.characters) {
     const card = document.createElement('article');
     card.className = 'character';
-    const sprite = document.createElement('div');
-    sprite.className = 'sprite';
-    sprite.textContent = character.sprite;
-    const name = document.createElement('h2');
-    name.textContent = character.name;
-    const hp = document.createElement('p');
-    hp.textContent = 'HP: ' + character.hp;
-    card.append(sprite, name, hp);
-    characterList.appendChild(card);
+    const spriteElement = document.createElement('div');
+    spriteElement.className = 'sprite';
+    spriteElement.textContent = character.sprite;
+    const nameElement = document.createElement('h2');
+    nameElement.textContent = character.name;
+    const hpElement = document.createElement('p');
+    hpElement.textContent = 'HP: ' + character.hp;
+    card.append(spriteElement, nameElement, hpElement);
+    characterListElement.appendChild(card);
   }
   document.getElementById('next-turn').disabled = battle.finished;
   renderAttackChecks(battle);
@@ -186,7 +186,7 @@ function resetGame() {
   const log = document.getElementById('log');
   log.replaceChildren();
   showMessage(log, `${battle.getLivingEnemies().length}体の敵スライムが現れた！`);
-  render(battle);
+  renderBattleStatus(battle);
 }
 function nextTurn() {
   if (battle.finished === true) {
@@ -194,7 +194,7 @@ function nextTurn() {
   }
   battle.advanceTurn();
   showTurn(battle);
-  render(battle);
+  renderBattleStatus(battle);
 }
 document.getElementById('next-turn').addEventListener('click', nextTurn);
 document.getElementById('reset').addEventListener('click', resetGame);

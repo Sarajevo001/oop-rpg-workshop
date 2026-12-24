@@ -23,6 +23,32 @@ for file in sorted((ROOT / "examples").glob("*/*/demo.js")):
     assert not re.search(r"\$\s*\(|\b(?:const|let|function)\s+\$(?=\s|=|\()", tokens), stage
 
 assert len(sources) == 21, "stage count"
+
+# Regression guards for the known naming collisions in the current teaching
+# stages. This is not a general semantic naming checker or a ban on reuse
+# in other projects; the concept/name review is recorded in materials_audit.
+for stage, source in sources.items():
+    assert not re.search(r"\b(?:result|controller|trackingControl|getPlayerTarget|TrackingController|autoFriend|setAutoFriend|changeAutoFriend|characterList)\b", source), stage
+    assert not re.search(r"\b(?:const|let)\s+(?:name|hp|sprite|select|attack)\b", source), stage
+    assert "memory.target" not in source, stage
+    if stage == "chapter0/demo":
+        assert "formatAttack(attackResult)" in source
+    else:
+        for expected in (
+            "#outcome", "#attackResults",
+            "for (const attackResult of battle.attackResults)",
+            "function showAttack(container, attackResult)",
+            "function renderBattleStatus(battle)",
+            "for (const character of battle.characters)",
+            "const nameElement", "const hpElement", "const spriteElement",
+        ):
+            assert expected in source, f"{stage}: naming regression: {expected}"
+        if "function renderAttackChecks(" in source:
+            assert "let permissionText = '不可';" in source, stage
+        if "function renderTargetOptions(" in source:
+            assert "const targetSelectElement" in source, stage
+print("PASS: known teaching-code naming collisions and consistent names across 21 stages")
+
 def normalize(text):
     return re.sub(r"\s+", " ", text).strip()
 
@@ -53,8 +79,8 @@ print(f"PASS: 21 readable sources, {excerpt_count} marked main excerpts, {append
 # The chapter 4 problem and solution must expose the actual complete methods.
 chapter4 = (ROOT / "presentations" / "chapter4" / "index.html").read_text(encoding="utf-8")
 for stage, marker, pattern in (
-    ("chapter4/task2", "irritation-sticker", r"function trackingControl\(targets, actor\) \{[\s\S]*?\n\}"),
-    ("chapter4/solution", "attention-sticker", r"class TrackingController \{[\s\S]*?\n\}"),
+    ("chapter4/task2", "irritation-sticker", r"function chooseTrackingTarget\(targets, actor\) \{[\s\S]*?\n\}"),
+    ("chapter4/solution", "attention-sticker", r"class TrackingTargetSelector \{[\s\S]*?\n\}"),
 ):
     expected = re.search(pattern, sources[stage]).group()
     slide = next(s for s in re.findall(r'<section class="slide[^"]*"[^>]*>[\s\S]*?</section>', chapter4) if f'role-sticker {marker}' in s)
@@ -66,18 +92,18 @@ for deck, patterns in (
     ("chapter1", (
         r"class FriendlySlime extends Character \{[\s\S]*?\n\}",
         r"    this\.friendlySlime = new FriendlySlime\([^\n]+",
-        r"    if \(this\.enemySlime\.isAlive\(\) === true\) \{\n      this\.#attacks.push\(this\.friendlySlime\.attack\(this\.enemySlime\)\);\n    \}",
+        r"    if \(this\.enemySlime\.isAlive\(\) === true\) \{\n      this\.#attackResults.push\(this\.friendlySlime\.attack\(this\.enemySlime\)\);\n    \}",
     )),
     ("chapter2", (
         r"  canAttack\(target\) \{[\s\S]*?\n  \}",
         r"    if \(this\.canAttack\(target\) === false\) \{[\s\S]*?\n    \}",
     )),
     ("chapter3", (
-        r"      let target;\n      if \(actor\.team === \'friend\'\) \{[\s\S]*?\n      validateTarget\(targets, target\);\n      this\.#attacks.push\(actor\.attack\(target\)\);",
+        r"      let target;\n      if \(actor\.team === \'friend\'\) \{[\s\S]*?\n      validateTarget\(targets, target\);\n      this\.#attackResults.push\(actor\.attack\(target\)\);",
     )),
     ("chapter4", (
         r"let lockedTarget = null;",
-        r"function trackingControl\(targets\) \{[\s\S]*?\n\}",
+        r"function chooseTrackingTarget\(targets\) \{[\s\S]*?\n\}",
     )),
 ):
     stage = f"{deck}/task1"

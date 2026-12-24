@@ -318,7 +318,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
             const expected = [
               ['2か所', '1か所', '名前と色は作るときに指定し、攻撃力は同じSlimeクラスに書く。これなら攻撃力を5から7に変える箇所は1か所！'],
               ['種類を個別に判定', '所属だけで判定', '各キャラクターに所属（team）を持たせる。敵と味方の2勢力なら、種類が増えても所属が異なるかを調べるだけ！'],
-              ['戦闘中に条件分岐', '操作関数を差し替え', '戦闘処理は各キャラクターのcontrollerを呼ぶだけ。操作方法が変わっても、戦闘処理を直さなくていい！'],
+              ['戦闘中に条件分岐', '操作関数を差し替え', '戦闘処理は各キャラクターのtargetSelectorを呼ぶだけ。操作方法が変わっても、戦闘処理を直さなくていい！'],
               ['個体と記憶を配列で管理', '各部品が自分の記憶を持つ', 'AはA用の部品、BはB用の部品を呼べばよい。誰の記憶か配列から探さなくて済む！']
             ][chapter.number - 1];
             assert.deepEqual(await panel.locator('.improvement-compare strong').allTextContents(), expected.slice(0, 2));
@@ -338,7 +338,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
             });
             assert.deepEqual(figure, { contentFits: true, visible: true, widthFits: true });
             if (chapter.number > 1) {
-              const retained = ['','', 'function living(team)', '所属（team）はfriendのまま', 'new TrackingController()'][chapter.number];
+              const retained = ['','', 'function living(team)', '所属（team）はfriendのまま', 'new TrackingTargetSelector()'][chapter.number];
               assert.ok((await panel.innerText()).includes(retained));
             }
             const codes = panel.locator('[data-code-source]');
@@ -594,12 +594,12 @@ async function checkStarterSelection(browser, origin) {
       const select = document.getElementById('friend-target');
       select.value = String(battle.characters.indexOf(targets[0]));
       playerSelection.select(readSelectedTarget(battle));
-      const valid = getPlayerTarget(targets) === targets[0];
+      const valid = choosePlayerTarget(targets) === targets[0];
       select.value = '';
       playerSelection.select(readSelectedTarget(battle));
       let emptyRejected = false;
       try {
-        getPlayerTarget(targets);
+        choosePlayerTarget(targets);
       } catch (error) {
         emptyRejected = error.message.includes('選択');
       }
@@ -610,7 +610,7 @@ async function checkStarterSelection(browser, origin) {
       playerSelection.select(readSelectedTarget(battle));
       let invalidRejected = false;
       try {
-        validateTarget(targets, getPlayerTarget(targets));
+        validateTarget(targets, choosePlayerTarget(targets));
       } catch (error) {
         invalidRejected = error.message.includes('不正');
       }
