@@ -178,7 +178,18 @@ question = r'<div class="reveal-question">[\s\S]*?</div>'
 assert re.search(question, intro[1]).group() == re.search(question, summary[3]).group()
 assert "この言葉、聞いたことありますか？<br>意味、分かりますか？" in intro[1]
 assert summary[0].count('class="reveal-tile"') == 4
-assert "面倒くさかったから、ですよね？" in summary[0]
+assert "変更の面倒さを減らしたかったから、ですよね？" in summary[0]
+# Task 2 must preserve each successful learner's own Task 1 implementation.
+assert "課題1が完成した人は自分のコードを使い、未完成の人は講師が用意した開始コードを使う" in intro[2]
+for chapter, page in ((1, 7), (2, 5), (3, 8), (4, 6)):
+    exercise = deck_slides(f"chapter{chapter}")[page - 1]
+    assert "課題1が完成した人は自分のコード" in exercise, chapter
+    assert "未完成の人はこちら" in exercise, chapter
+    if chapter in (2, 3):
+        assert f'href="../../examples/task2-preparation.html?chapter={chapter}"' in exercise
+    else:
+        assert "task2-preparation.html" not in exercise
+assert (ROOT / "examples/task2-preparation.html").is_file()
 assert summary[1].count('class="reveal-history-card"') == 5
 for reference in ("Simula 67", "Smalltalk-72", "パーナス", "Self", "Design Patterns"):
     assert reference in summary[1], reference

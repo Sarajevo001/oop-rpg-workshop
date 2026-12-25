@@ -41,7 +41,7 @@ function startServer() {
       let filename = path.resolve(root, '.' + pathname);
       assert.ok(filename.startsWith(root + path.sep));
       if (fs.statSync(filename).isDirectory()) filename = path.join(filename, 'index.html');
-      const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.details': 'text/plain; charset=utf-8' };
+      const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.details': 'text/plain; charset=utf-8' };
       res.setHeader('Content-Type', mime[path.extname(filename)] || 'application/octet-stream');
       res.end(fs.readFileSync(filename));
     } catch {
@@ -1086,6 +1086,50 @@ async function checkEntranceNavigation(browser, origin, viewport) {
   }
 }
 
+async function checkTask2Preparation(browser, origin, viewport, chapter, exercisePage) {
+  const page = await browser.newPage({ viewport });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.goto(origin + '/presentations/chapter' + chapter + '/');
+    for (let index = 1; index < exercisePage; index++) {
+      await page.locator('#next').click();
+    }
+    const current = page.locator('.slide:visible');
+    const preparationLink = current.locator('.preparation-link');
+    assert.equal(await preparationLink.count(), 1);
+    await preparationLink.scrollIntoViewIfNeeded();
+    await preparationLink.click();
+    assert.equal(new URL(page.url()).searchParams.get('chapter'), String(chapter));
+    const stage = 'chapter' + chapter + '/task1';
+    const start = 'chapter' + chapter + '/task2-starter';
+    const learnerHtml = fs.readFileSync(material(stage, 'demo.html'), 'utf8');
+    const learnerJs = fs.readFileSync(material(stage, 'demo.js'), 'utf8') + '\n// 自分のコードを保持\n';
+    await page.locator('#learner-html').fill(learnerHtml);
+    await page.locator('#learner-js').fill(learnerJs);
+    await page.locator('#prepare').click();
+    assert.equal(await page.locator('#prepared').isVisible(), true);
+    assert.equal(await page.locator('#prepared-html').inputValue(), fs.readFileSync(material(start, 'demo.html'), 'utf8'));
+    assert.equal(await page.locator('#prepared-js').inputValue(), fs.readFileSync(material(start, 'demo.js'), 'utf8') + '\n// 自分のコードを保持\n');
+    assert.equal(await page.locator('#learner-js').inputValue(), learnerJs);
+    await page.locator('#select-js').click();
+    assert.equal(await page.locator('#prepared-js').evaluate(field => field.selectionEnd - field.selectionStart), (await page.locator('#prepared-js').inputValue()).length);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator('#learner-js').fill('class CustomBattle {}');
+    await page.locator('#prepare').click();
+    assert.equal(await page.locator('#prepared').isVisible(), false);
+    assert.equal(await page.locator('#prepared-js').inputValue(), '');
+    assert.equal(await page.locator('#learner-js').inputValue(), 'class CustomBattle {}');
+    assert.match(await page.locator('#status').innerText(), /元のコードは変更していません/);
+    await page.locator('#preparation-differences summary').first().click();
+    assert.equal(await page.locator('#preparation-differences details').first().getAttribute('open'), '');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const server = await startServer();
   const port = server.address().port;
@@ -1105,6 +1149,10 @@ async function main() {
     for (const viewport of [{ width: 1280, height: 720 }, { width: 393, height: 780 }]) {
       await run('lecture entrance and materials ' + viewport.width + 'x' + viewport.height,
         () => checkEntranceNavigation(browser, origin, viewport));
+      for (const [chapter, exercisePage] of [[2, 5], [3, 8]]) {
+        await run('Task 2 preparation chapter ' + chapter + ' ' + viewport.width + 'x' + viewport.height,
+          () => checkTask2Preparation(browser, origin, viewport, chapter, exercisePage));
+      }
     }
     await downloads(browser, origin);
     const baseline = process.env.RPG_BEHAVIOR_BASELINE;

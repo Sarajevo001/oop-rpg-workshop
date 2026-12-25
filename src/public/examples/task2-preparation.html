@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>課題2の準備（課題1完成者向け）</title>
+  <style>
+    body { background: #111e32; color: #f1f5ff; font: 1rem/1.6 system-ui, sans-serif; max-width: 64rem; margin: auto; padding: 1rem; }
+    textarea, pre { box-sizing: border-box; width: 100%; background: #233956; color: inherit; border: 1px solid #7191b4; border-radius: .4rem; padding: .65rem; font: .95rem/1.5 monospace; }
+    textarea { min-height: 9rem; resize: vertical; }
+    pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+    button { padding: .55rem .8rem; font-size: 1rem; }
+    label { display: block; font-weight: 700; margin-top: .8rem; }
+    details { border-top: 1px solid #7191b4; padding: .65rem 0; }
+    summary { cursor: pointer; }
+    a { color: #d5e9ff; }
+  </style>
+</head>
+<body>
+  <h1 id="heading">課題2の準備</h1>
+  <p id="preparation-purpose"></p>
+  <p>課題1を完成させた人のための準備です。今のHTMLとJavaScriptを貼り付けると、講師の準備部分だけを追加できます。CSSは変更しません。入力したコードは実行・送信せず、そのまま残します。</p>
+  <ol>
+    <li>JSFiddleのHTML欄とJavaScript欄（ローカルならdemo.htmlとdemo.js）をコピーし、下の欄に貼り付ける。</li>
+    <li>「準備部分を追加」を押す。出力を確認し、自分の編集画面へ戻してRun（ローカルなら保存して再読み込み）する。</li>
+    <li>課題1の処理が残っていることと、追加された画面・操作を確認して、課題2に取り組む。</li>
+  </ol>
+  <label for="learner-html">課題1のHTML</label>
+  <textarea id="learner-html" spellcheck="false"></textarea>
+  <label for="learner-js">課題1のJavaScript</label>
+  <textarea id="learner-js" spellcheck="false"></textarea>
+  <button id="prepare" type="button" disabled>準備部分を追加</button>
+  <p id="status" role="status"></p>
+  <section id="prepared" hidden>
+    <h2>準備部分を追加したコード</h2>
+    <p>元のコードは上に残っています。自分の設計に合わせる必要がある箇所は調整し、実行して確認してください。</p>
+    <label for="prepared-html">HTML（選択してコピー）</label>
+    <textarea id="prepared-html" readonly spellcheck="false"></textarea>
+    <button id="select-html" type="button">HTMLを全選択</button>
+    <label for="prepared-js">JavaScript（選択してコピー）</label>
+    <textarea id="prepared-js" readonly spellcheck="false"></textarea>
+    <button id="select-js" type="button">JavaScriptを全選択</button>
+  </section>
+  <h2>自分で準備部分を追加する場合</h2>
+  <p>自分の実装によって準備箇所の形が異なる場合は、自動追加しません。下の変更前後を参考に、講師と確認しながら準備部分だけを自作コードに追加してください。課題1の実装を置き換える必要はありません。</p>
+  <div id="preparation-differences"></div>
+  <p>準備ができたらブラウザの「戻る」で講義資料へ戻ってください。</p>
+  <script type="module" src="task2-preparation.mjs"></script>
+</body>
+</html>
