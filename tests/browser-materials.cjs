@@ -1047,29 +1047,31 @@ async function checkInstructorSettings(browser, origin, viewport) {
       await notesCheckbox.setChecked(notesVisible);
       await scriptCheckbox.setChecked(scriptVisible);
       await page.reload();
-      assert.equal(await notesCheckbox.isChecked(), notesVisible);
-      assert.equal(await scriptCheckbox.isChecked(), scriptVisible);
+      assert.equal(await notesCheckbox.isChecked(), notesVisible, 'menu reload notes=' + String(notesVisible) + ' script=' + String(scriptVisible));
+      assert.equal(await scriptCheckbox.isChecked(), scriptVisible, 'menu reload notes=' + String(notesVisible) + ' script=' + String(scriptVisible));
       for (const [deck, expectedCount] of decks) {
         await page.locator('a[href^="./presentations/' + deck + '/"]').click();
+        await page.waitForURL(origin + '/presentations/' + deck + '/?*', { waitUntil: 'load' });
+        const context = deck + ' notes=' + String(notesVisible) + ' script=' + String(scriptVisible);
         const notesButton = page.locator('#notes');
         const scriptButton = page.locator('#instructor-script');
-        assert.equal(await notesButton.getAttribute('aria-pressed'), String(notesVisible));
-        assert.equal(await scriptButton.getAttribute('aria-pressed'), String(scriptVisible));
-        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible);
-        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible);
+        assert.equal(await notesButton.getAttribute('aria-pressed'), String(notesVisible), context + ' notes button after load/reload');
+        assert.equal(await scriptButton.getAttribute('aria-pressed'), String(scriptVisible), context + ' script button after load/reload');
+        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible, context + ' notes initial/independent');
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible, context + ' script initial');
         assert.equal(await page.locator('.slide').count(), expectedCount);
         // Temporary slide controls do not alter the menu defaults.
         await scriptButton.click();
-        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false);
-        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible);
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false, context + ' script toggled');
+        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible, context + ' notes initial/independent');
         await notesButton.click();
-        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible === false);
-        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false);
+        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible === false, context + ' notes toggled');
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false, context + ' script toggled');
         await page.locator('#next').click();
-        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false);
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false, context + ' script toggled');
         await page.reload();
-        assert.equal(await notesButton.getAttribute('aria-pressed'), String(notesVisible));
-        assert.equal(await scriptButton.getAttribute('aria-pressed'), String(scriptVisible));
+        assert.equal(await notesButton.getAttribute('aria-pressed'), String(notesVisible), context + ' notes button after load/reload');
+        assert.equal(await scriptButton.getAttribute('aria-pressed'), String(scriptVisible), context + ' script button after load/reload');
         if (notesVisible === true && scriptVisible === true) {
           for (let index = 1; index <= expectedCount; index++) {
             const current = page.locator('.slide:visible');
@@ -1096,9 +1098,10 @@ async function checkInstructorSettings(browser, origin, viewport) {
           }
         }
         await page.locator('.home-link').click();
+        await page.waitForURL(origin + '/?*', { waitUntil: 'load' });
         assert.equal(new URL(page.url()).pathname, '/');
-        assert.equal(await notesCheckbox.isChecked(), notesVisible);
-        assert.equal(await scriptCheckbox.isChecked(), scriptVisible);
+        assert.equal(await notesCheckbox.isChecked(), notesVisible, context + ' notes menu return');
+        assert.equal(await scriptCheckbox.isChecked(), scriptVisible, context + ' script menu return');
       }
     }
     assert.deepEqual(errors, []);
