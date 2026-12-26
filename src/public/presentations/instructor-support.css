@@ -1,0 +1,41 @@
+.instructor-script {
+  flex: none;
+  min-width: 0;
+  margin-top: .75rem;
+  padding: .85rem 1rem;
+  border: 1px solid #7791b6;
+  border-radius: .7rem;
+  background: #243a5b;
+  color: #f7f9ff;
+  font-size: clamp(.9rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.instructor-script strong {
+  display: block;
+  margin-bottom: .4rem;
+  color: #ffc66a;
+}
+.instructor-script .script-text {
+  white-space: pre-line;
+}
+.controls button[aria-pressed="true"] {
+  background: #456b9e;
+}
+.controls button[aria-pressed="false"] {
+  background: #172947;
+}
+.slide.illustrated-tools:has(.instructor-script:not([hidden])) {
+  justify-content: flex-start;
+}
+@media screen and (max-width: 700px) and (orientation: portrait) {
+  .instructor-script {
+    font-size: 16px;
+    padding: 12px;
+  }
+}
+@media print {
+  .instructor-script {
+    display: none !important;
+  }
+}

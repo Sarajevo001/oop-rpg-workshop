@@ -1026,6 +1026,86 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
   }
 }
 
+async function checkInstructorSettings(browser, origin, viewport) {
+  const page = await browser.newPage({ viewport });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.route('**/*', route => {
+      if (route.request().url().startsWith(origin + '/') === true) {
+        return route.continue();
+      }
+      return route.abort();
+    });
+    const decks = [['chapter0', 9], ['chapter1', 14], ['chapter2', 12], ['chapter3', 16], ['chapter4', 13], ['summary', 11]];
+    for (const [notesVisible, scriptVisible] of [[true, false], [false, false], [false, true], [true, true]]) {
+      await page.goto(origin + '/index.html');
+      const notesCheckbox = page.locator('#show-notes');
+      const scriptCheckbox = page.locator('#show-instructor-script');
+      assert.equal(await notesCheckbox.isChecked(), true);
+      assert.equal(await scriptCheckbox.isChecked(), false);
+      await notesCheckbox.setChecked(notesVisible);
+      await scriptCheckbox.setChecked(scriptVisible);
+      await page.reload();
+      assert.equal(await notesCheckbox.isChecked(), notesVisible);
+      assert.equal(await scriptCheckbox.isChecked(), scriptVisible);
+      for (const [deck, expectedCount] of decks) {
+        await page.locator('a[href^="./presentations/' + deck + '/"]').click();
+        const notesButton = page.locator('#notes');
+        const scriptButton = page.locator('#instructor-script');
+        assert.equal(await notesButton.getAttribute('aria-pressed'), String(notesVisible));
+        assert.equal(await scriptButton.getAttribute('aria-pressed'), String(scriptVisible));
+        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible);
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible);
+        assert.equal(await page.locator('.slide').count(), expectedCount);
+        // Temporary slide controls do not alter the menu defaults.
+        await scriptButton.click();
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false);
+        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible);
+        await notesButton.click();
+        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible === false);
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false);
+        await page.locator('#next').click();
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false);
+        await page.reload();
+        assert.equal(await notesButton.getAttribute('aria-pressed'), String(notesVisible));
+        assert.equal(await scriptButton.getAttribute('aria-pressed'), String(scriptVisible));
+        if (notesVisible === true && scriptVisible === true) {
+          for (let index = 1; index <= expectedCount; index++) {
+            const current = page.locator('.slide:visible');
+            const scriptPanel = current.locator('.instructor-script');
+            assert.equal(await scriptPanel.count(), 1);
+            assert.equal(await scriptPanel.isVisible(), true);
+            assert.ok((await scriptPanel.locator('.script-text').innerText()).trim().length > 0);
+            const layout = await scriptPanel.evaluate(panel => {
+              const slide = panel.closest('.slide');
+              slide.scrollTop = slide.scrollHeight;
+              const panelBox = panel.getBoundingClientRect();
+              const slideBox = slide.getBoundingClientRect();
+              const controlsBox = document.querySelector('.controls').getBoundingClientRect();
+              const fits = panelBox.left >= slideBox.left - 1 && panelBox.right <= slideBox.right + 1;
+              const endVisible = panelBox.bottom <= slideBox.bottom + 1;
+              const controlsClear = slideBox.bottom <= controlsBox.top + 1;
+              slide.scrollTop = 0;
+              return { fits, endVisible, controlsClear, slideFits: slide.scrollWidth <= slide.clientWidth + 1 };
+            });
+            assert.deepEqual(layout, { fits: true, endVisible: true, controlsClear: true, slideFits: true }, deck + ' slide ' + index + ' instructor script layout');
+            if (index < expectedCount) {
+              await page.locator('#next').click();
+            }
+          }
+        }
+        await page.locator('.home-link').click();
+        assert.equal(await notesCheckbox.isChecked(), notesVisible);
+        assert.equal(await scriptCheckbox.isChecked(), scriptVisible);
+      }
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkEntranceNavigation(browser, origin, viewport) {
   const page = await browser.newPage({ viewport });
   const errors = [];
@@ -1149,6 +1229,8 @@ async function main() {
     for (const viewport of [{ width: 1280, height: 720 }, { width: 393, height: 780 }]) {
       await run('lecture entrance and materials ' + viewport.width + 'x' + viewport.height,
         () => checkEntranceNavigation(browser, origin, viewport));
+      await run('instructor settings and all 75 scripts ' + viewport.width + 'x' + viewport.height,
+        () => checkInstructorSettings(browser, origin, viewport));
       for (const [chapter, exercisePage] of [[2, 5], [3, 8]]) {
         await run('Task 2 preparation chapter ' + chapter + ' ' + viewport.width + 'x' + viewport.height,
           () => checkTask2Preparation(browser, origin, viewport, chapter, exercisePage));

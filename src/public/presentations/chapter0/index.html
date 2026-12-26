@@ -77,13 +77,25 @@ button,a{font:inherit}button{background:#2e4b78;color:white;border:1px solid #77
 .slide .reveal-question p{font-size:clamp(1rem,2vw,1.65rem);line-height:1.5;margin:0;color:#f7f9ff;}
 .slide .reveal-answer{text-align:center;color:#f7f9ff;font-size:clamp(1.2rem,2.7vw,2.5rem);font-weight:800;line-height:1.4;margin:.2rem 0;}
 @media screen and (max-width:700px) and (orientation:portrait){.slide .reveal-question{min-height:230px;padding:1rem}.slide .reveal-question h1{font-size:clamp(28px,8vw,42px)}.slide .reveal-question p{font-size:17px}.slide .reveal-answer{font-size:23px}}
-</style><style>.detail{font-size:clamp(.85rem,1.3vw,1.25rem);line-height:1.55}.detail p{margin:.65em 0}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.comparison>div{min-width:0;background:#243a5b;padding:.6rem;border-radius:.5rem}.comparison h2{font-size:.9em;margin:.2em 0}.comparison pre{font-size:clamp(.55rem,.83vw,.85rem);white-space:pre-wrap;overflow-wrap:anywhere;max-height:24vh;overflow:auto}.source-links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}.source-links a{color:#fff;background:#3564a1;border-radius:.4rem;padding:.35rem .6rem;font-size:clamp(.7rem,1vw,.95rem)}@media(max-width:650px){.comparison{grid-template-columns:1fr}.comparison pre{max-height:13vh}}</style><style>.slide.expanded-explanation .feature.code{padding:.65rem .8rem}.slide.expanded-explanation{gap:clamp(.5rem,1vw,.85rem)}</style></head><body><main id="deck"><section class="slide"  aria-label="スライド1"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>RPGで学ぶ！プログラム改造ハンズオン</h1><div class="feature ">勇者 × スライム × JavaScript</div><p class="description">RPGのプログラムに機能を追加し、仕様が変わったときに何が面倒になるのかを体験しよう。</p><aside class="speaker" hidden>進行枠（1〜3ページ・3分）：今日は動くゲームに機能を追加する。最初にうまく動いたプログラムでも、次の要求で困ることがある。そのとき何を変えると楽になるかを体験する。</aside></section>
-<section class="slide" hidden aria-label="スライド2" data-reveal-beat="question"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><div class="reveal-question"><h1>依存性の注入</h1><p>この言葉、聞いたことありますか？<br>意味、分かりますか？</p></div><aside class="speaker" hidden>言葉だけを提示し、意味は説明しない。「それの話をするんですか？」と聞かれたら「いや、どうでしょうね。取り敢えず始めますか」。答えを求め続けず、次へ進む。</aside></section>
+</style><style>.detail{font-size:clamp(.85rem,1.3vw,1.25rem);line-height:1.55}.detail p{margin:.65em 0}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.comparison>div{min-width:0;background:#243a5b;padding:.6rem;border-radius:.5rem}.comparison h2{font-size:.9em;margin:.2em 0}.comparison pre{font-size:clamp(.55rem,.83vw,.85rem);white-space:pre-wrap;overflow-wrap:anywhere;max-height:24vh;overflow:auto}.source-links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}.source-links a{color:#fff;background:#3564a1;border-radius:.4rem;padding:.35rem .6rem;font-size:clamp(.7rem,1vw,.95rem)}@media(max-width:650px){.comparison{grid-template-columns:1fr}.comparison pre{max-height:13vh}}</style><style>.slide.expanded-explanation .feature.code{padding:.65rem .8rem}.slide.expanded-explanation{gap:clamp(.5rem,1vw,.85rem)}</style><link rel="stylesheet" href="../instructor-support.css"></head><body><main id="deck"><section class="slide"  aria-label="スライド1"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>RPGで学ぶ！プログラム改造ハンズオン</h1><div class="feature ">勇者 × スライム × JavaScript</div><p class="description">RPGのプログラムに機能を追加し、仕様が変わったときに何が面倒になるのかを体験しよう。</p><aside class="speaker" hidden>進行枠（1〜3ページ・3分）：今日は動くゲームに機能を追加する。最初にうまく動いたプログラムでも、次の要求で困ることがある。そのとき何を変えると楽になるかを体験する。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">今日は、すでに動いている小さなRPGを改造してもらいます。勇者とスライムが戦うゲームです。最初は動けば十分だと思うかもしれません。でも、後から仕様が変わったらどうでしょう。実際にコードを変更しながら、次の変更を楽にするにはどう考えればいいのか、一緒に体験していきましょう。</div></aside>
+</section>
+<section class="slide" hidden aria-label="スライド2" data-reveal-beat="question"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><div class="reveal-question"><h1>依存性の注入</h1><p>この言葉、聞いたことありますか？<br>意味、分かりますか？</p></div><aside class="speaker" hidden>言葉だけを提示し、意味は説明しない。「それの話をするんですか？」と聞かれたら「いや、どうでしょうね。取り敢えず始めますか」。答えを求め続けず、次へ進む。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">ところで、依存性の注入。この言葉、聞いたことありますか？　意味、分かりますか？
+［少し間を置く。意味はまだ説明しない。］
+取り敢えず、始めましょうか。</div></aside>
+</section>
 <section class="slide" hidden aria-label="スライド3"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>今日のルール</h1><div class="feature ">01 最初の要求を実装する
 02 追加の仕様変更が来る
-03 改善例と比べてみる</div><p class="description">各章の課題1は指定の開始コードから始め、完成を目指そう。課題2は、課題1が完成した人は自分のコードを使い、未完成の人は講師が用意した開始コードを使う。課題2は変更の手間を体験することが目的。解けなくても大丈夫。</p><aside class="speaker" hidden>演習の前に開始コードが何をしているか説明する。課題1は完成を目指し、課題2は未完成でも区切る。特に第3・4章では、実装が難しい参加者も解説で「どこをどう変更すると要求を満たすか」を確認できるようにする。章の初めは全員が指定の開始コードを使う。課題1を完成した人は課題2でも自分のコードを継続使用する。未完成の人だけ講師の課題2開始コードを開く。課題2のために追加された準備部分は完成者のコードに取り込む。別の実装で要求を満たした人も正解。その違いと変更負担を比較する。JSFiddleではJavaScript欄を変更しRun、ローカルではdemo.jsを変更してブラウザを再読み込み。最初からボタンで状態を戻し、ログで確認する。</aside></section>
+03 改善例と比べてみる</div><p class="description">各章の課題1は指定の開始コードから始め、完成を目指そう。課題2は、課題1が完成した人は自分のコードを使い、未完成の人は講師が用意した開始コードを使う。課題2は変更の手間を体験することが目的。解けなくても大丈夫。</p><aside class="speaker" hidden>演習の前に開始コードが何をしているか説明する。課題1は完成を目指し、課題2は未完成でも区切る。特に第3・4章では、実装が難しい参加者も解説で「どこをどう変更すると要求を満たすか」を確認できるようにする。章の初めは全員が指定の開始コードを使う。課題1を完成した人は課題2でも自分のコードを継続使用する。未完成の人だけ講師の課題2開始コードを開く。課題2のために追加された準備部分は完成者のコードに取り込む。別の実装で要求を満たした人も正解。その違いと変更負担を比較する。JSFiddleではJavaScript欄を変更しRun、ローカルではdemo.jsを変更してブラウザを再読み込み。最初からボタンで状態を戻し、ログで確認する。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">各章で二つの改造をします。まず課題1は完成を目指してください。課題1ができた方は、課題2もそのコードで続けます。できなかった方には、こちらで用意した開始コードがあります。必要な準備部分は案内します。課題2は完成させることより、変更してみてどうだったかが大事です。自分なりの実装で構いません。JSFiddleならJavaScript欄を直してRun、ローカルならdemo.jsを直してブラウザを再読み込みします。章が変わるときは指定の開始コードに戻ります。第3・4章は難しいですが、解けなくても後から一緒にコードを追いますので安心してください。</div></aside>
+</section>
 <section class="slide" hidden aria-label="スライド4"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>まずは、勇者が攻撃！</h1><div class="feature ">勇者 HP 40　⚔　敵スライム HP 30 → 22</div><p class="description">勇者の攻撃！ 8ダメージ！
-HPは残りの体力。攻撃を受けると減り、0になると戦闘不能。実際のゲームを動かしてみよう。</p><div class="source-links"><a href="../../examples/chapter0/demo/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter0/demo/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter0/demo" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter0/demo/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter0/demo/demo.js" target="_blank" rel="noopener">JavaScriptコードを見る ↗</a></div><aside class="speaker" hidden>進行枠（4ページ・2分）：現行demo.jsのhero.attack(enemySlime)の結果。デモへ切り替える。</aside></section>
+HPは残りの体力。攻撃を受けると減り、0になると戦闘不能。実際のゲームを動かしてみよう。</p><div class="source-links"><a href="../../examples/chapter0/demo/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter0/demo/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter0/demo" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter0/demo/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter0/demo/demo.js" target="_blank" rel="noopener">JavaScriptコードを見る ↗</a></div><aside class="speaker" hidden>進行枠（4ページ・2分）：現行demo.jsのhero.attack(enemySlime)の結果。デモへ切り替える。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">まずはとても単純なゲームです。勇者が敵スライムを一回攻撃します。HPというのは残りの体力で、ゼロになると戦えなくなります。勇者の攻撃力は8、スライムのHPは30ですから、一回攻撃すると22になりますね。
+［第0章のデモを開き、攻撃ログとHPを確認する。］
+この一回の攻撃を、プログラムではどう表現しているのでしょうか。</div></aside>
+</section>
 <section class="slide expanded-explanation" hidden aria-label="スライド5"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>キャラクターの共通クラス</h1><div class="feature code" data-code-source="chapter0/demo" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">class Character {
   #hp;
   constructor(name, hp, attackPower) {
@@ -95,7 +107,9 @@ HPは残りの体力。攻撃を受けると減り、0になると戦闘不能�
     return this.#hp;
   }
 // 以下、メソッドの定義（省略）
-}</div><p class="description">勇者もスライムも名前・HP・攻撃力を持つ。共通する情報や処理をCharacterクラスにまとめよう。constructorはキャラクターを作るときに実行される。<code>#hp</code> はCharacterの中でだけ直接扱え、外からは <code>hp</code> で読み取る。</p><aside class="speaker" hidden>進行枠（5〜7ページ・8分）：クラスはデータと処理の定義、そこから作った一体一体がオブジェクト（インスタンス）。Characterのコードだけで勇者が出現するわけではない。constructorで一体分の初期値を設定する。#hpは各キャラクターが別々に持つHP。get hp()は外から読み取るときの処理で、値を書き換える処理は用意していない。次ページでextends、super、newをつなげる。</aside></section>
+}</div><p class="description">勇者もスライムも名前・HP・攻撃力を持つ。共通する情報や処理をCharacterクラスにまとめよう。constructorはキャラクターを作るときに実行される。<code>#hp</code> はCharacterの中でだけ直接扱え、外からは <code>hp</code> で読み取る。</p><aside class="speaker" hidden>進行枠（5〜7ページ・8分）：クラスはデータと処理の定義、そこから作った一体一体がオブジェクト（インスタンス）。Characterのコードだけで勇者が出現するわけではない。constructorで一体分の初期値を設定する。#hpは各キャラクターが別々に持つHP。get hp()は外から読み取るときの処理で、値を書き換える処理は用意していない。次ページでextends、super、newをつなげる。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">勇者とスライムには、名前、HP、攻撃力があります。攻撃する、ダメージを受けるという処理も共通しています。そこで、この共通部分をCharacterというクラスにまとめます。クラスは、データと処理の定義です。まだ勇者そのものができたわけではありません。constructorは一体作るときに呼ばれ、渡された初期値をthis、つまり今作っている個体に設定します。#hpはCharacterの中でだけ直接扱い、外からはget hp()を介して読み取ります。外から自由に値を書き換えるための窓口は作っていません。</div></aside>
+</section>
 <section class="slide expanded-explanation" hidden aria-label="スライド6"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>継承して、実体を作る</h1><div class="feature code" data-code-source="chapter0/demo" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">class Slime extends Character {
   constructor(name) {
     super(name, 30, 5);
@@ -108,94 +122,28 @@ class Hero extends Character {
 }
 // 生成時（抜粋）
 const hero = new Hero('勇者');
-const enemySlime = new Slime('敵スライム');</div><p class="description"><code>extends</code> はCharacterの機能を引き継ぐ（継承する）指定。<code>super</code> でHPなどを親クラスに渡す。<code>new Slime(...)</code> でHP30・攻撃力5のスライムが1体できる。</p><p class="description">勇者もHP40・攻撃力8で作れる。同じクラスから何体作っても、それぞれ自分のHPを持つ。</p><aside class="speaker" hidden>SlimeとHeroはCharacterを継承したクラス。HPや攻撃力などの初期値が違うが、攻撃処理は共通。new Slimeを2回実行すると別々のスライムができ、一方がダメージを受けても、もう一方のHPは減らない。第0章の実際のデモは勇者とスライム各1体。</aside></section>
+const enemySlime = new Slime('敵スライム');</div><p class="description"><code>extends</code> はCharacterの機能を引き継ぐ（継承する）指定。<code>super</code> でHPなどを親クラスに渡す。<code>new Slime(...)</code> でHP30・攻撃力5のスライムが1体できる。</p><p class="description">勇者もHP40・攻撃力8で作れる。同じクラスから何体作っても、それぞれ自分のHPを持つ。</p><aside class="speaker" hidden>SlimeとHeroはCharacterを継承したクラス。HPや攻撃力などの初期値が違うが、攻撃処理は共通。new Slimeを2回実行すると別々のスライムができ、一方がダメージを受けても、もう一方のHPは減らない。第0章の実際のデモは勇者とスライム各1体。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">勇者とスライムはどちらもCharacterですが、最初のHPや攻撃力が違います。そこでSlimeとHeroにextends Characterと書いて、共通の機能を引き継ぎます。これを継承といいます。superには親のコンストラクターに渡す値を書きます。ここではスライムならHP30、攻撃力5、勇者なら40と8です。new Slimeと書いて初めて、一体のスライムが作られます。同じクラスから二体作ったとしても、そのHPは別々です。一体が攻撃されても、もう一体のHPは減りません。</div></aside>
+</section>
 <section class="slide" hidden aria-label="スライド7"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>メソッドを呼ぶと、状態が変わる</h1><div class="feature code" data-code-source="chapter0/demo">  receiveDamage(damage) {
     this.#hp = Math.max(0, this.#hp - damage);
   }
   attack(target) {
     target.receiveDamage(this.attackPower);
     return { actor: this, target: target, damage: this.attackPower };
-  }</div><p class="description">勇者がスライムをattackすると、スライムのreceiveDamageが呼ばれ、自分のHPを30から22に減らす。攻撃結果を使って画面に戦闘ログを出す。</p><aside class="speaker" hidden>hero.attack(enemySlime)ならthisは勇者、targetは敵スライム。クラス内の処理（メソッド）をどちらのキャラクターが実行しているのかを示す。勇者の攻撃力は8。Math.maxはHPを0未満にしない。attackの戻り値は攻撃者・対象・攻撃値をまとめた結果。画面用の文はformatAttackが作る。</aside></section>
-<section class="slide" hidden aria-label="スライド8"><div class="kicker">RPG WORKSHOP / CHAPTER0 / 歴史の一場面</div><h1>歴史の一場面</h1><style>.history-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(.8rem,2vw,1.8rem);align-items:start}.history-visual{margin:0;min-width:0;text-align:center}.history-visual img,.history-visual svg{display:block;width:100%;max-height:clamp(130px,27vh,300px);object-fit:contain;margin:auto;border-radius:.4rem}.history-visual figcaption{font-size:clamp(.65rem,.85vw,.9rem);line-height:1.4;color:#bcd1ef;margin-top:.4rem;overflow-wrap:anywhere}.history-visual a{color:#d5e9ff}.history-text{min-width:0}.history-year{color:#ffc66a;font-weight:900;font-size:clamp(2rem,4.5vw,4rem);line-height:1;white-space:nowrap}.history-event{color:#bcd1ef;font-size:clamp(.75rem,1.25vw,1.2rem);margin:.2rem 0 .6rem}.history-text .feature{font-size:clamp(1.1rem,2.4vw,2.2rem)!important;padding:clamp(.65rem,1.5vw,1.4rem)!important}.history-text .description{overflow-wrap:anywhere}@media screen and (max-width:700px) and (orientation:portrait){.history-layout{display:flex;flex-direction:column;gap:.75rem}.history-visual{order:1;width:100%}.history-visual img,.history-visual svg{max-height:170px}.history-text{width:100%}.history-year{font-size:2.6rem}.history-text .description{font-size:16px!important}.history-text .feature{font-size:20px!important}}</style><div class="history-layout"><figure class="history-visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kristen-Nygaard-SBLP-1997-head.png" alt="クリステン・ニゴール（1997年頃）" referrerpolicy="no-referrer"><figcaption>クリステン・ニゴール（1997年頃）<br><a href="https://commons.wikimedia.org/wiki/File:Kristen-Nygaard-SBLP-1997-head.png" target="_blank" rel="noopener noreferrer">Jorge Stolfi / Public Domain</a></figcaption></figure><div class="history-text"><div class="history-year">1967年</div><p class="history-event">Simula 67の誕生</p><p class="description" style="color:#bcd1ef;margin:.4rem 0">オーレ＝ヨハン・ダール／クリステン・ニゴール</p><div class="feature" style="font-size:clamp(1.2rem,2.8vw,2.6rem);line-height:1.45;padding:clamp(.8rem,2vw,1.8rem);overflow-wrap:anywhere">「当時、私たちにはそれが見えていなかった」</div><p style="font-size:clamp(.7rem,1vw,1rem);color:#d8e4f5;margin:.4rem 0">※ニゴールの回想に基づく意訳とされます。インタビュー原文は未照合です。</p><p class="description" style="font-size:clamp(.86rem,1.4vw,1.32rem);margin:.9rem 0">Simulaは、目の前のシミュレーションの問題に取り組む中から生まれた。後世に大きな影響を与えた技術も、最初から完成された思想として構想されたわけではない。※フレーズは回想の意訳とされるが、原文は未照合。</p><p style="font-size:clamp(.65rem,.85vw,.9rem);color:#b6c9e4">関連資料：<a href="https://www.mn.uio.no/ifi/english/about/ole-johan-dahl/scientific-activity/" target="_blank" rel="noopener noreferrer" style="color:#bcdcff">オスロ大学・ダール研究紹介（Simula史）</a></p></div></div><aside class="speaker" hidden>進行枠（8〜9ページ・2分）：フレーズの原文・発言者・出典は確認できないため、歴史上の本人の発言として引用しない。 解説は利用者提示の先人紹介資料に沿って再構成。スライド用の最終承認文言との一致は未確認。</aside></section>
+  }</div><p class="description">勇者がスライムをattackすると、スライムのreceiveDamageが呼ばれ、自分のHPを30から22に減らす。攻撃結果を使って画面に戦闘ログを出す。</p><aside class="speaker" hidden>hero.attack(enemySlime)ならthisは勇者、targetは敵スライム。クラス内の処理（メソッド）をどちらのキャラクターが実行しているのかを示す。勇者の攻撃力は8。Math.maxはHPを0未満にしない。attackの戻り値は攻撃者・対象・攻撃値をまとめた結果。画面用の文はformatAttackが作る。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">では、実際に勇者が敵を攻撃するときのコードを見ましょう。hero.attack(enemySlime)と呼ぶと、attackの中ではthisが勇者、targetが敵スライムになります。勇者の攻撃力8を敵のreceiveDamageに渡し、敵は自分自身の#hpを30から22へ減らします。Math.maxはHPをゼロ未満にしないためです。最後に誰が誰を何ダメージで攻撃したかを返します。その結果をformatAttackで文章にして表示します。攻撃する側とダメージを受ける側、それぞれの役割を意識しておいてください。</div></aside>
+</section>
+<section class="slide" hidden aria-label="スライド8"><div class="kicker">RPG WORKSHOP / CHAPTER0 / 歴史の一場面</div><h1>歴史の一場面</h1><style>.history-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(.8rem,2vw,1.8rem);align-items:start}.history-visual{margin:0;min-width:0;text-align:center}.history-visual img,.history-visual svg{display:block;width:100%;max-height:clamp(130px,27vh,300px);object-fit:contain;margin:auto;border-radius:.4rem}.history-visual figcaption{font-size:clamp(.65rem,.85vw,.9rem);line-height:1.4;color:#bcd1ef;margin-top:.4rem;overflow-wrap:anywhere}.history-visual a{color:#d5e9ff}.history-text{min-width:0}.history-year{color:#ffc66a;font-weight:900;font-size:clamp(2rem,4.5vw,4rem);line-height:1;white-space:nowrap}.history-event{color:#bcd1ef;font-size:clamp(.75rem,1.25vw,1.2rem);margin:.2rem 0 .6rem}.history-text .feature{font-size:clamp(1.1rem,2.4vw,2.2rem)!important;padding:clamp(.65rem,1.5vw,1.4rem)!important}.history-text .description{overflow-wrap:anywhere}@media screen and (max-width:700px) and (orientation:portrait){.history-layout{display:flex;flex-direction:column;gap:.75rem}.history-visual{order:1;width:100%}.history-visual img,.history-visual svg{max-height:170px}.history-text{width:100%}.history-year{font-size:2.6rem}.history-text .description{font-size:16px!important}.history-text .feature{font-size:20px!important}}</style><div class="history-layout"><figure class="history-visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kristen-Nygaard-SBLP-1997-head.png" alt="クリステン・ニゴール（1997年頃）" referrerpolicy="no-referrer"><figcaption>クリステン・ニゴール（1997年頃）<br><a href="https://commons.wikimedia.org/wiki/File:Kristen-Nygaard-SBLP-1997-head.png" target="_blank" rel="noopener noreferrer">Jorge Stolfi / Public Domain</a></figcaption></figure><div class="history-text"><div class="history-year">1967年</div><p class="history-event">Simula 67の誕生</p><p class="description" style="color:#bcd1ef;margin:.4rem 0">オーレ＝ヨハン・ダール／クリステン・ニゴール</p><div class="feature" style="font-size:clamp(1.2rem,2.8vw,2.6rem);line-height:1.45;padding:clamp(.8rem,2vw,1.8rem);overflow-wrap:anywhere">「当時、私たちにはそれが見えていなかった」</div><p style="font-size:clamp(.7rem,1vw,1rem);color:#d8e4f5;margin:.4rem 0">※ニゴールの回想に基づく意訳とされます。インタビュー原文は未照合です。</p><p class="description" style="font-size:clamp(.86rem,1.4vw,1.32rem);margin:.9rem 0">Simulaは、目の前のシミュレーションの問題に取り組む中から生まれた。後世に大きな影響を与えた技術も、最初から完成された思想として構想されたわけではない。※フレーズは回想の意訳とされるが、原文は未照合。</p><p style="font-size:clamp(.65rem,.85vw,.9rem);color:#b6c9e4">関連資料：<a href="https://www.mn.uio.no/ifi/english/about/ole-johan-dahl/scientific-activity/" target="_blank" rel="noopener noreferrer" style="color:#bcdcff">オスロ大学・ダール研究紹介（Simula史）</a></p></div></div><aside class="speaker" hidden>進行枠（8〜9ページ・2分）：フレーズの原文・発言者・出典は確認できないため、歴史上の本人の発言として引用しない。 解説は利用者提示の先人紹介資料に沿って再構成。スライド用の最終承認文言との一致は未確認。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">ここで少し歴史に触れます。1967年、ダールとニゴールによるSimula 67が登場します。これは、シミュレーションの問題を解く過程で生まれたものです。最初から後世の技術体系が完成していて、それを使って作ったわけではないんですね。目の前の問題を何とかしようとする中で、後の重要な考え方につながっていきました。［画面のフレーズは回想の意訳とされるため、本人の発言として読み上げない。］</div></aside>
+</section>
 
-<section class="slide" hidden aria-label="スライド9"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>敵だったスライムを、仲間にしたい！</h1><div class="feature ">敵スライム　→　仲間スライム？</div><p class="description">さて、どうやって追加しましょう？</p><aside class="speaker" hidden>第1章への橋渡し。解決策を先に示さない。</aside></section></main>
-<nav class="controls" aria-label="スライド操作"><button id="prev" type="button">← 前へ</button><span id="count" aria-live="polite">1 / 9</span><button id="next" type="button">次へ →</button><button id="notes" type="button" aria-pressed="true">講師メモ</button><button id="full" type="button">全画面</button><a href="../../" class="home-link" style="color:#d5e9ff" aria-label="教材メニューに戻る">⌂ 教材メニュー</a></nav>
-<script>
-(() => {
-  'use strict';
-  const slides = [...document.querySelectorAll('.slide')];
-  const prev = document.getElementById('prev');
-  const next = document.getElementById('next');
-  const count = document.getElementById('count');
-  const notesButton = document.getElementById('notes');
-  const fullscreenButton = document.getElementById('full');
-  let index = 0;
-  let notesVisible = true;
-  const show = () => {
-    slides.forEach((slide, i) => {
-      slide.hidden = i !== index;
-      const speaker = slide.querySelector('.speaker');
-      if (speaker !== null) { speaker.hidden = notesVisible === false; }
-    });
-    count.textContent = (index + 1) + ' / ' + slides.length;
-    prev.disabled = index === 0;
-    next.disabled = index === slides.length - 1;
-  };
-  const move = (delta) => {
-    index = Math.max(0, Math.min(slides.length - 1, index + delta));
-    show();
-  };
-  const updateFullscreenButton = () => {
-    fullscreenButton.textContent = document.fullscreenElement === null ? '全画面' : '全画面終了';
-    fullscreenButton.setAttribute('aria-label', fullscreenButton.textContent);
-  };
-  prev.addEventListener('click', () => { move(-1); });
-  next.addEventListener('click', () => { move(1); });
-  notesButton.addEventListener('click', () => {
-    notesVisible = notesVisible === false;
-    notesButton.setAttribute('aria-pressed', String(notesVisible));
-    show();
-  });
-  fullscreenButton.addEventListener('click', async () => {
-    try {
-      if (document.fullscreenElement !== null) {
-        await document.exitFullscreen();
-      } else if (typeof document.documentElement.requestFullscreen === 'function') {
-        await document.documentElement.requestFullscreen();
-      } else {
-        fullscreenButton.textContent = '全画面非対応';
-      }
-    } catch (error) {
-      fullscreenButton.textContent = '全画面操作不可';
-      console.error('Fullscreen operation failed:', error);
-    }
-  });
-  document.addEventListener('fullscreenchange', updateFullscreenButton);
-  document.addEventListener('keydown', (event) => {
-    // Leave browser history shortcuts (Alt+Left), Escape and other modifiers to the browser.
-    if (event.altKey === true || event.ctrlKey === true || event.metaKey === true || event.shiftKey === true) {
-      return;
-    }
-    if (['ArrowRight', 'PageDown', ' '].includes(event.key) === true) {
-      event.preventDefault();
-      move(1);
-    } else if (['ArrowLeft', 'PageUp'].includes(event.key) === true) {
-      event.preventDefault();
-      move(-1);
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      index = 0;
-      show();
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      index = slides.length - 1;
-      show();
-    }
-  });
-  show();
-  updateFullscreenButton();
-})();
-</script>
+<section class="slide" hidden aria-label="スライド9"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>敵だったスライムを、仲間にしたい！</h1><div class="feature ">敵スライム　→　仲間スライム？</div><p class="description">さて、どうやって追加しましょう？</p><aside class="speaker" hidden>第1章への橋渡し。解決策を先に示さない。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">さて、ここまでは勇者と敵スライムでした。今度は、敵だったスライムを仲間にしたくなりました。仲間が増えれば、戦闘も少し楽になりそうですね。では、今見たCharacter、Hero、Slimeを使って、どうやって仲間を追加しますか？　ここから実際に改造していきましょう。</div></aside>
+</section></main>
+<nav class="controls" aria-label="スライド操作"><button id="prev" type="button">← 前へ</button><span id="count" aria-live="polite">1 / 9</span><button id="next" type="button">次へ →</button><button id="notes" type="button" aria-pressed="true">講師メモ</button><button id="instructor-script" type="button" aria-pressed="false">講師台本</button><button id="full" type="button">全画面</button><a href="../../" class="home-link" style="color:#d5e9ff" aria-label="教材メニューに戻る">⌂ 教材メニュー</a></nav>
+<script src="../presentation-settings.js"></script>
+<script src="../deck-navigation.js"></script>
 <script>
 for (const block of document.querySelectorAll('.feature.code, .reference-code pre code')) {
   const slide = block.closest('.slide');

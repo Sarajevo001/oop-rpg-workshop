@@ -26,6 +26,10 @@
     .links a:hover, .links a:focus-visible { background: #dbe8ff; outline-offset: 3px; }
     .links a.primary { color: white; background: #2759b4; border-color: #2759b4; }
     .links a.primary:hover, .links a.primary:focus-visible { background: #17458f; }
+    .presentation-preferences { border: 1px solid #d9e2f0; border-radius: 9px; padding: .65rem .85rem; margin: 1rem 0; }
+    .presentation-preferences legend { font-weight: 700; color: #44536c; }
+    .presentation-preferences label { display: inline-flex; align-items: center; gap: .4rem; margin: .2rem 1rem .2rem 0; cursor: pointer; }
+    .presentation-preferences input { width: 1.15rem; height: 1.15rem; accent-color: #2759b4; }
     .materials-link { display: inline-block; color: #204a9c; font-weight: 700; text-underline-offset: .2em; padding: .5rem 0; }
     .materials-link:focus-visible { outline: 2px solid #315bb4; outline-offset: 3px; }
     .small { font-size: .85rem; color: #5a6981; }
@@ -47,6 +51,11 @@
     <section class="chapter" aria-labelledby="presentation0" style="margin-bottom:1.5rem">
       <h2 id="presentation0">📽️ 講義スライド</h2>
       <p>導入から第4章、まとめまでのブラウザ用プレゼンテーション。矢印キーでページを切り替えられます。</p>
+      <fieldset class="presentation-preferences">
+        <legend>スライドの初期表示</legend>
+        <label><input type="checkbox" id="show-notes" checked> 講師メモ</label>
+        <label><input type="checkbox" id="show-instructor-script"> 講師台本</label>
+      </fieldset>
       <div class="links">
           <a class="primary" href="./presentations/chapter0/">導入・第0章</a>
           <a class="primary" href="./presentations/chapter1/">第1章</a>
@@ -63,5 +72,7 @@
     </nav>
 
   </main>
+  <script src="./presentations/presentation-settings.js"></script>
+  <script src="./presentations/menu-settings.js"></script>
 </body>
 </html>

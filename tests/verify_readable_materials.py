@@ -150,6 +150,8 @@ def no_early_theory(slide):
             slide = slide.replace(book_reference, "")
     if 'data-reveal-beat="question"' in slide:
         slide = slide.replace("<h1>依存性の注入</h1>", "")
+        # The approved opening question may also be read aloud in the script.
+        slide = slide.replace("ところで、依存性の注入。", "", 1)
     assert not re.search(
         r"\bDI\b|Dependency\s+Injection|依存性の注入|オブジェクト指向|デザインパターン|Design[\s_-]+Patterns|\bStrategy\b|ストラテジー|クロージャ",
         unescape(slide), re.IGNORECASE,
@@ -284,3 +286,15 @@ assert exercise_plan, "exercise subtotal missing from canonical plan"
 assert exercise_counts == {1: 4, 2: 4}, exercise_counts
 assert (exercise_minutes, exercise_by_task[1], exercise_by_task[2]) == tuple(map(int, exercise_plan.groups())), "exercise subtotals disagree with canonical plan"
 print(f"PASS: {len(actual_rows)} activity blocks cover {covered} lecture slides, 150 minutes including {exercise_minutes} exercise minutes; plan matches notes")
+# Each actual slide, including appendices, has one independent, nonempty script.
+script_count = 0
+for deck, expected in zip(lecture_decks, (9, 14, 12, 16, 13, 11)):
+    slides = deck_slides(deck)
+    assert len(slides) == expected
+    for index, slide in enumerate(slides, start=1):
+        scripts = re.findall(r'<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">([\s\S]*?)</div></aside>', slide)
+        assert len(scripts) == 1 and scripts[0].strip(), f"{deck} slide {index}: missing or duplicate script"
+        assert "講師台本" not in scripts[0], f"{deck} slide {index}: repeated script heading"
+        script_count += 1
+assert script_count == 75
+print("PASS: one independent instructor script on all 75 slides, including 14 reference/self-study pages")
