@@ -779,9 +779,14 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
     });
     await page.goto(origin + '/presentations/' + deck + '/index.html');
     const notesButton = page.locator('#notes');
+    const scriptButton = page.locator('#instructor-script');
     const count = await page.locator('.slide').count();
     assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
+    assert.equal(await scriptButton.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), true);
+    await scriptButton.click();
+    assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), false);
     await notesButton.click();
     assert.equal(await notesButton.getAttribute('aria-pressed'), 'false');
     assert.equal(await page.locator('.slide:visible .speaker').isVisible(), false);
@@ -796,6 +801,8 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
     await page.reload();
     assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
+    assert.equal(await scriptButton.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), true);
     let checkedAppendices = 0;
     let scrollableAppendices = 0;
     for (let index = 1; index <= count; index++) {
@@ -1038,12 +1045,12 @@ async function checkInstructorSettings(browser, origin, viewport) {
       return route.abort();
     });
     const decks = [['chapter0', 9], ['chapter1', 14], ['chapter2', 12], ['chapter3', 16], ['chapter4', 13], ['summary', 11]];
-    for (const [notesVisible, scriptVisible] of [[true, false], [false, false], [false, true], [true, true]]) {
+    for (const [notesVisible, scriptVisible] of [[true, true], [true, false], [false, false], [false, true]]) {
       await page.goto(origin + '/index.html');
       const notesCheckbox = page.locator('#show-notes');
       const scriptCheckbox = page.locator('#show-instructor-script');
       assert.equal(await notesCheckbox.isChecked(), true);
-      assert.equal(await scriptCheckbox.isChecked(), false);
+      assert.equal(await scriptCheckbox.isChecked(), true);
       await notesCheckbox.setChecked(notesVisible);
       await scriptCheckbox.setChecked(scriptVisible);
       await page.reload();
