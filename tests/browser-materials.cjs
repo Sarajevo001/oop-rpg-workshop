@@ -39,7 +39,7 @@ function startServer() {
       }
       pathname = pathname.replace(/^\/fiddle\//, '/examples/');
       let filename = path.resolve(root, '.' + pathname);
-      assert.ok(filename.startsWith(root + path.sep));
+      assert.ok(filename === root || filename.startsWith(root + path.sep));
       if (fs.statSync(filename).isDirectory()) filename = path.join(filename, 'index.html');
       const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.details': 'text/plain; charset=utf-8' };
       res.setHeader('Content-Type', mime[path.extname(filename)] || 'application/octet-stream');
@@ -1096,6 +1096,7 @@ async function checkInstructorSettings(browser, origin, viewport) {
           }
         }
         await page.locator('.home-link').click();
+        assert.equal(new URL(page.url()).pathname, '/');
         assert.equal(await notesCheckbox.isChecked(), notesVisible);
         assert.equal(await scriptCheckbox.isChecked(), scriptVisible);
       }
