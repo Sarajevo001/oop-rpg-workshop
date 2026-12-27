@@ -140,9 +140,22 @@ async function checkBattleFoundation(browser, origin, viewport) {
       assert.equal(layout.columns.split(' ').length, viewport.width === 1280 ? 5 : 2, stage);
       assert.ok(layout.count >= 2 && layout.count <= 5, stage);
       assert.ok(layout.allCardsFit && layout.noPageOverflow, stage);
-      const { count, allCardsFit, noPageOverflow, ...foundation } = layout;
-      if (common === undefined) common = foundation;
-      else assert.deepEqual(foundation, common, stage + ': common UI geometry and decoration');
+      // Chromium apportions fractional pixels among occupied and empty grid tracks.
+      // Compare rendered geometry within one CSS pixel, but enforce exact column
+      // counts and visual styles. Also require every actual card to fit its grid.
+      const { columns, width, cardWidth, count, allCardsFit, noPageOverflow, ...decoration } = layout;
+      const columnWidths = columns.split(' ').map(value => parseFloat(value));
+      if (common === undefined) {
+        common = { width, cardWidth, columnWidths, decoration };
+      } else {
+        assert.deepEqual(decoration, common.decoration, stage + ': common decoration');
+        assert.equal(columnWidths.length, common.columnWidths.length, stage + ': common column count');
+        for (let index = 0; index < columnWidths.length; index++) {
+          assert.ok(Math.abs(columnWidths[index] - common.columnWidths[index]) <= 1, stage + ': common column width');
+        }
+        assert.ok(Math.abs(width - common.width) <= 1, stage + ': common actor list width');
+        assert.ok(Math.abs(cardWidth - common.cardWidth) <= 1, stage + ': common card width');
+      }
       for (let turn = 0; turn < 15 && await page.locator('#next-turn').isEnabled(); turn++) {
         await page.locator('#next-turn').click();
       }
