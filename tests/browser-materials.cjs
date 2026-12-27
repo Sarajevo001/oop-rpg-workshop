@@ -812,7 +812,7 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
       if ((deck === 'chapter0' && index === 2) || (deck === 'summary' && index <= 8)) {
         const expected = deck === 'chapter0' ? 'question' :
           ['recap', 'history', 'mapping', 'callback', 'climax', 'strategy-detail', 'di-detail', 'wisdom'][index - 1];
-        assert.equal(count, deck === 'chapter0' ? 9 : 11);
+        assert.equal(count, deck === 'chapter0' ? 8 : 11);
         assert.equal(await current.getAttribute('data-reveal-beat'), expected);
         const items = current.locator('h1, .reveal-question p, .reveal-tile, .reveal-history-card, .reveal-punch, .reveal-answer, .feature, .description');
         for (const item of await items.all()) {
@@ -1019,6 +1019,10 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
       }
     }
     assert.equal(await page.locator('#next').isDisabled(), true);
+    if (deck === 'chapter0') {
+      assert.equal(await page.locator('.slide:visible h1').innerText(), '歴史の一場面');
+      assert.equal(await page.locator('#count').innerText(), '8 / 8');
+    }
     console.log('PASS default speaker notes and toggle, reload, navigation, note reachability', deck, viewport.width, viewport.height);
     const expectedAppendices = { chapter0: 0, chapter1: 3, chapter2: 3, chapter3: 4, chapter4: 3, summary: 0 };
     assert.equal(checkedAppendices, expectedAppendices[deck]);
@@ -1044,7 +1048,7 @@ async function checkInstructorSettings(browser, origin, viewport) {
       }
       return route.abort();
     });
-    const decks = [['chapter0', 9], ['chapter1', 14], ['chapter2', 12], ['chapter3', 16], ['chapter4', 13], ['summary', 11]];
+    const decks = [['chapter0', 8], ['chapter1', 14], ['chapter2', 12], ['chapter3', 16], ['chapter4', 13], ['summary', 11]];
     for (const [notesVisible, scriptVisible] of [[true, true], [true, false], [false, false], [false, true]]) {
       await page.goto(origin + '/index.html');
       const notesCheckbox = page.locator('#show-notes');
@@ -1240,7 +1244,7 @@ async function main() {
     for (const viewport of [{ width: 1280, height: 720 }, { width: 393, height: 780 }]) {
       await run('lecture entrance and materials ' + viewport.width + 'x' + viewport.height,
         () => checkEntranceNavigation(browser, origin, viewport));
-      await run('instructor settings and all 75 scripts ' + viewport.width + 'x' + viewport.height,
+      await run('instructor settings and all 74 scripts ' + viewport.width + 'x' + viewport.height,
         () => checkInstructorSettings(browser, origin, viewport));
       for (const [chapter, exercisePage] of [[2, 5], [3, 8]]) {
         await run('Task 2 preparation chapter ' + chapter + ' ' + viewport.width + 'x' + viewport.height,
