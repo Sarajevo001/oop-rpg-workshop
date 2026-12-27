@@ -349,7 +349,8 @@ async function chapterStickers(browser, origin, viewport, chapter) {
               }
             }
             const codes = panel.locator('[data-code-source]');
-            assert.equal(await codes.count(), 2);
+            // Chapter 2 now shows only the team-based permission improvement.
+            assert.equal(await codes.count(), chapter.number === 2 ? 1 : 2);
             for (const code of await codes.all()) {
               await code.scrollIntoViewIfNeeded();
               assert.equal(await code.isVisible(), true);
