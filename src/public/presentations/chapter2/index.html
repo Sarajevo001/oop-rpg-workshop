@@ -97,7 +97,7 @@
  .improvement-compare strong{font-size:15px}
  .improvement-message{font-size:17px}
 }
-</style><style>.slide.expanded-explanation .feature.code{padding:.65rem .8rem}.slide.expanded-explanation{gap:clamp(.5rem,1vw,.85rem)}</style><link rel="stylesheet" href="../instructor-support.css"></head><body><main id="deck"><section class="slide"  aria-label="スライド1"><div class="kicker">RPG WORKSHOP / 第2章</div><h1>第2章：お前は敵か味方か！</h1><div class="feature">🧑‍🦱 勇者　🟩 仲間スライム　🟦 敵スライム</div><div class="detail excerpt-label">JavaScript（実コード抜粋）</div><div class="feature code" data-code-source="chapter2/starter">  this.enemySlime = new Slime('敵スライム', '🟦');
+</style><style>.slide.expanded-explanation .feature.code{padding:.65rem .8rem}.slide.expanded-explanation{gap:clamp(.5rem,1vw,.85rem)}</style><link rel="stylesheet" href="../reference-comparison.css"><link rel="stylesheet" href="../instructor-support.css"></head><body><main id="deck"><section class="slide"  aria-label="スライド1"><div class="kicker">RPG WORKSHOP / 第2章</div><h1>第2章：お前は敵か味方か！</h1><div class="feature">🧑‍🦱 勇者　🟩 仲間スライム　🟦 敵スライム</div><div class="detail excerpt-label">JavaScript（実コード抜粋）</div><div class="feature code" data-code-source="chapter2/starter">  this.enemySlime = new Slime('敵スライム', '🟦');
   this.friendlySlime = new Slime('仲間スライム', '🟩');</div><p class="description">敵と仲間は同じSlimeクラスから作ったキャラクター。名前・色・HPはそれぞれ別に持つ。今の攻撃処理には、攻撃できる相手の制限がない。</p><aside class="speaker" hidden>進行枠（1〜2ページ・4分）：第1章の改善例と同じコードから始める。enemySlimeとfriendlySlimeは別の個体だが、どちらもSlimeのインスタンス。勇者はHero。所属を表す情報はまだ用意されていない。</aside>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">第二章です。前の章では、敵も仲間も同じSlimeクラスから作ることにしました。どちらもスライムですが、enemySlimeとfriendlySlimeは別々に作った個体です。勇者はHeroです。このゲームではまだ、誰が誰を攻撃してはいけないかというルールをプログラムとして持っていません。今度は、攻撃できる相手を制限してみましょう。</div></aside>
 </section>
@@ -186,7 +186,10 @@ canAttack(actor, target) {
 <section class="slide" hidden aria-label="スライド9"><div class="kicker">RPG WORKSHOP / CHAPTER2 / 歴史の一場面</div><h1>歴史の一場面</h1><style>.history-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(.8rem,2vw,1.8rem);align-items:start}.history-visual{margin:0;min-width:0;text-align:center}.history-visual img,.history-visual svg{display:block;width:100%;max-height:clamp(130px,27vh,300px);object-fit:contain;margin:auto;border-radius:.4rem}.history-visual figcaption{font-size:clamp(.65rem,.85vw,.9rem);line-height:1.4;color:#bcd1ef;margin-top:.4rem;overflow-wrap:anywhere}.history-visual a{color:#d5e9ff}.history-text{min-width:0}.history-year{color:#ffc66a;font-weight:900;font-size:clamp(2rem,4.5vw,4rem);line-height:1;white-space:nowrap}.history-event{color:#bcd1ef;font-size:clamp(.75rem,1.25vw,1.2rem);margin:.2rem 0 .6rem}.history-text .feature{font-size:clamp(1.1rem,2.4vw,2.2rem)!important;padding:clamp(.65rem,1.5vw,1.4rem)!important}.history-text .description{overflow-wrap:anywhere}@media screen and (max-width:700px) and (orientation:portrait){.history-layout{display:flex;flex-direction:column;gap:.75rem}.history-visual{order:1;width:100%}.history-visual img,.history-visual svg{max-height:170px}.history-text{width:100%}.history-year{font-size:2.6rem}.history-text .description{font-size:16px!important}.history-text .feature{font-size:20px!important}}</style><div class="history-layout"><figure class="history-visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/David_Parnas.jpg" alt="デイビッド・パーナス（2002年撮影）" referrerpolicy="no-referrer"><figcaption>デイビッド・パーナス（2002年撮影）<br><a href="https://commons.wikimedia.org/wiki/File:David_Parnas.jpg" target="_blank" rel="noopener noreferrer">Hubert Baumeister / CC BY-SA 3.0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">ライセンス</a></figcaption></figure><div class="history-text"><div class="history-year">1972年</div><p class="history-event">情報隠蔽に関する代表的論文（フレーズは後年）</p><p class="description" style="color:#bcd1ef;margin:.4rem 0">デイビッド・パーナス</p><div class="feature" style="font-size:clamp(1.2rem,2.8vw,2.6rem);line-height:1.45;padding:clamp(.8rem,2vw,1.8rem);overflow-wrap:anywhere">「情報隠蔽はダイエットと同じ」</div><p class="description" style="font-size:clamp(.86rem,1.4vw,1.32rem);margin:.9rem 0">情報隠蔽はダイエットと同じ。説明するのは簡単でも、実践するのは難しい。原則を知っていることと、実際に変更に強い設計を作れることは別だという、パーナス本人の比喩。</p><p style="font-size:clamp(.65rem,.85vw,.9rem);color:#b6c9e4">関連資料：<a href="https://www.researchgate.net/profile/David_Parnas/publication/200085877_On_the_Criteria_To_Be_Used_in_Decomposing_Systems_into_Modules/links/55956a7408ae99aa62c72622.pdf" target="_blank" rel="noopener noreferrer" style="color:#bcdcff">D. L. Parnas, 同論文の後年の再録・解説版（第8節）</a></p></div></div><aside class="speaker" hidden>進行枠（9ページ・1分）：パーナス本人の後年の論考『On the Criteria To Be Used in Decomposing Systems into Modules』（再録・解説版）の第8節には「Information hiding, like dieting, is something that is more easily described than done.」と記載される。画面の短い日本語は趣旨の要約であり、逐語訳ではない。1972年の初出論文からの引用ではない。 解説は利用者提示の先人紹介資料に沿って再構成。スライド用の最終承認文言との一致は未確認。</aside>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">1972年にはデイビッド・パーナスが、システムをモジュールに分ける基準について論文を発表しています。パーナスは後年の解説で、情報隠蔽は説明するより実践する方が難しいという趣旨の比喩を使っています。設計の原則を知っていることと、実際の問題に対して適切に設計できることは別なんですね。今の演習も、そこを考えるための一つの体験です。［表示フレーズは後年の趣旨の要約。1972年の発言として扱わない。］</div></aside>
 </section>
-<section class="slide" hidden aria-label="スライド10"><div class="kicker">RPG WORKSHOP / 第2章</div><h1>参考資料：開始コード → 課題1：変更前後の比較</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実際の <code>demo.js</code> の変更部分を抜粋しています。省略部分もあるため、必ずソース全文と照合してください。</p></div></div><div class="reference-code"><h2>変更後：課題1</h2><pre tabindex="0" aria-label="ソースコード（横スクロール可能）"><code>  canAttack(actor, target) {
+<section class="slide" hidden aria-label="スライド10"><div class="kicker">RPG WORKSHOP / 第2章</div><h1>参考資料：開始コード → 課題1：変更前後の比較</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実際の変更前後の <code>demo.js</code> から比較する箇所を抜粋しています。その他の変更はソース全文で確認できます。</p></div></div><div class="reference-comparison"><div class="reference-code" data-reference-side="before" data-reference-stage="chapter2/starter"><h2>変更前：開始コード</h2><pre tabindex="0" aria-label="変更前のソースコード（横スクロール可能）"><code>    this.#attackResults.push(this.hero.attack(this.enemySlime));
+    if (this.enemySlime.isAlive() === true) {
+      this.#attackResults.push(this.friendlySlime.attack(this.enemySlime));
+    }</code></pre></div><div class="reference-code" data-reference-side="after" data-reference-stage="chapter2/task1"><h2>変更後：課題1</h2><pre tabindex="0" aria-label="変更後のソースコード（横スクロール可能）"><code>  canAttack(actor, target) {
     if ((actor instanceof Slime) === false) {
       return true;
     }
@@ -200,32 +203,74 @@ canAttack(actor, target) {
       return { actor: actor, target: target, damage: 0, allowed: false };
     }
     return actor.attack(target);
-  }
-// 以下省略</code></pre></div><p>比較の観点：勇者だけを攻撃できるという要求なら、相手がHeroか調べれば判定できます。</p><div class="source-links"><a href="../../examples/chapter2/task1/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter2/task1/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter2/task1" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task1/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task1/demo.js" target="_blank" rel="noopener">JavaScriptコードを見る ↗</a></div>
+  }</code></pre></div></div><p>比較の観点：勇者だけを攻撃できるという要求なら、相手がHeroか調べれば判定できます。</p><div class="source-links"><a href="../../examples/chapter2/task1/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter2/task1/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter2/task1" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task1/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/starter/demo.js" target="_blank" rel="noopener">変更前のJavaScript ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task1/demo.js" target="_blank" rel="noopener">変更後のJavaScript ↗</a></div>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">課題1では、攻撃そのものは変えず、BattleでSlimeかHeroかを調べるcanAttackと、許可された場合だけ攻撃を呼ぶresolveAttackを追加しました。拒否時はHPを変えず、ログ表示用の結果を返します。三つの攻撃呼び出しと表示の変更も、全文を開いて確認してください。</div></aside>
 </section>
-<section class="slide" hidden aria-label="スライド11"><div class="kicker">RPG WORKSHOP / 第2章</div><h1>参考資料：課題2開始コード → 課題2：変更前後の比較</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実際の <code>demo.js</code> の変更部分を抜粋しています。省略部分もあるため、必ずソース全文と照合してください。</p></div></div><div class="reference-code"><h2>変更後：課題2</h2><pre tabindex="0" aria-label="ソースコード（横スクロール可能）"><code>class Wizard extends Character {
-  constructor(name) {
-    super(name, 35, 6, '🧙');
-    this.attackName = '魔法';
-  }
-}
-// 以下省略</code></pre></div><p>比較の観点：魔法使いと確認欄は講師が準備する。この実装例では、種類と個体を調べて攻撃できる相手を判定する条件が増えます。</p><div class="source-links"><a href="../../examples/chapter2/task2/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter2/task2/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter2/task2" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task2/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task2/demo.js" target="_blank" rel="noopener">JavaScriptコードを見る ↗</a></div>
-<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">魔法使いのクラスや確認欄は準備済みでした。受講者が改造するのは攻撃できるかの条件です。課題1で相手がHeroかどうかを調べていたコードに、攻撃側や攻撃相手の種類・個体を区別する条件が加わりました。この抜粋と実際のcanAttackの全文を合わせて見てみましょう。</div></aside>
+<section class="slide" hidden aria-label="スライド11"><div class="kicker">RPG WORKSHOP / 第2章</div><h1>参考資料：課題2開始コード → 課題2：変更前後の比較</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実際の変更前後の <code>demo.js</code> から比較する箇所を抜粋しています。その他の変更はソース全文で確認できます。</p></div></div><div class="reference-comparison"><div class="reference-code" data-reference-side="before" data-reference-stage="chapter2/task2-starter"><h2>変更前：課題2開始コード</h2><pre tabindex="0" aria-label="変更前のソースコード（横スクロール可能）"><code>  canAttack(actor, target) {
+    if ((actor instanceof Slime) === false) {
+      return true;
+    }
+    if (target instanceof Hero) {
+      return true;
+    }
+    return false;
+  }</code></pre></div><div class="reference-code" data-reference-side="after" data-reference-stage="chapter2/task2"><h2>変更後：課題2</h2><pre tabindex="0" aria-label="変更後のソースコード（横スクロール可能）"><code>  canAttack(actor, target) {
+    if ((actor instanceof Slime) === false) {
+      return true;
+    }
+    // 既存のクラス判定に、特定の個体を区別する例外が増える。
+    if (actor === this.friendlySlime) {
+      if (target === this.enemySlime) {
+        return true;
+      }
+      return false;
+    }
+    if (actor === this.enemySlime) {
+      if (target === this.friendlySlime) {
+        return true;
+      }
+      if (target instanceof Hero) {
+        return true;
+      }
+      if (target instanceof Wizard) {
+        return true;
+      }
+      return false;
+    }
+    return false;
+  }</code></pre></div></div><p>比較の観点：魔法使いと確認欄は講師が準備する。この実装例では、種類と個体を調べて攻撃できる相手を判定する条件が増えます。</p><div class="source-links"><a href="../../examples/chapter2/task2/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter2/task2/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter2/task2" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task2/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task2-starter/demo.js" target="_blank" rel="noopener">変更前のJavaScript ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task2/demo.js" target="_blank" rel="noopener">変更後のJavaScript ↗</a></div>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">魔法使いのクラスや確認欄は準備済みでした。受講者が改造するのは攻撃できるかの条件です。課題1で相手がHeroかどうかを調べていたコードに、攻撃側や攻撃相手の種類・個体を区別する条件が加わりました。ここではcanAttackの変更前後を比較して、どの条件が増えたか確認しましょう。</div></aside>
 </section>
-<section class="slide" hidden aria-label="スライド12"><div class="kicker">RPG WORKSHOP / 第2章</div><h1>参考資料：課題2 → 改善例：変更前後の比較</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実際の <code>demo.js</code> の変更部分を抜粋しています。省略部分もあるため、必ずソース全文と照合してください。</p></div></div><div class="reference-code"><h2>変更後：改善例</h2><pre tabindex="0" aria-label="ソースコード（横スクロール可能）"><code>  canAttack(actor, target) {
+<section class="slide" hidden aria-label="スライド12"><div class="kicker">RPG WORKSHOP / 第2章</div><h1>参考資料：課題2 → 改善例：変更前後の比較</h1><div class="detail"><div class="detail-card"><h2>今回のポイント</h2><p>実際の変更前後の <code>demo.js</code> から比較する箇所を抜粋しています。その他の変更はソース全文で確認できます。</p></div></div><div class="reference-comparison"><div class="reference-code" data-reference-side="before" data-reference-stage="chapter2/task2"><h2>変更前：課題2</h2><pre tabindex="0" aria-label="変更前のソースコード（横スクロール可能）"><code>  canAttack(actor, target) {
+    if ((actor instanceof Slime) === false) {
+      return true;
+    }
+    // 既存のクラス判定に、特定の個体を区別する例外が増える。
+    if (actor === this.friendlySlime) {
+      if (target === this.enemySlime) {
+        return true;
+      }
+      return false;
+    }
+    if (actor === this.enemySlime) {
+      if (target === this.friendlySlime) {
+        return true;
+      }
+      if (target instanceof Hero) {
+        return true;
+      }
+      if (target instanceof Wizard) {
+        return true;
+      }
+      return false;
+    }
+    return false;
+  }</code></pre></div><div class="reference-code" data-reference-side="after" data-reference-stage="chapter2/solution"><h2>変更後：改善例</h2><pre tabindex="0" aria-label="変更後のソースコード（横スクロール可能）"><code>  canAttack(actor, target) {
     if (actor.team !== target.team) {
       return true;
     }
     return false;
-  }
-  resolveAttack(actor, target) {
-    if (this.canAttack(actor, target) === false) {
-      return { actor: actor, target: target, damage: 0, allowed: false };
-    }
-    return actor.attack(target);
-  }
-// 以下省略</code></pre></div><p>比較の観点：各キャラクターの所属（team）が異なるかどうかで攻撃可否を決めます。</p><div class="source-links"><a href="../../examples/chapter2/solution/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter2/solution/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter2/solution" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/solution/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/solution/demo.js" target="_blank" rel="noopener">JavaScriptコードを見る ↗</a></div>
+  }</code></pre></div></div><p>比較の観点：各キャラクターの所属（team）が異なるかどうかで攻撃可否を決めます。</p><div class="source-links"><a href="../../examples/chapter2/solution/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter2/solution/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter2/solution" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/solution/demo.html" target="_blank" rel="noopener">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/task2/demo.js" target="_blank" rel="noopener">変更前のJavaScript ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter2/solution/demo.js" target="_blank" rel="noopener">変更後のJavaScript ↗</a></div>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">改善例のcanAttackはteamが違うかを調べます。resolveAttackで許可時に攻撃する部分、拒否時にHPを変えない部分は同じです。要求の八組が同じになることを確認して比較しましょう。teamを持たせる変更はコンストラクターにもあるため、全文で追ってください。</div></aside>
 </section></main><nav class="controls" aria-label="スライド操作"><button id="prev" type="button">← 前へ</button><span id="count" aria-live="polite">1 / 10</span><button id="next" type="button">次へ →</button><button id="notes" type="button" aria-pressed="true">講師メモ</button><button id="instructor-script" type="button" aria-pressed="false">講師台本</button><button id="full" type="button">全画面</button><a href="../../" class="home-link" style="color:#d5e9ff" aria-label="教材メニューに戻る">⌂ 教材メニュー</a></nav><script src="../presentation-settings.js"></script>
 <script src="../deck-navigation.js"></script>

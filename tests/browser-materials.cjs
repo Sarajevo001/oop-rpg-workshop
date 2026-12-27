@@ -906,7 +906,7 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
           return { valid: true, ranks: [] };
         }
         const content = Array.from(slide.children).filter(element =>
-          element.matches('.feature, .description, .detail, .talk-prompt, .improvement-panel, .reference-code, .learning-grid, .learning-table, .learning-steps'));
+          element.matches('.feature, .description, .detail, .talk-prompt, .improvement-panel, .reference-code, .reference-comparison, .learning-grid, .learning-table, .learning-steps'));
         const valid = content.every(element => groups.every(group =>
           (element.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0));
         const ranks = groups.flatMap(group => Array.from(group.querySelectorAll('a'), link => {
@@ -934,7 +934,10 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
       });
       assert.equal(linkOrder.valid, true, deck + ' slide ' + index + ' links before content');
       if (linkOrder.ranks.length > 0) {
-        assert.deepEqual(linkOrder.ranks, Array.from({ length: linkOrder.ranks.length }, (_, i) => i + 1), deck + ' slide ' + index + ' link priority');
+        const expectedRanks = await current.locator('.reference-comparison').count() > 0
+          ? [1, 2, 3, 4, 5, 5]
+          : Array.from({ length: linkOrder.ranks.length }, (_, i) => i + 1);
+        assert.deepEqual(linkOrder.ranks, expectedRanks, deck + ' slide ' + index + ' link priority');
       }
       const blocks = current.locator('.feature.code, .reference-code pre code');
       for (const block of await blocks.all()) {
@@ -964,6 +967,23 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
         assert.notEqual(box, null);
         assert.ok(box.width > 0 && box.height > 0);
       }
+      const comparison = current.locator('.reference-comparison');
+      if (await comparison.count() > 0) {
+        assert.equal(await comparison.count(), 1);
+        const layout = await comparison.evaluate(element => {
+          const before = element.querySelector('[data-reference-side="before"]').getBoundingClientRect();
+          const after = element.querySelector('[data-reference-side="after"]').getBoundingClientRect();
+          const slide = element.closest('.slide').getBoundingClientRect();
+          const fits = [before, after].every(box => box.width > 0 && box.left >= slide.left - 1 && box.right <= slide.right + 1);
+          const arranged = window.innerWidth <= 700
+            ? after.top >= before.bottom - 1
+            : after.left >= before.right - 1 && Math.abs(after.top - before.top) <= 1;
+          return { fits, arranged };
+        });
+        assert.deepEqual(layout, { fits: true, arranged: true }, deck + ' slide ' + index + ' comparison layout');
+        assert.deepEqual(await current.locator('.source-links a').allTextContents().then(labels => labels.slice(-2)),
+          ['変更前のJavaScript ↗', '変更後のJavaScript ↗']);
+      }
       for (const pre of await current.locator('.reference-code pre').all()) {
         const scroll = await pre.evaluate(element => {
           const width = element.clientWidth;
@@ -987,7 +1007,7 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
         if (scroll.content > scroll.width + 1) {
           scrollableAppendices++;
         }
-        assert.equal(await current.locator('.source-links a').count(), 5);
+        assert.equal(await current.locator('.source-links a').count(), 6);
         console.log('APPENDIX_SCROLL', deck, viewport.width, viewport.height, index, JSON.stringify(scroll));
       }
       if (await current.locator('[data-code-source], .reference-code pre').count() > 0) {
@@ -1025,7 +1045,7 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
     }
     console.log('PASS default speaker notes and toggle, reload, navigation, note reachability', deck, viewport.width, viewport.height);
     const expectedAppendices = { chapter0: 0, chapter1: 3, chapter2: 3, chapter3: 4, chapter4: 3, summary: 0 };
-    assert.equal(checkedAppendices, expectedAppendices[deck]);
+    assert.equal(checkedAppendices, expectedAppendices[deck] * 2);
     if (viewport.width === 393 && checkedAppendices > 0) {
       assert.ok(scrollableAppendices > 0, deck + ' expected real horizontal scrolling on narrow screen');
     }

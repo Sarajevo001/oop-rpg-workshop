@@ -59,10 +59,21 @@ print("PASS: known teaching-code naming collisions and consistent names across 2
 def normalize(text):
     return re.sub(r"\s+", " ", text).strip()
 
+# A comparison needs the actual excerpts from both specified stages.
+expected_pairs = {
+    "chapter0": [],
+    "chapter1": [("starter", "task1"), ("task1", "task2"), ("task2", "solution")],
+    "chapter2": [("starter", "task1"), ("task2-starter", "task2"), ("task2", "solution")],
+    "chapter3": [("starter", "task1-starter"), ("task1-starter", "task1"),
+                 ("task2-starter", "task2"), ("task2", "solution")],
+    "chapter4": [("starter", "task1"), ("task2-starter", "task2"), ("task2", "solution")],
+    "summary": [],
+}
 appendix_count = 0
 excerpt_count = 0
-for deck in ("chapter0", "chapter1", "chapter2", "chapter3", "chapter4", "summary"):
+for deck, expected in expected_pairs.items():
     html = (ROOT / "presentations" / deck / "index.html").read_text(encoding="utf-8")
+    actual_pairs = []
     for slide in re.findall(r'<section class="slide[^"]*"[^>]*>[\s\S]*?</section>', html):
         for stage, content in re.findall(r'<div class="feature code"[^>]*?\bdata-code-source="([^"]+)"[^>]*>([\s\S]*?)</div>', slide):
             assert stage in sources, stage
@@ -72,16 +83,32 @@ for deck in ("chapter0", "chapter1", "chapter2", "chapter3", "chapter4", "summar
                     continue
                 assert normalize(line) in normalize(sources[stage]), f"{deck} {stage}: {line}"
             excerpt_count += 1
-        for content in re.findall(r"<pre\b[^>]*><code>([\s\S]*?)</code></pre>", slide):
-            stages = re.findall(r'/src/public/examples/([^"]+)/demo\.js"', slide)
-            assert len(stages) == 1, f"{deck}: appendix source link"
-            snippet = unescape(content).removesuffix("\n// 以下省略")
-            assert normalize(snippet) in normalize(sources[stages[0]]), f"{deck} {stages[0]}: outdated appendix excerpt"
+        blocks = re.findall(
+            r'<div class="reference-code" data-reference-side="(before|after)" data-reference-stage="([^"]+)">'
+            r'<h2>([^<]+)</h2><pre\b[^>]*><code>([\s\S]*?)</code></pre></div>', slide)
+        pre_count = len(re.findall(r"<pre\b[^>]*><code>", slide))
+        if "参考資料：" in slide:
+            assert len(blocks) == pre_count == 2, f"{deck}: both excerpts required"
+            assert [side for side, *_ in blocks] == ["before", "after"], deck
+            assert normalize(unescape(blocks[0][3])) != normalize(unescape(blocks[1][3])), f"{deck}: unchanged excerpts"
+            stages = []
+            for side, stage, heading, content in blocks:
+                assert stage.startswith(deck + "/") and stage in sources, stage
+                label = "変更前" if side == "before" else "変更後"
+                assert heading.startswith(label + "："), (stage, heading)
+                assert unescape(content) in sources[stage], f"{stage}: outdated appendix excerpt"
+                link = rf'/src/public/examples/{re.escape(stage)}/demo\.js"[^>]*>{label}のJavaScript'
+                assert len(re.findall(link, slide)) == 1, f"{stage}: missing comparison source link"
+                stages.append(stage.split("/")[1])
+            actual_pairs.append(tuple(stages))
             appendix_count += 1
+        else:
+            assert pre_count == 0, f"{deck}: unexpected appendix"
         assert "$('auto-friend')" not in slide, deck
+    assert actual_pairs == expected, (deck, actual_pairs, expected)
 assert appendix_count == 13, appendix_count
 assert excerpt_count >= 13, excerpt_count
-print(f"PASS: 21 readable sources, {excerpt_count} marked main excerpts, {appendix_count} contiguous appendix excerpts")
+print(f"PASS: 21 readable sources, {excerpt_count} marked main excerpts, {appendix_count} appendix pairs (26 exact excerpts)")
 
 # The chapter 4 problem and solution must expose the actual complete methods.
 chapter4 = (ROOT / "presentations" / "chapter4" / "index.html").read_text(encoding="utf-8")
