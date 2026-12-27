@@ -181,10 +181,10 @@ function showTurn(battle) {
     showAttack(section, attackResult);
   }
   if (battle.outcome === 'victory') {
-    showMessage(section, '敵スライムをすべて倒した！');
+    showMessage(section, '戦闘に勝利した！');
   }
   if (battle.outcome === 'defeat') {
-    showMessage(section, '味方が全員倒れた');
+    showMessage(section, '戦闘に敗北した……。');
   }
   document.getElementById('log').prepend(section);
   if (battle.outcome === 'interrupted') {

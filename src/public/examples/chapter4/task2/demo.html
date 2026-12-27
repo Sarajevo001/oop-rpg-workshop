@@ -1,6 +1,12 @@
 <!doctype html>
 <meta charset="utf-8">
-<h1>第4章：仲間スライム、お前の頭の中まで管理するんか！</h1><div id="actors"></div><p><label><input type="checkbox" id="auto-friend">仲間スライムをCPU操作にする</label></p><p><label>プレイヤーが狙う敵：<select id="friend-target"></select></label></p><p><button id="next-turn">1ターン進める</button> <button id="reset">最初から</button></p><div id="log" role="log"></div>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<h1>第4章：仲間スライム、お前の頭の中まで管理するんか！</h1>
+<p>「1ターン進める」を押すと、キャラクターが順番に行動します。</p>
+<div id="actors"></div><p><label><input type="checkbox" id="auto-friend">仲間スライムをCPU操作にする</label></p><p><label>プレイヤーが狙う敵：<select id="friend-target"></select></label></p>
+<p><button id="next-turn">1ターン進める</button> <button id="reset">最初から</button></p>
+<h2>戦闘ログ</h2>
+<div id="log" role="log" aria-live="polite"></div>
 <script>
   if (location.protocol === 'file:' ||
       location.hostname === 'localhost' ||

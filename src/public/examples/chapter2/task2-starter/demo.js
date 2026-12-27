@@ -128,10 +128,10 @@ function showTurn(battle) {
     showAttack(section, attackResult);
   }
   if (battle.outcome === 'victory') {
-    showMessage(section, '敵スライムを倒した！');
+    showMessage(section, '戦闘に勝利した！');
   }
   if (battle.outcome === 'defeat') {
-    showMessage(section, '勇者は倒れた……。');
+    showMessage(section, '戦闘に敗北した……。');
   }
   document.getElementById('log').prepend(section);
 }
@@ -151,10 +151,10 @@ function renderAttackChecks(battle) {
   }
 }
 function renderBattleStatus(battle) {
-  const characterListElement = document.querySelector('.battle');
+  const characterListElement = document.getElementById('actors');
   characterListElement.replaceChildren();
   for (const character of battle.characters) {
-    const card = document.createElement('section');
+    const card = document.createElement('article');
     card.className = 'character';
     card.append(Object.assign(document.createElement('div'), {
       className: 'sprite',
@@ -164,8 +164,7 @@ function renderBattleStatus(battle) {
       textContent: character.name
     }));
     card.append(Object.assign(document.createElement('p'), {
-      className: 'hp',
-      textContent: `HP: ${character.hp}`
+      textContent: 'HP: ' + character.hp
     }));
     characterListElement.appendChild(card);
   }

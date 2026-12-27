@@ -65,6 +65,11 @@ def main() -> int:
     allowlist = re.search(r"const supportedStages = \[([\s\S]*?)\];", download)
     check(allowlist is not None and tuple(re.findall(r"'([^']+)'", allowlist.group(1))) == STAGES, "download allowlist mismatch")
     check("supportedStages.includes(stage) === false" in download, "download rejection missing")
+    # Each stage is shipped independently, but non-exercise UI must not drift.
+    common_css = (EXAMPLES / "chapter1/starter/demo.css").read_text(encoding="utf-8")
+    attack_check_stages = {"chapter2/task2-starter", "chapter2/task2", "chapter2/solution", "chapter3/starter"}
+    target_stages = set(STAGES[STAGES.index("chapter3/task1-starter"):])
+    cpu_switch_stages = set(STAGES[STAGES.index("chapter3/task2-starter"):])
     for stage in STAGES:
         directory = EXAMPLES / stage
         try:
@@ -75,6 +80,22 @@ def main() -> int:
             details = (directory / "demo.details").read_text(encoding="utf-8")
             check(html.strip() != loader.group(0), f"{stage}: HTML body missing")
             check(bool(css.strip()), f"{stage}: CSS empty")
+            if stage != "chapter0/demo":
+                js = (directory / "demo.js").read_text(encoding="utf-8")
+                check(css == common_css, f"{stage}: common battle CSS drift")
+                for markup in ('<meta name="viewport" content="width=device-width, initial-scale=1">',
+                               '<div id="actors"></div>', '<h2>戦闘ログ</h2>',
+                               '<div id="log" role="log" aria-live="polite"></div>'):
+                    check(html.count(markup) == 1, f"{stage}: common UI markup differs: {markup}")
+                check("document.getElementById('actors')" in js, f"{stage}: common actor list missing")
+                check("const card = document.createElement('article');" in js, f"{stage}: common card tag missing")
+                check("showMessage(section, '戦闘に勝利した！');" in js, f"{stage}: victory message differs")
+                check("showMessage(section, '戦闘に敗北した……。');" in js, f"{stage}: defeat message differs")
+                for control, allowed in (("attack-check", attack_check_stages),
+                                         ("friend-target", target_stages),
+                                         ("auto-friend", cpu_switch_stages)):
+                    check(html.count(f'id="{control}"') == int(stage in allowed),
+                          f"{stage}: {control} added before or removed from intended stage")
             check((directory / "demo.js").stat().st_size > 0, f"{stage}: JS empty")
             check(not (directory / "game.js").exists(), f"{stage}: duplicate legacy JS")
             check((directory / "index.html").read_text(encoding="utf-8") == LEGACY_REDIRECT, f"{stage}: legacy URL redirect differs")

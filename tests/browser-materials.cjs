@@ -106,6 +106,54 @@ async function game(browser, stage, url, checkRequests = true) {
   }
 }
 
+// A new character must fit the same presentation grid, without changing CSS.
+async function checkBattleFoundation(browser, origin, viewport) {
+  const page = await browser.newPage({ viewport });
+  let common;
+  try {
+    for (const stage of stages.slice(1)) {
+      await page.goto(origin + '/examples/' + stage + '/demo.html');
+      const layout = await page.evaluate(() => {
+        const container = document.getElementById('actors');
+        const bounds = container.getBoundingClientRect();
+        const style = getComputedStyle(container);
+        const cards = Array.from(container.children);
+        const cardWidths = cards.map(card => card.getBoundingClientRect().width);
+        return {
+          display: style.display,
+          columns: style.gridTemplateColumns,
+          count: cards.length,
+          width: bounds.width,
+          cardWidth: cardWidths[0],
+          cardStyle: getComputedStyle(cards[0]).minHeight,
+          buttonBackground: getComputedStyle(document.getElementById('next-turn')).backgroundColor,
+          allCardsFit: cards.every((card, index) => {
+            const rect = card.getBoundingClientRect();
+            return card.tagName === 'ARTICLE' && card.className === 'character' &&
+              rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1 &&
+              Math.abs(cardWidths[index] - cardWidths[0]) <= 1;
+          }),
+          noPageOverflow: document.documentElement.scrollWidth <= window.innerWidth
+        };
+      });
+      assert.equal(layout.display, 'grid', stage);
+      assert.equal(layout.columns.split(' ').length, viewport.width === 1280 ? 5 : 2, stage);
+      assert.ok(layout.count >= 2 && layout.count <= 5, stage);
+      assert.ok(layout.allCardsFit && layout.noPageOverflow, stage);
+      const { count, allCardsFit, noPageOverflow, ...foundation } = layout;
+      if (common === undefined) common = foundation;
+      else assert.deepEqual(foundation, common, stage + ': common UI geometry and decoration');
+      for (let turn = 0; turn < 15 && await page.locator('#next-turn').isEnabled(); turn++) {
+        await page.locator('#next-turn').click();
+      }
+      assert.ok(await page.locator('#next-turn').isDisabled(), stage + ': battle completed');
+      assert.match(await page.locator('#log').innerText(), /戦闘に勝利した！|戦闘に敗北した……。/, stage);
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function downloads(browser, origin) {
   const context = await browser.newContext({ acceptDownloads: true });
   // Use a real origin-private file system instead of a native folder dialog.
@@ -556,7 +604,7 @@ async function checkFinalDesign(browser, origin) {
         await next.click();
       }
       assert.equal(await next.isDisabled(), true, 'normal battle ends');
-      assert.match(await log.innerText(), /敵スライムをすべて倒した！|味方が全員倒れた/);
+      assert.match(await log.innerText(), /戦闘に勝利した！|戦闘に敗北した……。/);
       const endHp = await hp();
       const endLog = await log.innerText();
       // DOM click on a disabled button is a no-op.
@@ -1293,6 +1341,10 @@ async function main() {
       }
     }
     await downloads(browser, origin);
+    for (const viewport of [{ width: 1280, height: 720 }, { width: 393, height: 780 }]) {
+      await run('common battle foundation ' + viewport.width + 'x' + viewport.height,
+        () => checkBattleFoundation(browser, origin, viewport));
+    }
     const baseline = process.env.RPG_BEHAVIOR_BASELINE;
     if (baseline !== undefined && baseline !== '') {
       assert.match(baseline, /^[0-9a-f]{40}$/);

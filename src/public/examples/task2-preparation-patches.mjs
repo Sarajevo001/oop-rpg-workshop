@@ -4,11 +4,6 @@ export const preparationPatches = {
   '2': {
     html: [
       {
-        title: '魔法使いが参戦する説明',
-        before: `勇者と仲間スライムが敵スライムを攻撃します。`,
-        after: `勇者・仲間スライム・魔法使いが敵スライムを攻撃します。`
-      },
-      {
         title: '攻撃ルールの確認欄を追加',
         before: `<h2>戦闘ログ</h2>`,
         after: `<h2>攻撃ルールの確認（HPとは無関係）</h2><ul id="attack-check"></ul><h2>戦闘ログ</h2>`

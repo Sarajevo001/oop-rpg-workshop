@@ -13,180 +13,180 @@
     {
       "stage": "chapter1/starter",
       "sha256": {
-        "demo.js": "801a1bc1a5dfafe6c910970f122c1d7e63e6fe133156c52c91089399b4ff78b5",
-        "demo.html": "330c09a38963f0591728b7cd2e66631e55b506536691a22219c8333cd309cae6",
-        "demo.css": "ba8f9104df497f182808d3872f3c923206f9af52fb31898c1512008d1ebc9f9b",
+        "demo.js": "fcb216d26cfc7179daa9e390fbc0f210cacd5bf15acc2347c9953c5aa879d1e6",
+        "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "f52c2a4eeb988e6af2a564c2686081a14cb5d4f05b93f999e532afe73a570d12"
       }
     },
     {
       "stage": "chapter1/task1",
       "sha256": {
-        "demo.js": "cda58a632089878ae41ab71d914294c3032debe7138cd1f7fea59c76421d2950",
-        "demo.html": "3dbafbafe5ebd5c419c8edb5523df66ab6b7311a22b48acdd3782c35c44b680a",
-        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.js": "369ec2b3cf1b6bc58f1a403f1431eaf73490ea37160d6a159db24a374cb7f13f",
+        "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "a73ec851dc2a8a0deabe00f4348bb3312cc084253f4df33da966d33b4c7cf13b"
       }
     },
     {
       "stage": "chapter1/task2",
       "sha256": {
-        "demo.js": "f3ccb64a7df95b441671e4305e019cc2823bce894cc171cb123368470942c3ef",
-        "demo.html": "3dbafbafe5ebd5c419c8edb5523df66ab6b7311a22b48acdd3782c35c44b680a",
-        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.js": "b5146cd06af7be2705a2e5faf41cccf368200655218166163ffbaf0674b6d692",
+        "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "a4fd20a449b0d53230195110f5305939de7659c014eb72d93dcbb380267051e4"
       }
     },
     {
       "stage": "chapter1/solution",
       "sha256": {
-        "demo.js": "7f4b928605eced2d614d6778fcf6109a14566aa150e60fb194136f8a286ee2ab",
-        "demo.html": "3dbafbafe5ebd5c419c8edb5523df66ab6b7311a22b48acdd3782c35c44b680a",
-        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.js": "ec36507da8c362752f56be81ab491eb2db8163c4c69123669325c0d415052ade",
+        "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "c67b34b4f8f4812e825d91bda675d10289c92d21d1be20df7bebb945960ba926"
       }
     },
     {
       "stage": "chapter2/starter",
       "sha256": {
-        "demo.js": "7f4b928605eced2d614d6778fcf6109a14566aa150e60fb194136f8a286ee2ab",
-        "demo.html": "3dbafbafe5ebd5c419c8edb5523df66ab6b7311a22b48acdd3782c35c44b680a",
-        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.js": "ec36507da8c362752f56be81ab491eb2db8163c4c69123669325c0d415052ade",
+        "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "6fe8180e578a469ee5b0eed05a23b58d77fd25132891f4082ea28d06b31ef4e3"
       }
     },
     {
       "stage": "chapter2/task1",
       "sha256": {
-        "demo.js": "e3b2168c06b7f1a44c081dfda1321471cbb91eff6af5c84870bc271fdeec42c2",
-        "demo.html": "7d412706ded415f841de112cd6f976396ba88b321921d68156cd5d49fd35724f",
-        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.js": "7dc2376329b1ef6f915583de68a5b978c669c0e4ab434b26bb404c6a6a0cbba6",
+        "demo.html": "d5478e0a702fc9401fa75c9995256c1facb46f5cb44d6404aa76ab454aeaf2a9",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "490c569c0d90ba6a5ef634a96a31a60aa0c87e9d083304ca2921988ad158b422"
       }
     },
     {
       "stage": "chapter2/task2-starter",
       "sha256": {
-        "demo.js": "495290d1140109ba6444a7d28c3142ab4bc71804a44b5b2f039b6e6905187017",
-        "demo.html": "73a7d183f5b00a17535270676a149a2629200aa95da062701d269578e888857c",
-        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.js": "bb86c333cfffa899febbaeec3c40ee97abae99e36b050991a48cf76a6f1f2166",
+        "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "60a1a03dc50d20a9dab34d189cf97d43d3582247c747916628a8116b63a81d6c"
       }
     },
     {
       "stage": "chapter2/task2",
       "sha256": {
-        "demo.js": "c95de9b352ca936b46c42e1567354d9b625893978400d6ab0bfb675106cd6d86",
-        "demo.html": "73a7d183f5b00a17535270676a149a2629200aa95da062701d269578e888857c",
-        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.js": "2e2e1e58b28dec90cb4f915c38b34d62a556d1d1f764c2e83fc691e83809c640",
+        "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "13361df183be0f207453e397ccdf90a670f33c4ca43bb71dfe6393882b9ca2c7"
       }
     },
     {
       "stage": "chapter2/solution",
       "sha256": {
-        "demo.js": "5b0c507e9b1e0ac24e1d2546bb158f5ddb2fa03673c1a538965de4dd8ee554ab",
-        "demo.html": "73a7d183f5b00a17535270676a149a2629200aa95da062701d269578e888857c",
-        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.js": "1dcf5fb02461b16035077052312f8b5894b6c721ec391c01051198398df6c649",
+        "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "738114a838e92b5b043567348f1722f18f6576eddbfba34eee7da978f2c3eb98"
       }
     },
     {
       "stage": "chapter3/starter",
       "sha256": {
-        "demo.js": "2d923d73b0c5439b45616f9442575359ee61764f4de748debf5d2a8f0d707af6",
-        "demo.html": "ed920a9a348e4b65fa7500ebd8f9a0f6d9138e47175b86ced7f75efc5b9d81ad",
-        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
+        "demo.js": "0516550da7e35c2d77773977929b7ae45c5e7a1c5f50a1c7354d490a1e65d9e6",
+        "demo.html": "b66b07a5b37742a3cdfe031df4701a76ca991ec4bb4f9f1c97335ae4fae4ed08",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "b07859d5109d92d17cd275095b13ba279f55b0839c1587b04aa679d2c97aef4c"
       }
     },
     {
       "stage": "chapter3/task1-starter",
       "sha256": {
-        "demo.js": "1dd3192484e0fb6576ced44819dbbf8fd5175be12550aa90033bcb0303741a73",
-        "demo.html": "f9ce6b496cfb1afe5e74f9b8d56e8f5ee9f380810ac89f2fd85b014b622cb1b7",
-        "demo.css": "6958e333e0fe0ca221b353a9bab091535e79d2528d5f0b84e01c4dfd70250769",
+        "demo.js": "f2d1d77a04c61d52f41f81ddee19a53c8c1bf49d1f795e145e434771adc90dbb",
+        "demo.html": "7f5e7202870309398651841b8d02578cdf669b7c7df89051131d6c2408d73f5d",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "ecdd3594a69601ae7bd54335f606eb9f7fa3babdd676acd4ce99648802ea44db"
       }
     },
     {
       "stage": "chapter3/task1",
       "sha256": {
-        "demo.js": "7e7dcc0f5e8e0951f2e5de8625f88585adb506871d7ae93084d542fa4e5d5b3f",
-        "demo.html": "f9ce6b496cfb1afe5e74f9b8d56e8f5ee9f380810ac89f2fd85b014b622cb1b7",
-        "demo.css": "6958e333e0fe0ca221b353a9bab091535e79d2528d5f0b84e01c4dfd70250769",
+        "demo.js": "210504af2a6bbd561a22c4f043056e1fbaa377d1728f5a3ae3a67d1bbfaaac62",
+        "demo.html": "7f5e7202870309398651841b8d02578cdf669b7c7df89051131d6c2408d73f5d",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "41e58b2699d9c1745b7cf6ca6d01acb87c6973494212a01a719d724583988aec"
       }
     },
     {
       "stage": "chapter3/task2-starter",
       "sha256": {
-        "demo.js": "609eb7a39d8593d3a792913b86a6975076be019d07d00a97a84fb44cb213e4d3",
-        "demo.html": "db074818e73928e3df45731bf939fffbc4d1032aed8cc7c95aaa82c0904f2fd2",
-        "demo.css": "6958e333e0fe0ca221b353a9bab091535e79d2528d5f0b84e01c4dfd70250769",
+        "demo.js": "3deab2d67d829678aecee114ca2ec54708e6084e2fecf258511eb294b98abaa7",
+        "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "e73b37a3c06d00126b3aedd224dce5b2686589aeadf17ca30afa831cbc1921b7"
       }
     },
     {
       "stage": "chapter3/task2",
       "sha256": {
-        "demo.js": "9f978b37b03d2167a407d67f6d8e65e93f2125877a0ffcf08d9d48114da229c0",
-        "demo.html": "db074818e73928e3df45731bf939fffbc4d1032aed8cc7c95aaa82c0904f2fd2",
-        "demo.css": "6958e333e0fe0ca221b353a9bab091535e79d2528d5f0b84e01c4dfd70250769",
+        "demo.js": "ac194f1b1afd6cd4e5f7d2d08867372dcc8d56f1c8239c9ba71611811af07722",
+        "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "aa729e284ed264640401648d53efe034ee030bdd0392227154a3d45471612d2a"
       }
     },
     {
       "stage": "chapter3/solution",
       "sha256": {
-        "demo.js": "91949fbd50c4a1be809337ede8c77517b6da93e1616d2084e8610417c7829011",
-        "demo.html": "db074818e73928e3df45731bf939fffbc4d1032aed8cc7c95aaa82c0904f2fd2",
-        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.js": "25c86951e69934bc6bfeb6b7228b0a9c5c85a49bb162423e28733dc063d4a626",
+        "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "e58b876f84b8debb553cc40012779527aef526c5f0fb2fc14d7453d07d4c15e2"
       }
     },
     {
       "stage": "chapter4/starter",
       "sha256": {
-        "demo.js": "91949fbd50c4a1be809337ede8c77517b6da93e1616d2084e8610417c7829011",
-        "demo.html": "db074818e73928e3df45731bf939fffbc4d1032aed8cc7c95aaa82c0904f2fd2",
-        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.js": "25c86951e69934bc6bfeb6b7228b0a9c5c85a49bb162423e28733dc063d4a626",
+        "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "8ad8045393fe792c5710e74c4569ad6a9d3143d1ad2fc62139b39b25ae86c76f"
       }
     },
     {
       "stage": "chapter4/task1",
       "sha256": {
-        "demo.js": "588595010c0c9c952c0310efe1fa8bba238ee1a31b33b1966943ec445a7e63fc",
-        "demo.html": "d0a8ba857b09a2c3cc90241906ecab627198d82b5ff45af0cfadd9e89d54ff8d",
-        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.js": "978247a889f7f4e6c32ca7b210fde3d2ec9177dcb4f643f4336019d5737f3f4e",
+        "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "2dcc29de954d2388d52b0dd3a0486cff12c6a4f94025dff88d5f008e9f640e8f"
       }
     },
     {
       "stage": "chapter4/task2-starter",
       "sha256": {
-        "demo.js": "a357ccdbef663aeab0ba8ebbe29a556ccd8c1bac756e305410a36c3f04e5e902",
-        "demo.html": "d0a8ba857b09a2c3cc90241906ecab627198d82b5ff45af0cfadd9e89d54ff8d",
-        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.js": "300d7cbd54a7e277a51ddda9d2fdf1f2b5bef095207674d20db6ba0a0a6bab43",
+        "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "dfbb8c4145e3b76755575c18b113c90c4f53f05e0f1cbe91f68a640b85dbccf7"
       }
     },
     {
       "stage": "chapter4/task2",
       "sha256": {
-        "demo.js": "b4f266d1cde768c7aa8ebbcd78af221e5d24974a81111c5a92e0ace8dae6328b",
-        "demo.html": "d0a8ba857b09a2c3cc90241906ecab627198d82b5ff45af0cfadd9e89d54ff8d",
-        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.js": "326b1e3dbe05943bdbc518028e1eae4300f1da82d5a8efad2db3b1bd73d3530c",
+        "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "d5e7d42eba40773c2c17c16f83e1bccef5ac17759d0043030854657da07d6d0f"
       }
     },
     {
       "stage": "chapter4/solution",
       "sha256": {
-        "demo.js": "45770fa83866ba79779d7ea5c69af2a658393444bb59294cbced4470da8c46b7",
-        "demo.html": "d0a8ba857b09a2c3cc90241906ecab627198d82b5ff45af0cfadd9e89d54ff8d",
-        "demo.css": "47d403df0179a4017d1690980e5ac2286925e4d5512bc7ff637a86fa8f2d67a2",
+        "demo.js": "8198a14e4a126e0b888ff9c6d6c8937ca9e5c721366c23e905e5808f5d183428",
+        "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
+        "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "b24337230e8bd08024197f95d645c1873d169badbb300cb109ce76c6237401de"
       }
     }
@@ -196,7 +196,7 @@
       "from": "chapter0/demo",
       "to": "chapter1/starter",
       "kind": "preparation",
-      "reviewed_changes": "第0章の攻撃1回の実演から反復ターン制へ。Characterにsprite（4番目）を追加。既存のisAlive・attack・攻撃結果の形式を利用し、生成・表示・ログ・リセット・勝敗判定、HTML/CSSの戦闘画面を追加。 isAliveは第0章のソースには存在するが講義抜粋で未提示だったため、最初に使う第1章4ページで意味を説明する。 戦闘進行・勝敗・ターン番号・攻撃結果をBattleが保持する。Gameのprivateフィールド#battleに現在のBattleを保持し、startBattleで生成と初期表示、nextTurnで進行と結果表示を調整する。画面操作・表示はBattleの外に置く。",
+      "reviewed_changes": "第0章の攻撃1回の実演から反復ターン制へ。Characterにsprite（4番目）を追加。既存のisAlive・attack・攻撃結果の形式を利用し、生成・表示・ログ・リセット・勝敗判定、HTML/CSSの戦闘画面を追加。 isAliveは第0章のソースには存在するが講義抜粋で未提示だったため、最初に使う第1章4ページで意味を説明する。 戦闘進行・勝敗・ターン番号・攻撃結果をBattleが保持する。Gameのprivateフィールド#battleに現在のBattleを保持し、startBattleで生成と初期表示、nextTurnで進行と結果表示を調整する。画面操作・表示はBattleの外に置く。 第1章から共通の画面基盤（人数に応じるカード配置、表示サイズ、操作ボタン、ログ、汎用勝敗文言）を導入する。",
       "evidence": [
         {
           "deck": "chapter1",
@@ -235,14 +235,15 @@
       "from": "chapter1/starter",
       "to": "chapter1/task1",
       "kind": "exercise",
-      "reviewed_changes": "FriendlySlime定義、Battleのコンストラクター・characters・advanceTurnに仲間追加。勝利判定は敵への攻撃後。HTML/CSSは既存の3体表示に対応。",
+      "reviewed_changes": "FriendlySlime定義、Battleのコンストラクター・characters・advanceTurnに仲間追加。勝利判定は敵への攻撃後。共通の配置で増えたキャラクターを描画できるためHTML/CSSに差分なし。勝敗表示も変更不要。",
       "evidence": [
         {
           "deck": "chapter1",
           "slide": 5,
           "anchors": [
             "仲間は緑色、HP30、攻撃力5",
-            "HTML/CSSは変更不要"
+            "HTML/CSSは変更不要",
+            "キャラクターが増えたときの配置は用意済み。"
           ]
         },
         {
@@ -426,7 +427,7 @@
       "from": "chapter3/starter",
       "to": "chapter3/task1-starter",
       "kind": "preparation",
-      "reviewed_changes": "講師による仕様変更：敵A/B、選択欄、全員CPU操作（最高HP）、生存する味方どれにも敵が攻撃でき、全味方戦闘不能で敗北・全敵戦闘不能で勝利。固定hero/enemySlime参照を除去して行動順の配列へ変更、getLivingCharacters・getLivingEnemiesを追加。Battle.canAttackに生存条件を追加しgetTargetsで生存候補抽出。検査済みの候補から攻撃するためresolveAttack・allowed・攻撃可否表を除去。choosePlayerTarget/chooseCpuTarget、validateTarget、全員のターンループとエラー処理、表示・選択欄更新を追加。PlayerSelectionが選択した個体を保持しGameが画面から入力を渡す。",
+      "reviewed_changes": "講師による仕様変更：敵A/B、選択欄、全員CPU操作（最高HP）、生存する味方どれにも敵が攻撃でき、全味方戦闘不能で敗北・全敵戦闘不能で勝利。固定hero/enemySlime参照を除去して行動順の配列へ変更、getLivingCharacters・getLivingEnemiesを追加。Battle.canAttackに生存条件を追加しgetTargetsで生存候補抽出。検査済みの候補から攻撃するためresolveAttack・allowed・攻撃可否表を除去。choosePlayerTarget/chooseCpuTarget、validateTarget、全員のターンループとエラー処理、表示・選択欄更新を追加。PlayerSelectionが選択した個体を保持しGameが画面から入力を渡す。 人数増加・選択機能追加でカード配置や勝敗メッセージの変更は不要。勝敗条件そのものはこの段階で変更する。",
       "evidence": [
         {
           "deck": "chapter3",
@@ -538,7 +539,7 @@
       "from": "chapter3/task2",
       "to": "chapter3/solution",
       "kind": "improvement",
-      "reviewed_changes": "CharacterのtargetSelector（6番目）を追加し、各具象クラスへ関数を渡す。advanceTurnはtargetSelectorを呼ぶ。Game.changeFriendlySlimeControlで仲間のtargetSelectorのみ変更、リセット時にも設定。CSS体裁変更。",
+      "reviewed_changes": "CharacterのtargetSelector（6番目）を追加し、各具象クラスへ関数を渡す。advanceTurnはtargetSelectorを呼ぶ。Game.changeFriendlySlimeControlで仲間のtargetSelectorのみ変更、リセット時にも設定。HTML/CSSとカード・ログ表示は維持。",
       "evidence": [
         {
           "deck": "chapter3",
