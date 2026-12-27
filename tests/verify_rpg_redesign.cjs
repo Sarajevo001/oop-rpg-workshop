@@ -435,8 +435,15 @@ check('全21段階：共通クラスのHPと攻撃処理、個体の状態独立
           const attackResult = a.attack(b);
           if (attackResult.actor !== a || attackResult.target !== b || attackResult.damage !== 7) return false;
           if (a.hp !== 30 || b.hp !== 23 || !b.isAlive()) return false;
+          b.receiveDamage(0);
+          if (b.hp !== 23 || !b.isAlive()) return false;
+          const exactTarget = new Character('C', 30, 7);
+          exactTarget.receiveDamage(30);
+          if (exactTarget.hp !== 0 || exactTarget.isAlive()) return false;
           b.receiveDamage(40);
-          return b.hp === 0 && !b.isAlive() && a.hp === 30;
+          if (b.hp !== 0 || b.isAlive()) return false;
+          b.receiveDamage(7);
+          return b.hp === 0 && !b.isAlive() && a.hp === 30 && exactTarget.hp === 0;
         })()`, ctx), true, file);
     }
   }

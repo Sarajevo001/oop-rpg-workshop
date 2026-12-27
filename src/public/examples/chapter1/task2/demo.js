@@ -13,7 +13,10 @@ class Character {
     return this.#hp > 0;
   }
   receiveDamage(damage) {
-    this.#hp = Math.max(0, this.#hp - damage);
+    this.#hp = this.#hp - damage;
+    if (this.#hp < 0) {
+      this.#hp = 0;
+    }
   }
   attack(target) {
     target.receiveDamage(this.attackPower);
