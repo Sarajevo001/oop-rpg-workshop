@@ -219,7 +219,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
     });
     await page.goto(origin + '/presentations/chapter' + chapter.number + '/index.html', { waitUntil: 'load' });
     const gameLinks = page.locator('a[href^="../../examples/"][href$="/demo.html"]');
-    assert.equal(await gameLinks.count(), [0, 8, 8, 9, 8][chapter.number]);
+    assert.equal(await gameLinks.count(), [0, 8, 8, 10, 8][chapter.number]);
     for (const link of await gameLinks.all()) {
       assert.equal(await link.getAttribute('target'), null, 'RPG links must navigate in the same tab');
     }
@@ -240,7 +240,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
       if (index <= (chapter.number === 1 ? 2 : 1)) {
         assert.equal(await current.locator('.source-links a, .exercise-start a').count(), 0);
         if (chapter.number === 3) {
-          assert.ok((await current.innerText()).includes('課題1に向けた準備済みの改修'));
+          assert.ok((await current.innerText()).includes('リファクタリング'));
         }
       }
       if (chapter.tryPages.includes(index)) {
@@ -340,13 +340,12 @@ async function chapterStickers(browser, origin, viewport, chapter) {
             });
             assert.deepEqual(figure, { contentFits: true, visible: true, widthFits: true });
             if (chapter.number > 1) {
-              const retained = ['','', 'getLivingCharacters(team)', '所属（team）はfriendのまま', 'new TrackingTargetSelector()'][chapter.number];
+              const retained = ['','', 'actor.team !== target.team', '所属（team）はfriendのまま', 'new TrackingTargetSelector()'][chapter.number];
               const panelText = await panel.innerText();
               assert.ok(panelText.includes(retained));
               if (chapter.number === 2) {
                 assert.ok(panelText.includes('actor.team !== target.team'));
-                assert.ok(panelText.includes('this.characters.filter(character => character.team === team && character.isAlive() === true)'));
-                assert.ok(panelText.includes("this.getLivingCharacters('enemy')"));
+                assert.ok(!panelText.includes("getLivingCharacters"));
               }
             }
             const codes = panel.locator('[data-code-source]');
@@ -652,7 +651,8 @@ async function checkPreparedStages(browser, origin) {
   try {
     await open('chapter2/task2-starter');
     assert.ok((await page.locator('#attack-check').innerText()).includes('敵スライム → 魔法使い：不可'));
-    for (const stage of ['chapter2/task2', 'chapter2/solution']) {
+    let chapter2Snapshots;
+    for (const stage of ['chapter2/task2', 'chapter2/solution', 'chapter3/starter']) {
       await open(stage);
       const rules = await page.locator('#attack-check li').allTextContents();
       assert.equal(rules.length, 8);
@@ -660,6 +660,26 @@ async function checkPreparedStages(browser, origin) {
       assert.ok(rules.includes('敵スライム → 仲間スライム：可'));
       assert.ok(rules.includes('仲間スライム → 敵スライム：可'));
       assert.ok(rules.includes('仲間スライム → 勇者：不可'));
+      const snapshots = [];
+      for (let turn = 0; turn < 5; turn++) {
+        snapshots.push({
+          rules: await page.locator('#attack-check li').allTextContents(),
+          characters: await page.locator('.character').allTextContents(),
+          log: await page.locator('#log').innerText(),
+          finished: await next.isDisabled()
+        });
+        if (snapshots.at(-1).finished === true) break;
+        await next.click();
+      }
+      assert.equal(snapshots.at(-1).finished, true);
+      if (chapter2Snapshots === undefined) {
+        chapter2Snapshots = snapshots;
+      } else {
+        assert.deepEqual(snapshots, chapter2Snapshots, stage + ' unchanged battle');
+      }
+      await page.locator('#reset').click();
+      assert.deepEqual(await page.locator('.character').allTextContents(), snapshots[0].characters);
+
     }
     await open('chapter3/task1');
     assert.equal(await page.locator('#auto-friend').count(), 0);
@@ -1068,7 +1088,7 @@ async function checkInstructorSettings(browser, origin, viewport) {
       }
       return route.abort();
     });
-    const decks = [['chapter0', 8], ['chapter1', 14], ['chapter2', 12], ['chapter3', 16], ['chapter4', 13], ['summary', 11]];
+    const decks = [['chapter0', 8], ['chapter1', 14], ['chapter2', 12], ['chapter3', 18], ['chapter4', 13], ['summary', 11]];
     for (const [notesVisible, scriptVisible] of [[true, true], [true, false], [false, false], [false, true]]) {
       await page.goto(origin + '/index.html');
       const notesCheckbox = page.locator('#show-notes');
@@ -1264,9 +1284,9 @@ async function main() {
     for (const viewport of [{ width: 1280, height: 720 }, { width: 393, height: 780 }]) {
       await run('lecture entrance and materials ' + viewport.width + 'x' + viewport.height,
         () => checkEntranceNavigation(browser, origin, viewport));
-      await run('instructor settings and all 74 scripts ' + viewport.width + 'x' + viewport.height,
+      await run('instructor settings and all 76 scripts ' + viewport.width + 'x' + viewport.height,
         () => checkInstructorSettings(browser, origin, viewport));
-      for (const [chapter, exercisePage] of [[2, 5], [3, 8]]) {
+      for (const [chapter, exercisePage] of [[2, 5], [3, 10]]) {
         await run('Task 2 preparation chapter ' + chapter + ' ' + viewport.width + 'x' + viewport.height,
           () => checkTask2Preparation(browser, origin, viewport, chapter, exercisePage));
       }
@@ -1292,7 +1312,7 @@ async function main() {
     const chapters = [
       { number: 1, slideCount: 14, tryPages: [5, 7], rolePages: [8, 9], headings: ['どこを修正しましたか？', '改善例：共通化する'] },
       { number: 2, slideCount: 12, tryPages: [3, 5], rolePages: [6, 7], headings: ['課題2：条件が増えていく', '改善例：所属を持たせる'] },
-      { number: 3, slideCount: 16, tryPages: [6, 8], rolePages: [9, 10], headings: ['課題2：分岐が増える', '改善例：関数を渡す'] },
+      { number: 3, slideCount: 18, tryPages: [8, 10], rolePages: [11, 12], headings: ['課題2：分岐が増える', '改善例：関数を渡す'] },
       { number: 4, slideCount: 13, tryPages: [4, 6], rolePages: [7, 8], headings: ['課題2：個体ごとの記憶を管理', '改善例：状態を持つ部品へ'] }
     ];
     for (const deck of ['chapter0', 'chapter1', 'chapter2', 'chapter3', 'chapter4', 'summary']) {

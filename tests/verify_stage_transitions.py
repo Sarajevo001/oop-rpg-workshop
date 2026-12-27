@@ -58,7 +58,7 @@ def verify(record, stage_files, decks):
     for t in transitions:
         a, b = t["from"], t["to"]
         same = all(stage_files[a][f] == stage_files[b][f] for f in BEHAVIOR_FILES)
-        assert t["kind"] in ("same", "preparation", "exercise", "improvement"), (a, b)
+        assert t["kind"] in ("same", "preparation", "exercise", "improvement", "refactoring"), (a, b)
         assert same == (t["kind"] == "same"), f"{a} -> {b}: incorrect same-stage classification"
         assert t["reviewed_changes"].strip() and t["evidence"], f"{a} -> {b}: review missing"
         for e in t["evidence"]:

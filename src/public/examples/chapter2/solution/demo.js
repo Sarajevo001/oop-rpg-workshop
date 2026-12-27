@@ -48,21 +48,13 @@ class Battle {
   #outcome = null;
   #attackResults = [];
   constructor() {
-    this.characters = [
-      new Hero('勇者'),
-      new Slime('仲間スライム', '🟩', 'friend'),
-      new Wizard('魔法使い'),
-      new Slime('敵スライム', '🟦', 'enemy')
-    ];
+    this.hero = new Hero('勇者');
+    this.enemySlime = new Slime('敵スライム', '🟦', 'enemy');
+    this.friendlySlime = new Slime('仲間スライム', '🟩', 'friend');
+    this.wizard = new Wizard('魔法使い');
   }
-  getLivingCharacters(team) {
-    return this.characters.filter(character => character.team === team && character.isAlive() === true);
-  }
-  getLivingEnemies() {
-    return this.getLivingCharacters('enemy');
-  }
-  getLivingAllies() {
-    return this.getLivingCharacters('friend');
+  get characters() {
+    return [this.hero, this.enemySlime, this.friendlySlime, this.wizard];
   }
   get turnNumber() {
     return this.#turnNumber;
@@ -94,24 +86,18 @@ class Battle {
     }
     this.#turnNumber++;
     this.#attackResults = [];
-    for (const actor of this.getLivingAllies()) {
-      const targets = this.getLivingEnemies();
-      if (targets.length === 0) {
-        break;
-      }
-      this.#attackResults.push(this.resolveAttack(actor, targets[0]));
+    this.#attackResults.push(this.resolveAttack(this.hero, this.enemySlime));
+    if (this.enemySlime.isAlive() === true) {
+      this.#attackResults.push(this.resolveAttack(this.friendlySlime, this.enemySlime));
     }
-    if (this.getLivingEnemies().length === 0) {
+    if (this.enemySlime.isAlive() === true) {
+      this.#attackResults.push(this.resolveAttack(this.wizard, this.enemySlime));
+    }
+    if (this.enemySlime.isAlive() === false) {
       this.#outcome = 'victory';
     } else {
-      for (const enemy of this.getLivingEnemies()) {
-        const targets = this.getLivingAllies();
-        if (targets.length === 0) {
-          break;
-        }
-        this.#attackResults.push(this.resolveAttack(enemy, targets[0]));
-      }
-      if (this.getLivingAllies().length === 0) {
+      this.#attackResults.push(this.resolveAttack(this.enemySlime, this.hero));
+      if (this.hero.isAlive() === false) {
         this.#outcome = 'defeat';
       }
     }
@@ -140,18 +126,18 @@ function showTurn(battle) {
     showAttack(section, attackResult);
   }
   if (battle.outcome === 'victory') {
-    showMessage(section, '敵スライムをすべて倒した！');
+    showMessage(section, '敵スライムを倒した！');
   }
   if (battle.outcome === 'defeat') {
-    showMessage(section, '味方が全員倒れた');
+    showMessage(section, '勇者は倒れた……。');
   }
   document.getElementById('log').prepend(section);
 }
 function renderAttackChecks(battle) {
   const attackChecks = document.getElementById('attack-check');
   attackChecks.replaceChildren();
-  for (const slime of battle.characters.filter(character => character instanceof Slime)) {
-    for (const target of battle.characters) {
+  for (const slime of [battle.enemySlime, battle.friendlySlime]) {
+    for (const target of [battle.hero, battle.enemySlime, battle.friendlySlime, battle.wizard]) {
       const row = document.createElement('li');
       let permissionText = '不可';
       if (battle.canAttack(slime, target) === true) {
@@ -163,10 +149,10 @@ function renderAttackChecks(battle) {
   }
 }
 function renderBattleStatus(battle) {
-  const characterListElement = document.getElementById('actors');
+  const characterListElement = document.querySelector('.battle');
   characterListElement.replaceChildren();
   for (const character of battle.characters) {
-    const card = document.createElement('article');
+    const card = document.createElement('section');
     card.className = 'character';
     card.append(Object.assign(document.createElement('div'), {
       className: 'sprite',
@@ -176,7 +162,8 @@ function renderBattleStatus(battle) {
       textContent: character.name
     }));
     card.append(Object.assign(document.createElement('p'), {
-      textContent: 'HP: ' + character.hp
+      className: 'hp',
+      textContent: `HP: ${character.hp}`
     }));
     characterListElement.appendChild(card);
   }
@@ -187,7 +174,7 @@ function renderBattleStatus(battle) {
 function showBattleStart(battle) {
   const log = document.getElementById('log');
   log.replaceChildren();
-  showMessage(log, `${battle.getLivingEnemies().length}体の敵スライムが現れた！`);
+  showMessage(log, 'スライムの攻撃可否ルールを検証中');
   renderBattleStatus(battle);
 }
 

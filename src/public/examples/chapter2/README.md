@@ -6,8 +6,8 @@
 - task2：敵から勇者・仲間・魔法使い、仲間から敵のみ許可。個体参照・クラス列挙による実装例。
 - solution：teamの違いで判定。確認欄の8組と通常戦闘の結果はtask2と同一。
 
-本章の焦点は種類・個体で分岐すると変更箇所が増えること。所属と生存状態を用いた単一characters配列・filterによる戦闘ループ化は講師による発展例。攻撃可否確認はBattle.canAttackを用いてスライムから各個体への攻撃可否を表示し、生存条件は戦闘の候補抽出で扱う。Battle.resolveAttackは可否を判定してCharacter.attackを呼ぶ。
+本章の焦点は種類・個体で分岐すると変更箇所が増えること。改善例は所属導入に必要な変更だけを行い、個別のキャラクター管理・画面・戦闘ルールを維持する。配列化やループ化は第3章冒頭のリファクタリングで説明する。攻撃可否確認はBattle.canAttackを用いてスライムから各個体への攻撃可否を表示し、生存条件は戦闘の候補抽出で扱う。Battle.resolveAttackは可否を判定してCharacter.attackを呼ぶ。
 
 ## 教材形式と検証（工程④、2026-12-21）
 
-共通4ファイル（demo.html、demo.css、demo.js、demo.details）。章間はdemo.html・demo.css・demo.jsの完全一致を維持する。各課題の詳細と比較条件は[完成形の設計案](../../../../docs/rpg_final_design.md)、検証状況は[教材棚卸し](../../../../docs/materials_audit.md)を参照。受講者の実作業時間と理解度は未確認。過去の内容はGit履歴を参照。
+共通4ファイル（demo.html、demo.css、demo.js、demo.details）。第1→2章・第3→4章はdemo.html・demo.css・demo.jsの完全一致を維持する。第2→3章は承認済みリファクタリングの動作同一性を検証する。各課題の詳細と比較条件は[完成形の設計案](../../../../docs/rpg_final_design.md)、検証状況は[教材棚卸し](../../../../docs/materials_audit.md)を参照。受講者の実作業時間と理解度は未確認。過去の内容はGit履歴を参照。

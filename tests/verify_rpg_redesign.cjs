@@ -396,7 +396,7 @@ check('第2章：課題1の種類判定と追加された魔法使い、課題2�
   }
   for (let turn = 0; turn < 10 && old.run('game.battleForTest.finished') === false; turn++) {
     assert.deepEqual(old.next(), better.next());
-    assert.equal(old.run('JSON.stringify([game.battleForTest.hero.hp, game.battleForTest.friendlySlime.hp, game.battleForTest.wizard.hp, game.battleForTest.enemySlime.hp])'), better.run('JSON.stringify(game.battleForTest.characters.map(actor => actor.hp))'));
+    assert.equal(old.run('JSON.stringify([game.battleForTest.hero.hp, game.battleForTest.friendlySlime.hp, game.battleForTest.wizard.hp, game.battleForTest.enemySlime.hp])'), better.run('JSON.stringify([game.battleForTest.hero.hp, game.battleForTest.friendlySlime.hp, game.battleForTest.wizard.hp, game.battleForTest.enemySlime.hp])'));
   }
   assert.equal(old.run('game.battleForTest.finished'), true);
   assert.equal(better.run('game.battleForTest.finished'), true);

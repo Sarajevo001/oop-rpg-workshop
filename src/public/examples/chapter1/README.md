@@ -9,4 +9,4 @@
 
 ## 教材形式と検証（工程④、2026-12-21）
 
-共通4ファイル（demo.html、demo.css、demo.js、demo.details）。章間はdemo.html・demo.css・demo.jsの完全一致を維持する。各課題の詳細と比較条件は[完成形の設計案](../../../../docs/rpg_final_design.md)、検証状況は[教材棚卸し](../../../../docs/materials_audit.md)を参照。受講者の実作業時間と理解度は未確認。過去の内容はGit履歴を参照。
+共通4ファイル（demo.html、demo.css、demo.js、demo.details）。第1→2章・第3→4章はdemo.html・demo.css・demo.jsの完全一致を維持する。第2→3章は承認済みリファクタリングの動作同一性を検証する。各課題の詳細と比較条件は[完成形の設計案](../../../../docs/rpg_final_design.md)、検証状況は[教材棚卸し](../../../../docs/materials_audit.md)を参照。受講者の実作業時間と理解度は未確認。過去の内容はGit履歴を参照。

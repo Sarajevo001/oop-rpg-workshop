@@ -85,18 +85,18 @@
     {
       "stage": "chapter2/solution",
       "sha256": {
-        "demo.js": "eb0be99ac2fd3f3bf175b19507762577c0dc56b7b783254e2f5beec33acd28ec",
-        "demo.html": "a39953608727aff01f6f83f18b81f448f35e14b50fbd19f6ebb5a458334ae8e0",
-        "demo.css": "e8c667fdf0cc423b28ce185c8c0d412bec448cc12cb8db7b5a1da136cd7af90c",
+        "demo.js": "5b0c507e9b1e0ac24e1d2546bb158f5ddb2fa03673c1a538965de4dd8ee554ab",
+        "demo.html": "73a7d183f5b00a17535270676a149a2629200aa95da062701d269578e888857c",
+        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
         "demo.details": "738114a838e92b5b043567348f1722f18f6576eddbfba34eee7da978f2c3eb98"
       }
     },
     {
       "stage": "chapter3/starter",
       "sha256": {
-        "demo.js": "eb0be99ac2fd3f3bf175b19507762577c0dc56b7b783254e2f5beec33acd28ec",
-        "demo.html": "a39953608727aff01f6f83f18b81f448f35e14b50fbd19f6ebb5a458334ae8e0",
-        "demo.css": "e8c667fdf0cc423b28ce185c8c0d412bec448cc12cb8db7b5a1da136cd7af90c",
+        "demo.js": "2d923d73b0c5439b45616f9442575359ee61764f4de748debf5d2a8f0d707af6",
+        "demo.html": "ed920a9a348e4b65fa7500ebd8f9a0f6d9138e47175b86ced7f75efc5b9d81ad",
+        "demo.css": "cdbdb22088e0ac2f25fee7564262d8eb5cb6af554b2dc962e5dcf8362f377e61",
         "demo.details": "b07859d5109d92d17cd275095b13ba279f55b0839c1587b04aa679d2c97aef4c"
       }
     },
@@ -381,7 +381,7 @@
       "from": "chapter2/task2",
       "to": "chapter2/solution",
       "kind": "improvement",
-      "reviewed_changes": "Characterのteam（5番目）、Slimeの引数順（name, sprite, team）、Battle.canAttackは全キャラクターの所属判定に統一。全員をcharacters配列にまとめ、生存者の抽出・描画とターン進行を一般化。スライムの攻撃可否8組は維持するが、敵は生存味方の先頭を攻撃し全員戦闘不能で敗北という準備改修も含む。",
+      "reviewed_changes": "Characterのteam（5番目）、Slimeの引数順（name, sprite, team）、Hero/Wizardの所属、Slime生成時の所属、Battle.canAttackを全キャラクターの所属判定に統一。個別の編成管理・戦闘進行・確認欄・画面は課題2のまま。8組と実際の戦闘動作を維持。",
       "evidence": [
         {
           "deck": "chapter2",
@@ -389,9 +389,7 @@
           "anchors": [
             "Characterの第5引数に所属（team）を追加",
             "Slimeは名前・絵文字・所属を受け取る",
-            "講師が全員をcharacters配列にまとめた",
-            "敵は生存する味方の先頭を攻撃し、味方全員が倒れると敗北する",
-            "ここで比較するのは8組の攻撃可否",
+            "8組の攻撃可否と戦闘の動作はそのまま",
             "actor.team !== target.team"
           ]
         }
@@ -400,14 +398,26 @@
     {
       "from": "chapter2/solution",
       "to": "chapter3/starter",
-      "kind": "same",
-      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。",
+      "kind": "refactoring",
+      "reviewed_changes": "所属導入後の個別編成からBattleの持続するcharacters配列へ変更。heroとenemySlimeは固定ルールに必要な同一個体の参照を保持。getLivingAlliesで生存味方を抽出し、味方の攻撃を単一ループに整理。敵撃破で即勝利、敵は勇者のみを攻撃、勇者戦闘不能で敗北を維持。確認欄は配列から生成。カード順・画面・ログ・CSS・8組の許可は維持し、HTML見出しのみ章開始デモを明示。verify_chapter2_handoff.cjsで6ケース比較。",
       "evidence": [
         {
           "deck": "chapter3",
           "slide": 1,
           "anchors": [
-            "課題1に向けた準備済みの改修"
+            "動作を変えずにコードの構造を整理する（リファクタリング）",
+            "キャラクターを1つの配列で管理",
+            "同じ個体を配列に入れる"
+          ]
+        },
+        {
+          "deck": "chapter3",
+          "slide": 2,
+          "anchors": [
+            "生存している味方を集め、同じ処理を繰り返す",
+            "getLivingAllies()",
+            "従来どおり敵は勇者だけを攻撃し、勇者が倒れると敗北する",
+            "攻撃可否確認欄も配列から作る"
           ]
         }
       ]
@@ -416,19 +426,21 @@
       "from": "chapter3/starter",
       "to": "chapter3/task1-starter",
       "kind": "preparation",
-      "reviewed_changes": "敵A/B、選択欄、全員CPU操作。Battle.canAttackに生存条件を追加しgetTargetsで生存候補抽出。検査済みの候補から攻撃するためresolveAttack・allowed・攻撃可否表を除去。choosePlayerTarget/chooseCpuTarget、validateTarget、全員のターンループとエラー処理、描画更新を追加。PlayerSelectionが選択した個体を保持し、Gameが画面から入力を渡す。getTargetsと選択関数の責務を分ける。",
+      "reviewed_changes": "講師による仕様変更：敵A/B、選択欄、全員CPU操作（最高HP）、生存する味方どれにも敵が攻撃でき、全味方戦闘不能で敗北・全敵戦闘不能で勝利。固定hero/enemySlime参照を除去して行動順の配列へ変更、getLivingCharacters・getLivingEnemiesを追加。Battle.canAttackに生存条件を追加しgetTargetsで生存候補抽出。検査済みの候補から攻撃するためresolveAttack・allowed・攻撃可否表を除去。choosePlayerTarget/chooseCpuTarget、validateTarget、全員のターンループとエラー処理、表示・選択欄更新を追加。PlayerSelectionが選択した個体を保持しGameが画面から入力を渡す。",
       "evidence": [
         {
           "deck": "chapter3",
-          "slide": 1,
+          "slide": 3,
           "anchors": [
-            "敵をA・Bの2体に増やし",
-            "今はプログラムが攻撃相手を決める"
+            "課題1に向けた仕様変更（講師が準備済み）",
+            "敵をA・Bの2体に増やした",
+            "味方全員が倒れると敗北する",
+            "今はプログラムがHPの最も多い攻撃相手を決める"
           ]
         },
         {
           "deck": "chapter3",
-          "slide": 2,
+          "slide": 4,
           "anchors": [
             "講師がBattle.canAttackに生存条件を加え、getTargetsで候補を集めるようにした",
             "getTargets(actor)"
@@ -436,7 +448,7 @@
         },
         {
           "deck": "chapter3",
-          "slide": 3,
+          "slide": 5,
           "anchors": [
             "choosePlayerTarget",
             "攻撃相手を決めるだけ"
@@ -444,7 +456,7 @@
         },
         {
           "deck": "chapter3",
-          "slide": 4,
+          "slide": 6,
           "anchors": [
             "chooseCpuTarget",
             "HPが最も多い相手"
@@ -452,7 +464,7 @@
         },
         {
           "deck": "chapter3",
-          "slide": 5,
+          "slide": 7,
           "anchors": [
             "validateTargetで候補内か確認して攻撃する",
             "ターン終了後に画面を更新する"
@@ -468,7 +480,7 @@
       "evidence": [
         {
           "deck": "chapter3",
-          "slide": 6,
+          "slide": 8,
           "anchors": [
             "味方はプレイヤー操作、敵はCPU操作",
             "候補作成・攻撃・画面は変更不要"
@@ -476,7 +488,7 @@
         },
         {
           "deck": "chapter3",
-          "slide": 7,
+          "slide": 9,
           "anchors": [
             "どちらも標的を1体返すので、その後の攻撃処理は変える必要がない"
           ]
@@ -491,7 +503,7 @@
       "evidence": [
         {
           "deck": "chapter3",
-          "slide": 8,
+          "slide": 10,
           "anchors": [
             "仲間スライムをCPU操作にできるチェック欄を講師が準備する",
             "characters配列に入る仲間と同じ個体を指す",
@@ -508,14 +520,14 @@
       "evidence": [
         {
           "deck": "chapter3",
-          "slide": 8,
+          "slide": 10,
           "anchors": [
             "チェックありなら仲間スライムだけCPU操作"
           ]
         },
         {
           "deck": "chapter3",
-          "slide": 9,
+          "slide": 11,
           "anchors": [
             "味方か敵かの条件に加えて"
           ]
@@ -530,7 +542,7 @@
       "evidence": [
         {
           "deck": "chapter3",
-          "slide": 10,
+          "slide": 12,
           "anchors": [
             "Characterの第6引数にtargetSelectorを追加",
             "constructor(name, hp, attackPower, sprite, team, targetSelector)",

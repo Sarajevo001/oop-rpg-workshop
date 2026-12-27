@@ -213,7 +213,7 @@ assert summary[0].count('class="reveal-tile"') == 4
 assert "変更の面倒さを減らしたかったから、ですよね？" in summary[0]
 # Task 2 must preserve each successful learner's own Task 1 implementation.
 assert "課題1が完成した人は自分のコードを使い、未完成の人は講師が用意した開始コードを使う" in intro[2]
-for chapter, page in ((1, 7), (2, 5), (3, 8), (4, 6)):
+for chapter, page in ((1, 7), (2, 5), (3, 10), (4, 6)):
     exercise = deck_slides(f"chapter{chapter}")[page - 1]
     assert "課題1が完成した人は自分のコード" in exercise, chapter
     assert "未完成の人はこちら" in exercise, chapter
@@ -258,7 +258,7 @@ print("PASS: approved illustration on summary slide 9")
 # Lecture timing belongs to activity blocks, not individual pages.
 lecture_decks = ("chapter0", "chapter1", "chapter2", "chapter3", "chapter4", "summary")
 lecture_labels = ("導入・第0章", "第1章", "第2章", "第3章", "第4章", "まとめ・種明かし・質疑")
-lecture_counts = (8, 11, 9, 12, 10, 10)
+lecture_counts = (8, 11, 9, 14, 10, 10)
 plan = (ROOT.parents[1] / "docs" / "oop_rpg_workshop_plan.md").read_text(encoding="utf-8")
 plan_table = plan.split("<!-- lecture-timing:start -->", 1)[1].split("<!-- lecture-timing:end -->", 1)[0]
 planned_rows = re.findall(r"^\| ([^|]+) \| (\d+(?:〜\d+)?) \| [^|]+ \| (\d+) \| [^|]+ \|$", plan_table, re.MULTILINE)
@@ -309,7 +309,7 @@ for deck, label, count in zip(lecture_decks, lecture_labels, lecture_counts):
     actual_totals.append((label, str(total), str(sum(int(t[1]) for t in actual_totals)), str(sum(int(t[1]) for t in actual_totals) + total)))
 assert planned_rows == actual_rows, "plan table and speaker-note blocks disagree"
 assert planned_totals == actual_totals, "chapter totals and activity blocks disagree"
-assert covered == 60 and int(actual_totals[-1][3]) == 150
+assert covered == 62 and int(actual_totals[-1][3]) == 150
 assert len(actual_rows) < covered, "activity blocks must not revert to per-page timing"
 exercise_plan = re.search(r"\*\*演習枠の合計：(\d+)分（課題1：(\d+)分、課題2：(\d+)分）。\*\*", plan)
 assert exercise_plan, "exercise subtotal missing from canonical plan"
@@ -318,7 +318,7 @@ assert (exercise_minutes, exercise_by_task[1], exercise_by_task[2]) == tuple(map
 print(f"PASS: {len(actual_rows)} activity blocks cover {covered} lecture slides, 150 minutes including {exercise_minutes} exercise minutes; plan matches notes")
 # Each actual slide, including appendices, has one independent, nonempty script.
 script_count = 0
-for deck, expected in zip(lecture_decks, (8, 14, 12, 16, 13, 11)):
+for deck, expected in zip(lecture_decks, (8, 14, 12, 18, 13, 11)):
     slides = deck_slides(deck)
     assert len(slides) == expected
     for index, slide in enumerate(slides, start=1):
@@ -326,5 +326,5 @@ for deck, expected in zip(lecture_decks, (8, 14, 12, 16, 13, 11)):
         assert len(scripts) == 1 and scripts[0].strip(), f"{deck} slide {index}: missing or duplicate script"
         assert "講師台本" not in scripts[0], f"{deck} slide {index}: repeated script heading"
         script_count += 1
-assert script_count == 74
-print("PASS: one independent instructor script on all 74 slides, including 14 reference/self-study pages")
+assert script_count == 76
+print("PASS: one independent instructor script on all 76 slides, including 14 reference/self-study pages")

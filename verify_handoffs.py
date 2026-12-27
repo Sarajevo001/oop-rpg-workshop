@@ -1,9 +1,11 @@
 """Check chapter solution -> next starter continuity.
 
 Run: python3 verify_handoffs.py
-The shared HTML, CSS and JS must be identical across a handoff.
+Require identical handoffs except the approved chapter 2 to 3 refactoring.
+That boundary must preserve battle behavior and explain the source changes in the transition review.
 """
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -17,6 +19,10 @@ def main() -> int:
             try:
                 a = (left / name).read_text(encoding="utf-8")
                 b = (right / name).read_text(encoding="utf-8")
+                if (previous, following) == (2, 3) and name == 'demo.js':
+                    continue  # Behavioral equivalence is verified below.
+                if (previous, following) == (2, 3) and name == 'demo.html':
+                    a = a.replace('⚔️ スライムRPG 第2章', '⚔️ スライムRPG 第3章（リファクタリング後）')
                 if a != b:
                     failures.append(f"Chapter {previous} -> {following}: {name} differs")
             except (OSError, ValueError) as exc:
@@ -26,7 +32,8 @@ def main() -> int:
         for issue in failures:
             print(" -", issue)
         return 1
-    print("Handoff verification passed: 3 JS, 3 HTML and 3 CSS pairs identical.")
+    subprocess.run(["node", str(ROOT / "tests/verify_chapter2_handoff.cjs")], check=True)
+    print("Handoff verification passed: 1→2 and 3→4 identical, 2→3 approved title and behavior-preserving refactoring.")
     return 0
 
 
