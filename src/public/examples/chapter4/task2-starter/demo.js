@@ -138,7 +138,7 @@ class Battle {
       this.#friendlySlime,
       new Wizard('魔法使い', choosePlayerTarget),
       new Slime('敵スライムA', '🟦', 'enemy', chooseTrackingTarget),
-      new Slime('敵スライムB', '🟦', 'enemy', chooseTrackingTarget)
+      new Slime('敵スライムB', '🟦', 'enemy', chooseCpuTarget)
     ];
   }
   get friendlySlime() {

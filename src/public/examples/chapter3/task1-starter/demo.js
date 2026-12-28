@@ -75,6 +75,7 @@ class PlayerSelection {
       this.#target = targets[0];
     }
   }
+  // 課題1で利用する。選択処理の本体は変更不要。
   choose(targets) {
     if (this.#target === null) {
       throw new Error('攻撃対象が選択されていません');
@@ -111,18 +112,26 @@ function validateTarget(targets, target) {
 
 // 戦闘の進行と状態
 class Battle {
+  // 課題2で使用する仲間の参照。課題1では変更不要。
+  #friendlySlime;
   #characters;
   #turnNumber = 0;
   #outcome = null;
   #attackResults = [];
+  // 課題2で使用する切替設定。課題1では記録するだけ。
+  #friendlySlimeCpuEnabled = false;
   constructor() {
+    this.#friendlySlime = new Slime('仲間スライム', '🟩', 'friend');
     this.#characters = [
       new Hero('勇者'),
-      new Slime('仲間スライム', '🟩', 'friend'),
+      this.#friendlySlime,
       new Wizard('魔法使い'),
       new Slime('敵スライムA', '🟦', 'enemy'),
       new Slime('敵スライムB', '🟦', 'enemy')
     ];
+  }
+  get friendlySlime() {
+    return this.#friendlySlime;
   }
   get characters() {
     return this.#characters.slice();
@@ -142,6 +151,12 @@ class Battle {
   getTargets(actor) {
     return this.#characters.filter(target => this.canAttack(actor, target));
   }
+  get friendlySlimeCpuEnabled() {
+    return this.#friendlySlimeCpuEnabled;
+  }
+  setFriendlySlimeCpuEnabled(enabled) {
+    this.#friendlySlimeCpuEnabled = enabled;
+  }
   interrupt() {
     this.#outcome = 'interrupted';
   }
@@ -157,6 +172,7 @@ class Battle {
   get attackResults() {
     return this.#attackResults.map(attackResult => Object.assign({}, attackResult));
   }
+  // playerSelection は課題1の操作方法の実装で利用する。
   advanceTurn(playerSelection) {
     if (this.finished === true) {
       return;
@@ -260,7 +276,8 @@ function renderBattleStatus(battle, selectedTarget) {
   renderTargetOptions(battle, selectedTarget);
 }
 
-function showBattleStart(battle, selectedTarget) {
+function showBattleStart(battle, selectedTarget, friendlySlimeCpuEnabled) {
+  document.getElementById('auto-friend').checked = friendlySlimeCpuEnabled;
   const log = document.getElementById('log');
   log.replaceChildren();
   showMessage(log, `${battle.getLivingEnemies().length}体の敵スライムが現れた！`);
@@ -278,7 +295,7 @@ class Game {
     this.#playerSelection = new PlayerSelection();
     this.#battle = new Battle();
     this.#playerSelection.refresh(this.#battle.getLivingEnemies());
-    showBattleStart(this.#battle, this.#playerSelection.target);
+    showBattleStart(this.#battle, this.#playerSelection.target, this.#battle.friendlySlimeCpuEnabled);
   }
   nextTurn() {
     if (this.#battle.finished === true) {
@@ -295,9 +312,13 @@ class Game {
     showTurn(this.#battle);
     renderBattleStatus(this.#battle, this.#playerSelection.target);
   }
+  changeFriendlySlimeControl(cpuEnabled) {
+    this.#battle.setFriendlySlimeCpuEnabled(cpuEnabled);
+  }
 }
 
 // 操作の受付
 const game = new Game();
+document.getElementById('auto-friend').addEventListener('change', () => game.changeFriendlySlimeControl(document.getElementById('auto-friend').checked));
 document.getElementById('next-turn').addEventListener('click', () => game.nextTurn());
 document.getElementById('reset').addEventListener('click', () => game.startBattle());

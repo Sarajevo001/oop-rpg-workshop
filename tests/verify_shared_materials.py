@@ -67,9 +67,9 @@ def main() -> int:
     check("supportedStages.includes(stage) === false" in download, "download rejection missing")
     # Each stage is shipped independently, but non-exercise UI must not drift.
     common_css = (EXAMPLES / "chapter1/starter/demo.css").read_text(encoding="utf-8")
-    attack_check_stages = {"chapter2/task2-starter", "chapter2/task2", "chapter2/solution", "chapter3/starter"}
+    attack_check_stages = {"chapter2/starter", "chapter2/task1", "chapter2/task2-starter", "chapter2/task2", "chapter2/solution", "chapter3/starter"}
     target_stages = set(STAGES[STAGES.index("chapter3/task1-starter"):])
-    cpu_switch_stages = set(STAGES[STAGES.index("chapter3/task2-starter"):])
+    cpu_switch_stages = set(STAGES[STAGES.index("chapter3/task1-starter"):])
     for stage in STAGES:
         directory = EXAMPLES / stage
         try:

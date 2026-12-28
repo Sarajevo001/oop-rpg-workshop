@@ -14,12 +14,8 @@ jobs:
           node-version: '22'
       - name: Verify shared stage files and material links
         run: python3 tests/verify_shared_materials.py
-      - name: Verify readable source and presentation excerpts
-        run: python3 tests/verify_readable_materials.py
-      - name: Verify Task 2 preparation preserves learner source
+      - name: Verify Task 2 requires no preparation or source replacement
         run: node tests/verify_task2_preparation.mjs
-      - name: Require reviewed stage transitions and explanation evidence
-        run: python3 tests/verify_stage_transitions.py
       - name: Syntax check all JavaScript examples
         shell: bash
         run: |
@@ -54,3 +50,15 @@ jobs:
         env:
           RPG_BEHAVIOR_BASELINE: ${{ (github.ref == 'refs/heads/improve/dom-element-initialization-20261225' || github.head_ref == 'improve/dom-element-initialization-20261225' || (github.ref == 'refs/heads/main' && github.event.before == '6fd6cac758b178e3528141c50e4cd955d16352f3')) && '6fd6cac758b178e3528141c50e4cd955d16352f3' || (github.ref == 'refs/heads/improve/naming-consistency-20261224' || github.head_ref == 'improve/naming-consistency-20261224' || (github.ref == 'refs/heads/main' && github.event.before == '74394fa1b4fbe82f8b2acbe93e447078a8d6ac07')) && '74394fa1b4fbe82f8b2acbe93e447078a8d6ac07' || (github.ref == 'refs/heads/feature-readable-rpg-layout' || (github.ref == 'refs/heads/main' && github.event.before == '2be5b89807b8158db41707ad8915d16f4ea2d89c')) && '23e3cc3d1e36ffa8e38b4f9cf9948e48159a1542' || (github.ref == 'refs/heads/improve/responsibility-layout-20261224' || github.head_ref == 'improve/responsibility-layout-20261224' || (github.ref == 'refs/heads/main' && github.event.before == '8e4545d4fcfaaf56f79a9128f25ad29d46e6b980')) && '8e4545d4fcfaaf56f79a9128f25ad29d46e6b980' || '' }}
         run: node tests/browser-materials.cjs
+  presentation-consistency:
+    # Keep presentation gates mandatory, independently of the game-code and
+    # browser tests. A code-first work branch may not pass this job until
+    # the explanations and transition evidence have been synchronized.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify readable source and presentation excerpts
+        run: python3 tests/verify_readable_materials.py
+      - name: Require reviewed stage transitions and explanation evidence
+        if: always()
+        run: python3 tests/verify_stage_transitions.py

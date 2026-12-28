@@ -13,12 +13,4 @@ function withBattleTestAccess(source) {
   return source.replace(anchor, access);
 }
 
-// The learner adds the published check inside Game.nextTurn, immediately
-// before the advanceTurn call. Exercise that exact code in both test runners.
-function withReselectionCheck(source, snippet) {
-  const anchor = '      this.#battle.advanceTurn();';
-  assert.equal(source.split(anchor).length, 2, 'unique turn execution');
-  return source.replace(anchor, snippet.split('\n').map(line => '      ' + line).join('\n') + '\n' + anchor);
-}
-
-module.exports = { withBattleTestAccess, withReselectionCheck };
+module.exports = { withBattleTestAccess };

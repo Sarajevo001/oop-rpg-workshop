@@ -75,6 +75,7 @@ class PlayerSelection {
       this.#target = targets[0];
     }
   }
+  // 課題1で利用する。選択処理の本体は変更不要。
   choose(targets) {
     if (this.#target === null) {
       throw new Error('攻撃対象が選択されていません');
@@ -111,11 +112,13 @@ function validateTarget(targets, target) {
 
 // 戦闘の進行と状態
 class Battle {
+  // 課題2で使用する仲間の参照。課題1では変更不要。
   #friendlySlime;
   #characters;
   #turnNumber = 0;
   #outcome = null;
   #attackResults = [];
+  // 課題2で使用する切替設定。課題1では記録するだけ。
   #friendlySlimeCpuEnabled = false;
   constructor() {
     this.#friendlySlime = new Slime('仲間スライム', '🟩', 'friend');
@@ -169,6 +172,7 @@ class Battle {
   get attackResults() {
     return this.#attackResults.map(attackResult => Object.assign({}, attackResult));
   }
+  // playerSelection は課題1の操作方法の実装で利用する。
   advanceTurn(playerSelection) {
     if (this.finished === true) {
       return;

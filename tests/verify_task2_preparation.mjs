@@ -1,39 +1,42 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { applyPreparation, preparationPatches } from '../src/public/examples/task2-preparation-patches.mjs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const examples = new URL('../src/public/examples/', import.meta.url);
 function readExample(chapter, stage, fileType) {
   return readFileSync(new URL('chapter' + chapter + '/' + stage + '/demo.' + fileType, examples), 'utf8');
 }
 
-for (const chapter of ['2', '3']) {
-  for (const fileType of ['html', 'js']) {
-    const originalSource = readExample(chapter, 'task1', fileType);
-    const expectedSource = readExample(chapter, 'task2-starter', fileType);
-    const patches = preparationPatches[chapter][fileType];
-    assert.deepEqual(applyPreparation(originalSource, patches), { preparedSource: expectedSource, unmatched: [] }, chapter + ' ' + fileType);
-    const learnerEdit = fileType === 'html' ? '\n<!-- learner edit -->\n' : '\n// learner edit\n';
-    const alternativeSource = originalSource + learnerEdit;
-    assert.equal(applyPreparation(alternativeSource, patches).preparedSource, expectedSource + learnerEdit);
-    const modifiedAnchorSource = originalSource.replace(patches[0].before, 'custom implementation');
-    assert.equal(applyPreparation(modifiedAnchorSource, patches).preparedSource, null);
-    const duplicateAnchorSource = originalSource + patches[0].before;
-    assert.equal(applyPreparation(duplicateAnchorSource, patches).preparedSource, null);
-    assert.equal(applyPreparation(expectedSource, patches).preparedSource, null);
-    assert.equal(applyPreparation('', patches).preparedSource, null);
+// The old fallback URLs remain available, but their source must be the Task 1
+// completed example. No preparation step may modify a participant's work.
+for (const chapter of ['2', '3', '4']) {
+  for (const fileType of ['html', 'js', 'css']) {
+    assert.equal(readExample(chapter, 'task1', fileType), readExample(chapter, 'task2-starter', fileType), chapter + ' ' + fileType);
   }
 }
-// Plausible alternate successful implementations of Task 1. Preserve the
-// learner's decision logic, rather than replacing it with the reference answer.
-const chapter2Source = readExample('2', 'task1', 'js');
-const alternativePermission = chapter2Source.replace('if (target instanceof Hero) {', 'if (target === this.#hero) {');
-assert.notEqual(alternativePermission, chapter2Source);
-const preparedPermission = applyPreparation(alternativePermission, preparationPatches['2'].js).preparedSource;
-assert.equal(preparedPermission, readExample('2', 'task2-starter', 'js').replace('if (target instanceof Hero) {', 'if (target === this.#hero) {'));
-const chapter3Source = readExample('3', 'task1', 'js');
-const alternativeSelection = chapter3Source.replace("if (actor.team === 'friend') {\n        target = playerSelection.choose(targets);\n      } else {\n        target = chooseCpuTarget(targets);", "if (actor.team === 'enemy') {\n        target = chooseCpuTarget(targets);\n      } else {\n        target = playerSelection.choose(targets);");
-assert.notEqual(alternativeSelection, chapter3Source);
-const preparedSelection = applyPreparation(alternativeSelection, preparationPatches['3'].js).preparedSource;
-assert.equal(preparedSelection, readExample('3', 'task2-starter', 'js').replace("if (actor.team === 'friend') {\n        target = playerSelection.choose(targets);\n      } else {\n        target = chooseCpuTarget(targets);", "if (actor.team === 'enemy') {\n        target = chooseCpuTarget(targets);\n      } else {\n        target = playerSelection.choose(targets);"));
-console.log('PASS: prepared code equals the Task 2 starter, alternative Task 1 implementations are preserved, ambiguous and missing anchors fail safely');
+for (const chapter of ['2', '3']) {
+  const startStage = chapter === '2' ? 'starter' : 'task1-starter';
+  for (const fileType of ['html', 'css']) {
+    assert.equal(readExample(chapter, startStage, fileType), readExample(chapter, 'task1', fileType));
+    assert.equal(readExample(chapter, 'task1', fileType), readExample(chapter, 'task2', fileType));
+  }
+}
+// Preserve the pedagogical traps: the restriction/operation selection is the
+// only difference between the exercise sources in ch.2 and ch.3.
+function withoutPermission(source) {
+  return source.replace(/  canAttack\(actor, target\) \{[\s\S]*?\n  \}/, 'PERMISSION');
+}
+for (const stage of ['task1', 'task2']) {
+  assert.equal(withoutPermission(readExample('2', 'starter', 'js')), withoutPermission(readExample('2', stage, 'js')), 'chapter2 ' + stage);
+}
+function withoutSelection(source) {
+  return source.replace(/      (?:const target = chooseCpuTarget\(targets\);|let target;[\s\S]*?)\n      validateTarget\(targets, target\);/, 'SELECTION');
+}
+for (const stage of ['task1', 'task2']) {
+  assert.equal(withoutSelection(readExample('3', 'task1-starter', 'js')), withoutSelection(readExample('3', stage, 'js')), 'chapter3 ' + stage);
+}
+const oldPage = readFileSync(new URL('task2-preparation.html', examples), 'utf8');
+assert.match(oldPage, /自分のコードをそのまま使用/);
+assert.doesNotMatch(oldPage, /<textarea|<script/);
+assert.equal(existsSync(new URL('task2-preparation.mjs', examples)), false);
+assert.equal(existsSync(new URL('task2-preparation-patches.mjs', examples)), false);
+console.log('PASS: all Task 2 fallbacks retain the Task 1 code; no preparation patches; ch.2 and ch.3 exercises change only the learning logic');

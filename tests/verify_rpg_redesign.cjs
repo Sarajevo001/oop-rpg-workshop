@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const { withBattleTestAccess, withReselectionCheck } = require('./fixtures/game-test-access.cjs');
+const { withBattleTestAccess } = require('./fixtures/game-test-access.cjs');
+const { applyReselectionScenario } = require('../src/public/examples/chapter4/reselection-scenario.mjs');
 
 function element(tag = 'div') {
   return {
@@ -246,13 +247,11 @@ check('第4章：追跡対象が倒れたらその個体だけ選び直し、リ
   assert.match(g.next()[3], /敵スライムAの攻撃！ 勇者/);
   assert.equal(g.g.elements.get('auto-friend').checked, false);
 });
-check('第4章：受講者向け再選択確認コードをそのまま実行し、誤実装を区別', () => {
-  const deck = fs.readFileSync(path.join(__dirname, '../src/public/presentations/chapter4/index.html'), 'utf8');
-  const snippets = Array.from(deck.matchAll(/<pre data-check-script tabindex="0">([\s\S]*?)<\/pre>/g), match => match[1]);
-  assert.equal(snippets.length, 2);
-  assert.equal(snippets[0], snippets[1], '両課題で同じ確認条件を使用する');
+check('第4章：講師用再選択シナリオで正常例と誤実装を区別', () => {
+  assert.throws(() => applyReselectionScenario(''), /特定できません/);
+  assert.throws(() => applyReselectionScenario(ownMemory + ownMemory), /特定できません/);
   function checkReselection(source) {
-    const g = game(withReselectionCheck(source, snippets[0]));
+    const g = game(applyReselectionScenario(source));
     g.g.elements.get('reset').click();
     g.select(A);
     g.g.elements.get('next-turn').click();
@@ -336,6 +335,8 @@ check('戦闘終了後は進まず、通常操作で決着する', () => {
 });
 check('第1章：コピー方式の攻撃力2か所から共通化後1か所へ。両者の通常戦闘結果が同じ', () => {
   const starter = game(stage('chapter1/starter'));
+  assert.equal(starter.run('game.battleForTest.friendlySlime'), undefined);
+  assert.equal(starter.run('game.battleForTest.characters.length'), 2);
   assert.equal(starter.run("game.battleForTest.enemySlime.sprite === '🟦'"), true);
   assert.match(starter.next()[0], /勇者の攻撃/);
   const first = game(stage('chapter1/task1'));
@@ -359,12 +360,21 @@ check('第1章：コピー方式の攻撃力2か所から共通化後1か所へ�
   assert.equal(copied.run('game.battleForTest.finished'), true);
   assert.equal(shared.run('game.battleForTest.finished'), true);
 });
-check('第2章：課題1の種類判定と追加された魔法使い、課題2の攻撃許可表と改善後の同値性', () => {
+check('第2章：準備済みの魔法使い、課題1の種類判定、課題2の攻撃許可表と改善後の同値性', () => {
+  const starter = game(stage('chapter2/starter'));
+  assert.equal(starter.run('game.battleForTest.wizard.hp'), 35);
+  assert.equal(starter.g.elements.get('attack-check').children.length, 8);
+  assert.equal(starter.g.elements.get('attack-check').children.every(row => row.textContent.endsWith('：可')), true);
+  assert.match(starter.next()[2], /魔法使いの魔法！ 敵スライムに6ダメージ/);
+  assert.equal(starter.run('game.battleForTest.enemySlime.hp'), 9);
+  assert.equal(starter.run('game.battleForTest.hero.hp'), 33);
+  assert.equal(starter.run('"team" in game.battleForTest.hero'), false);
   const first = game(stage('chapter2/task1'));
   assert.equal(first.run('game.battleForTest.canAttack(game.battleForTest.enemySlime, game.battleForTest.hero)'), true);
   assert.equal(first.run('game.battleForTest.canAttack(game.battleForTest.friendlySlime, game.battleForTest.enemySlime)'), false);
   first.next();
-  assert.equal(first.run('game.battleForTest.enemySlime.hp'), 22);
+  assert.equal(first.run('game.battleForTest.enemySlime.hp'), 16);
+  assert.equal(first.run('game.battleForTest.hero.hp'), 33);
   const prepared = game(stage('chapter2/task2-starter'));
   assert.equal(prepared.run('game.battleForTest.wizard.hp'), 35);
   assert.equal(prepared.run('game.battleForTest.canAttack(game.battleForTest.enemySlime, game.battleForTest.wizard)'), false);
@@ -401,24 +411,42 @@ check('第2章：課題1の種類判定と追加された魔法使い、課題2�
   assert.equal(old.run('game.battleForTest.finished'), true);
   assert.equal(better.run('game.battleForTest.finished'), true);
 });
-check('第3章：チェック欄を課題2で初開示し、準備版ではチェックしても行動は変わらない', () => {
-  for (const stage of ['task1-starter', 'task1']) {
-    const markup = fs.readFileSync(path.join(__dirname, '../src/public/examples/chapter3', stage, 'demo.html'), 'utf8');
-    assert.equal(markup.includes('id="auto-friend"'), false);
+check('第3章：課題1から切替欄を準備し、課題2で初めて戦闘の操作方法へ反映', () => {
+  for (const stageName of ['task1-starter', 'task1', 'task2-starter']) {
+    const markup = fs.readFileSync(path.join(__dirname, '../src/public/examples/chapter3', stageName, 'demo.html'), 'utf8');
+    assert.equal(markup.includes('id="auto-friend"'), true);
+    const prepared = game(stage('chapter3/' + stageName));
+    assert.equal(prepared.run('typeof game.battleForTest.characters[0].targetSelector'), 'undefined');
+    const unchanged = game(stage('chapter3/' + stageName));
+    for (const version of [prepared, unchanged]) {
+      version.select(A);
+      version.next();
+    }
+    prepared.auto(true);
+    assert.equal(prepared.run('game.battleForTest.friendlySlimeCpuEnabled'), true);
+    assert.deepEqual(prepared.next(), unchanged.next());
+    assert.equal(prepared.hp(), unchanged.hp());
+    prepared.run('game.startBattle()');
+    assert.equal(prepared.g.elements.get('auto-friend').checked, false);
   }
-  const prepared = game(stage('chapter3/task2-starter'));
-  assert.equal(prepared.run('typeof game.battleForTest.characters[0].targetSelector'), 'undefined');
-  prepared.next();
-  prepared.auto(true);
-  assert.match(prepared.next()[1], /仲間スライムの攻撃！ 敵スライムA/);
 });
-check('第4章：課題2開始版は同一の記憶1件を共有し、初回に両方勇者を狙う', () => {
-  const prepared = game(stage('chapter4/task2-starter'));
+check('第4章：課題1の自作コードにBの追跡設定を加えるだけで記憶共有が顕在化', () => {
+  const source = stage('chapter4/task2-starter');
+  assert.equal(source, ownMemory);
+  const prepared = game(source);
   assert.equal(prepared.run('game.battleForTest.characters.length'), 5);
+  assert.equal(prepared.run('game.battleForTest.characters[3].targetSelector === game.battleForTest.characters[4].targetSelector'), false);
   const log = prepared.next();
   assert.match(log[3], /敵スライムAの攻撃！ 勇者/);
-  assert.match(log[4], /敵スライムBの攻撃！ 勇者/);
-  assert.equal(prepared.run('game.battleForTest.characters[3].targetSelector === game.battleForTest.characters[4].targetSelector'), true);
+  assert.match(log[4], /敵スライムBの攻撃！ 魔法使い/);
+  const before = "new Slime('敵スライムB', '🟦', 'enemy', chooseCpuTarget)";
+  const after = "new Slime('敵スライムB', '🟦', 'enemy', chooseTrackingTarget)";
+  assert.equal(source.split(before).length, 2);
+  const learner = game(source.replace(before, after));
+  const sharedLog = learner.next();
+  assert.match(sharedLog[3], /敵スライムAの攻撃！ 勇者/);
+  assert.match(sharedLog[4], /敵スライムBの攻撃！ 勇者/);
+  assert.equal(learner.run('game.battleForTest.characters[3].targetSelector === game.battleForTest.characters[4].targetSelector'), true);
 });
 check('全21段階：共通クラスのHPと攻撃処理、個体の状態独立', () => {
   for (const chapter of fs.readdirSync(path.join(__dirname, '../src/public/examples')).filter(x => /^chapter/.test(x))) {
@@ -485,9 +513,10 @@ for (const chapter of ['chapter0', 'chapter1', 'chapter2', 'chapter3', 'chapter4
       const permissionBattle = g.run('new Battle()');
       const actor = permissionBattle.hero;
       const target = permissionBattle.enemySlime;
-      const denied = permissionBattle.resolveAttack(permissionBattle.enemySlime, permissionBattle.enemySlime);
-      assert.equal(denied.allowed, false, name);
-      assert.equal(denied.damage, 0, name);
+      const selfAttack = permissionBattle.resolveAttack(permissionBattle.enemySlime, permissionBattle.enemySlime);
+      const unrestricted = name === 'chapter2/starter';
+      assert.equal(selfAttack.allowed, unrestricted, name);
+      assert.equal(selfAttack.damage, unrestricted ? 7 : 0, name);
       assert.equal(permissionBattle.resolveAttack(actor, target).allowed, true, name);
     }
     const originalDocument = g.g.context.document;

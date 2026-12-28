@@ -50,6 +50,8 @@ class Slime extends Character {
 class Battle {
   #hero;
   #enemySlime;
+  // 課題1で追加する仲間を保持する。宣言と読み取り口は準備済み。
+  #friendlySlime;
   #turnNumber = 0;
   #outcome = null;
   #attackResults = [];
@@ -62,6 +64,9 @@ class Battle {
   }
   get enemySlime() {
     return this.#enemySlime;
+  }
+  get friendlySlime() {
+    return this.#friendlySlime;
   }
   get characters() {
     return [this.#hero, this.#enemySlime];
@@ -145,7 +150,7 @@ function renderBattleStatus(battle) {
 function showBattleStart(battle) {
   const log = document.getElementById('log');
   log.replaceChildren();
-  showMessage(log, '敵スライムが現れた！');
+  showMessage(log, '戦闘開始！');
   renderBattleStatus(battle);
 }
 

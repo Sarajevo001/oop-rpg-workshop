@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第4章 講師用・標的の再選択確認</title>
+  <style>
+    body { margin: auto; padding: 1rem; max-width: 64rem; font: 1rem/1.6 system-ui, sans-serif; background: #111e32; color: #f1f5ff; }
+    select, button { font: inherit; padding: .4rem; }
+    iframe { width: 100%; height: 70vh; min-height: 28rem; border: 1px solid #7191b4; box-sizing: border-box; background: #f5f6fb; }
+  </style>
+</head>
+<body>
+  <h1>第4章 講師用・標的の再選択確認</h1>
+  <p>講師の実装例を検証用に実行します。受講者のコードや通常の教材は変更しません。</p>
+  <label for="stage">検証対象</label>
+  <select id="stage">
+    <option value="task1">課題1の実装例</option>
+    <option value="task2">課題2の実装例</option>
+    <option value="solution">改善例</option>
+  </select>
+  <button type="button" id="load">読み込む</button>
+  <ol>
+    <li>味方の標的に敵Aを選び、1ターン進める。</li>
+    <li>味方の標的を敵Bに変更し、2ターン目へ進む。検証用の処理で勇者が倒れ、魔法使いのHPが10減る。</li>
+    <li>敵Aの標的が仲間スライムに変わる。課題1では敵Bも仲間スライム、課題2・改善例では敵Bは魔法使いを攻撃する。</li>
+    <li>「最初から」で初期状態に戻し、再度確認できる。</li>
+  </ol>
+  <p id="status" role="status"></p>
+  <iframe id="battle-demo" title="再選択の検証用RPG" sandbox="allow-scripts"></iframe>
+  <script type="module" src="./reselection-demo.mjs"></script>
+</body>
+</html>
