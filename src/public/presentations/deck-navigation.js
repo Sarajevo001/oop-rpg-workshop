@@ -15,6 +15,7 @@
   let notesVisible = initialSettings.notesVisible;
   let scriptVisible = initialSettings.scriptVisible;
 
+  // 現在のスライドと講師用情報の表示・操作ボタンの状態を更新する。
   function show() {
     for (const [slideIndex, slide] of slides.entries()) {
       slide.hidden = slideIndex !== index;
@@ -32,11 +33,13 @@
     scriptButton.setAttribute('aria-pressed', String(scriptVisible));
   }
 
+  // 指定された枚数だけページを移動し、表示を更新する。
   function move(delta) {
     index = Math.max(0, Math.min(slides.length - 1, index + delta));
     show();
   }
 
+  // 全画面表示の状態を操作ボタンに反映する。
   function updateFullscreenButton() {
     fullscreenButton.textContent = document.fullscreenElement === null ? '全画面' : '全画面終了';
     fullscreenButton.setAttribute('aria-label', fullscreenButton.textContent);

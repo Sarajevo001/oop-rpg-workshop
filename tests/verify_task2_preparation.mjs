@@ -29,7 +29,9 @@ for (const stage of ['task1', 'task2']) {
   assert.equal(withoutPermission(readExample('2', 'starter', 'js')), withoutPermission(readExample('2', stage, 'js')), 'chapter2 ' + stage);
 }
 function withoutSelection(source) {
-  return source.replace(/      (?:const target = chooseCpuTarget\(targets\);|let target;[\s\S]*?)\n      validateTarget\(targets, target\);/, 'SELECTION');
+  // Preparation comments legitimately change when the learner starts using the code.
+  // Preserve every executable line outside the selection implementation.
+  return source.replace(/^[ \t]*\/\/[^\n]*\n/gm, '').replace(/      (?:const target = chooseCpuTarget\(targets\);|let target;[\s\S]*?)\n      validateTarget\(targets, target\);/, 'SELECTION');
 }
 for (const stage of ['task1', 'task2']) {
   assert.equal(withoutSelection(readExample('3', 'task1-starter', 'js')), withoutSelection(readExample('3', stage, 'js')), 'chapter3 ' + stage);

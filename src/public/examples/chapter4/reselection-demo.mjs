@@ -1,7 +1,9 @@
 import { applyReselectionScenario } from './reselection-scenario.mjs';
 
+// 講師用の再選択実演で使用できる教材の段階。
 const availableStages = ['task1', 'task2', 'solution'];
 
+// 指定した教材ファイルの内容を取得する。
 async function readMaterial(stage, filename) {
   const response = await fetch(new URL(stage + '/' + filename, import.meta.url));
   if (response.ok === false) {
@@ -32,6 +34,7 @@ function createScenarioDocument(markup, css, source) {
   return '<!doctype html>\n' + documentCopy.documentElement.outerHTML;
 }
 
+// 選択された段階の検証用教材を読み込み、実行画面に表示する。
 async function loadScenario() {
   const stage = document.getElementById('stage').value;
   const loadButton = document.getElementById('load');

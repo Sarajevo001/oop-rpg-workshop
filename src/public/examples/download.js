@@ -1,9 +1,15 @@
+// URLで指定された教材の段階。
 const stage = new URLSearchParams(location.search).get('stage');
+// ダウンロードする教材ファイルの一覧。
 const files = ['demo.html', 'demo.css', 'demo.js', 'demo.details'];
+// 教材をまとめて保存する操作ボタン。
 const button = document.querySelector('#download-all');
+// 保存状況やエラーを表示する領域。
 const status = document.querySelector('#status');
+// フォルダ選択による保存が利用可能かどうか。
 const supportsPicker = typeof window.showDirectoryPicker === 'function';
 
+// ダウンロードに対応する教材の段階の一覧。
 const supportedStages = [
   'chapter0/demo',
   'chapter1/starter',

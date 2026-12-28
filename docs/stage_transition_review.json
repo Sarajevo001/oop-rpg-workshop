@@ -4,7 +4,7 @@
     {
       "stage": "chapter0/demo",
       "sha256": {
-        "demo.js": "6d618d2dd36093c48a135fbe7c59054dbd4bea40753f250e5742de233ec4a5c3",
+        "demo.js": "aea7554f6f27afeb264aec37ba109168910f089057a4550a1fba3ca301ed5778",
         "demo.html": "2e06f0a7a3ff4c9a5f87d2ac74285d341c5147afaa0a0c68d60cf9b869a27c3c",
         "demo.css": "d35bec99584a4f4f9297e778e3bf84f98cd9363bb7ed900158f62cad02da0da7",
         "demo.details": "fb9756858a17b7242a0d34afef0849190e3b63ba2ee092ff0022d7159b7b52f9"
@@ -13,7 +13,7 @@
     {
       "stage": "chapter1/starter",
       "sha256": {
-        "demo.js": "31297fea4cd223c4772ae29a35746a79ddd056b368bd6c7cc38ece902c23d743",
+        "demo.js": "ba7e77b14df84706e53f96526cc974122c833b73ca0d6275d55c86ee00733a39",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "f52c2a4eeb988e6af2a564c2686081a14cb5d4f05b93f999e532afe73a570d12"
@@ -22,7 +22,7 @@
     {
       "stage": "chapter1/task1",
       "sha256": {
-        "demo.js": "b21c7eb16dc1e0931acd21aff57679e46a69fe3cdfeba4af2328de9d82aff735",
+        "demo.js": "7916e5093c42e5738394ed2ef2a537b3bfe9e04477dc6c0ff6b4a27d00e01af3",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "a73ec851dc2a8a0deabe00f4348bb3312cc084253f4df33da966d33b4c7cf13b"
@@ -31,7 +31,7 @@
     {
       "stage": "chapter1/task2",
       "sha256": {
-        "demo.js": "88e0505c9a0f39002547f5c42c985d1268a08139a372a70b23c2d5363910af50",
+        "demo.js": "6fbade6b27817c7a931c0de1daea48353a3467b58c737c03a0c3a732ee047b79",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "a4fd20a449b0d53230195110f5305939de7659c014eb72d93dcbb380267051e4"
@@ -40,7 +40,7 @@
     {
       "stage": "chapter1/solution",
       "sha256": {
-        "demo.js": "2a3802afed2bca2dd47f0591ce545917844b7cae1c258c7c21e0f18d8125dc96",
+        "demo.js": "38e935fbc7b4650f228279f1e84fc668af506a28546fdfc029cbc843b9be9ed9",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "c67b34b4f8f4812e825d91bda675d10289c92d21d1be20df7bebb945960ba926"
@@ -49,7 +49,7 @@
     {
       "stage": "chapter2/starter",
       "sha256": {
-        "demo.js": "325aabb732018736d5aecf93a7b6344ec7f362be3109d159ef49a5aa371b36db",
+        "demo.js": "6b65417c310dd76998d307746f638fec971688653665ca482e25e9d891dae868",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "6fe8180e578a469ee5b0eed05a23b58d77fd25132891f4082ea28d06b31ef4e3"
@@ -58,7 +58,7 @@
     {
       "stage": "chapter2/task1",
       "sha256": {
-        "demo.js": "375a98b6cd4857f0d43d30daf2407b72451aa3b57c8c960b82873c3dc3cb6512",
+        "demo.js": "ae64a261a707c368450771e83bb3e501613cea250ac4e003d7ba08b6fa7316a9",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "490c569c0d90ba6a5ef634a96a31a60aa0c87e9d083304ca2921988ad158b422"
@@ -67,7 +67,7 @@
     {
       "stage": "chapter2/task2-starter",
       "sha256": {
-        "demo.js": "375a98b6cd4857f0d43d30daf2407b72451aa3b57c8c960b82873c3dc3cb6512",
+        "demo.js": "ae64a261a707c368450771e83bb3e501613cea250ac4e003d7ba08b6fa7316a9",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "60a1a03dc50d20a9dab34d189cf97d43d3582247c747916628a8116b63a81d6c"
@@ -76,7 +76,7 @@
     {
       "stage": "chapter2/task2",
       "sha256": {
-        "demo.js": "cfa349bc984cd076a5936576886579fae798bf44ca3d861f5046b16f270cfee4",
+        "demo.js": "99e377959ecc4e594017beaf75a7550c9f29d3d3b2d36b755aa9a3e8d7a83574",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "13361df183be0f207453e397ccdf90a670f33c4ca43bb71dfe6393882b9ca2c7"
@@ -85,7 +85,7 @@
     {
       "stage": "chapter2/solution",
       "sha256": {
-        "demo.js": "8ad0d4c1b81a7baa343844b9eb0faaee330c9ce4ee52f0fc0c32f1f8868facad",
+        "demo.js": "ffb3a11c12664139b0e0accbf3361cf2b4e2aa15fdc4b82add9b7cf2110e772b",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "738114a838e92b5b043567348f1722f18f6576eddbfba34eee7da978f2c3eb98"
@@ -94,7 +94,7 @@
     {
       "stage": "chapter3/starter",
       "sha256": {
-        "demo.js": "df46472e81a916b2f0e81af539ce9ba07abb60f9e27c9e22f745f2f1d8079c62",
+        "demo.js": "e1b08cf8e5d0210143f53ba626d7f3b884d0e8aefc6dfc57ca5e989fe4b8a20b",
         "demo.html": "b66b07a5b37742a3cdfe031df4701a76ca991ec4bb4f9f1c97335ae4fae4ed08",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "b07859d5109d92d17cd275095b13ba279f55b0839c1587b04aa679d2c97aef4c"
@@ -103,7 +103,7 @@
     {
       "stage": "chapter3/task1-starter",
       "sha256": {
-        "demo.js": "f3ccc7658b7c6dd44ae5114347751bfdd40ae5779a1bbad989ef7b9dca5d5047",
+        "demo.js": "13b567e545b84a059f4ae3fe7632f8a689c820da083052805318bc83c4bb1f1e",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "ecdd3594a69601ae7bd54335f606eb9f7fa3babdd676acd4ce99648802ea44db"
@@ -112,7 +112,7 @@
     {
       "stage": "chapter3/task1",
       "sha256": {
-        "demo.js": "9d7a081fcf95b3e2816fc5ba127218257cbeb540974ffa8266610135b44591a6",
+        "demo.js": "4a6202acbaa22f97de14cf8cac30be464db47de0a7ccdab3882a82ff86fd3b43",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "41e58b2699d9c1745b7cf6ca6d01acb87c6973494212a01a719d724583988aec"
@@ -121,7 +121,7 @@
     {
       "stage": "chapter3/task2-starter",
       "sha256": {
-        "demo.js": "9d7a081fcf95b3e2816fc5ba127218257cbeb540974ffa8266610135b44591a6",
+        "demo.js": "4a6202acbaa22f97de14cf8cac30be464db47de0a7ccdab3882a82ff86fd3b43",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "e73b37a3c06d00126b3aedd224dce5b2686589aeadf17ca30afa831cbc1921b7"
@@ -130,7 +130,7 @@
     {
       "stage": "chapter3/task2",
       "sha256": {
-        "demo.js": "9deca7de84eb5aa8f1abb88287e9b2c02a759b5a8b7150b1eab3d41f2400a54e",
+        "demo.js": "c2f34a48069e879fff79db0563718c8b7dd7df0e5a0e71e20f041c2474a8cd3f",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "aa729e284ed264640401648d53efe034ee030bdd0392227154a3d45471612d2a"
@@ -139,7 +139,7 @@
     {
       "stage": "chapter3/solution",
       "sha256": {
-        "demo.js": "b143aa7d25813d6377fa6400c612d18308cc577b7c18d7742edb45a845b9bc7c",
+        "demo.js": "124d57b21cee95d502a6ede9c4e30e414f13d2d15594416245ab9926da5330bd",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "e58b876f84b8debb553cc40012779527aef526c5f0fb2fc14d7453d07d4c15e2"
@@ -148,7 +148,7 @@
     {
       "stage": "chapter4/starter",
       "sha256": {
-        "demo.js": "b143aa7d25813d6377fa6400c612d18308cc577b7c18d7742edb45a845b9bc7c",
+        "demo.js": "124d57b21cee95d502a6ede9c4e30e414f13d2d15594416245ab9926da5330bd",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "8ad8045393fe792c5710e74c4569ad6a9d3143d1ad2fc62139b39b25ae86c76f"
@@ -157,7 +157,7 @@
     {
       "stage": "chapter4/task1",
       "sha256": {
-        "demo.js": "16a15e8b3137a475b74b1dac318d8e7cf13a41b62f2f00fc71404ee91b81978e",
+        "demo.js": "f356dbf35458968c7de72142ae7f61b4ed2950c5add476724123b8cbb142bbc7",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "2dcc29de954d2388d52b0dd3a0486cff12c6a4f94025dff88d5f008e9f640e8f"
@@ -166,7 +166,7 @@
     {
       "stage": "chapter4/task2-starter",
       "sha256": {
-        "demo.js": "16a15e8b3137a475b74b1dac318d8e7cf13a41b62f2f00fc71404ee91b81978e",
+        "demo.js": "f356dbf35458968c7de72142ae7f61b4ed2950c5add476724123b8cbb142bbc7",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "dfbb8c4145e3b76755575c18b113c90c4f53f05e0f1cbe91f68a640b85dbccf7"
@@ -175,7 +175,7 @@
     {
       "stage": "chapter4/task2",
       "sha256": {
-        "demo.js": "5e07d77ee895dfe32983387428a80da1b774a8dee1d5ceb1c8b6f1a7016f3c22",
+        "demo.js": "661ebfd4bcc84777928b041ddc6c2c98fb9374d458c79c8962e84993f9a047b2",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "d5e7d42eba40773c2c17c16f83e1bccef5ac17759d0043030854657da07d6d0f"
@@ -184,7 +184,7 @@
     {
       "stage": "chapter4/solution",
       "sha256": {
-        "demo.js": "36d786a10e19e4f82f69dd2e3aa4c1e209b68a3ec405a8d647bc028d67773c90",
+        "demo.js": "7382a74cb696fae096f66cba76724c735e0534a7883f9a08ebe4105aa86dfbdd",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "b24337230e8bd08024197f95d645c1873d169badbb300cb109ce76c6237401de"

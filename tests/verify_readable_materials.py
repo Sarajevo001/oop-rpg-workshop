@@ -59,6 +59,16 @@ print("PASS: known teaching-code naming collisions and consistent names across 2
 def normalize(text):
     return re.sub(r"\s+", " ", text).strip()
 
+def without_source_comments(text):
+    # The teaching slides explicitly omit standalone source comments.
+    # Preserve every executable line and its order; presentation annotations
+    # are handled separately, as before.
+    return "\n".join(line for line in text.split("\n")
+                     if not line.lstrip().startswith("//"))
+
+excerpt_sources = {stage: without_source_comments(source)
+                   for stage, source in sources.items()}
+
 # A comparison needs the actual excerpts from both specified stages.
 expected_pairs = {
     "chapter0": [],
@@ -77,11 +87,12 @@ for deck, expected in expected_pairs.items():
     for slide in re.findall(r'<section class="slide[^"]*"[^>]*>[\s\S]*?</section>', html):
         for stage, content in re.findall(r'<div class="feature code"[^>]*?\bdata-code-source="([^"]+)"[^>]*>([\s\S]*?)</div>', slide):
             assert stage in sources, stage
+            assert "コメント省略" in slide, f"{deck}: omitted comments must be disclosed"
             for line in unescape(content).splitlines():
                 line = line.strip()
                 if not line or line.startswith("//"):
                     continue
-                assert normalize(line) in normalize(sources[stage]), f"{deck} {stage}: {line}"
+                assert normalize(line) in normalize(excerpt_sources[stage]), f"{deck} {stage}: {line}"
             excerpt_count += 1
         blocks = re.findall(
             r'<div class="reference-code" data-reference-side="(before|after)" data-reference-stage="([^"]+)">'
@@ -96,7 +107,8 @@ for deck, expected in expected_pairs.items():
                 assert stage.startswith(deck + "/") and stage in sources, stage
                 label = "変更前" if side == "before" else "変更後"
                 assert heading.startswith(label + "："), (stage, heading)
-                assert unescape(content) in sources[stage], f"{stage}: outdated appendix excerpt"
+                assert "（コメント省略）" in slide, f"{deck}: omitted comments must be disclosed"
+                assert unescape(content) in excerpt_sources[stage], f"{stage}: outdated appendix excerpt"
                 link = rf'/src/public/examples/{re.escape(stage)}/demo\.js"[^>]*>{label}のJavaScript'
                 assert len(re.findall(link, slide)) == 1, f"{stage}: missing comparison source link"
                 stages.append(stage.split("/")[1])
@@ -116,7 +128,7 @@ for stage, marker, pattern in (
     ("chapter4/task2", "irritation-sticker", r"function chooseTrackingTarget\(targets, actor\) \{[\s\S]*?\n\}"),
     ("chapter4/solution", "attention-sticker", r"class TrackingTargetSelector \{[\s\S]*?\n\}"),
 ):
-    expected = re.search(pattern, sources[stage]).group()
+    expected = re.search(pattern, excerpt_sources[stage]).group()
     slide = next(s for s in re.findall(r'<section class="slide[^"]*"[^>]*>[\s\S]*?</section>', chapter4) if f'role-sticker {marker}' in s)
     assert normalize(expected) in normalize(unescape(slide)), stage
 
@@ -149,7 +161,7 @@ for deck, patterns in (
     blocks = re.findall(r'<div class="feature code"[^>]*?\bdata-code-source="([^"]+)"[^>]*>([\s\S]*?)</div>', slide)
     excerpts = [normalize(unescape(content)) for source, content in blocks if source == stage]
     for pattern in patterns:
-        expected = normalize(re.search(pattern, sources[stage]).group())
+        expected = normalize(re.search(pattern, excerpt_sources[stage]).group())
         assert any(expected in excerpt for excerpt in excerpts), f"{stage}: core example missing: {expected}"
 print("PASS: four task 1 slides contain complete core implementation excerpts")
 

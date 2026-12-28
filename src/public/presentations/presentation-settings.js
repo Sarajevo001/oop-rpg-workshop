@@ -9,6 +9,7 @@ function readPresentationSettings() {
   };
 }
 
+// 講師用情報の初期表示設定をURLのクエリ文字列にする。
 function presentationSettingsQuery(settings) {
   return new URLSearchParams({
     notes: settings.notesVisible ? '1' : '0',

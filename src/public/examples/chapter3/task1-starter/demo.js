@@ -1,9 +1,16 @@
+// キャラクターに共通する情報と攻撃処理を定義する。
 class Character {
+  // キャラクターの名前。
   #name;
+  // キャラクターの現在のHP。
   #hp;
+  // キャラクターの攻撃力。
   #attackPower;
+  // 画面に表示する絵文字。
   #sprite;
+  // キャラクターの所属（味方か敵か）。
   #team;
+  // キャラクターの初期情報を設定する。
   constructor(name, hp, attackPower, sprite, team) {
     this.#name = name;
     this.#hp = hp;
@@ -11,63 +18,83 @@ class Character {
     this.#sprite = sprite;
     this.#team = team;
   }
+  // キャラクターの名前を返す。
   get name() {
     return this.#name;
   }
+  // キャラクターの現在のHPを返す。
   get hp() {
     return this.#hp;
   }
+  // キャラクターの攻撃力を返す。
   get attackPower() {
     return this.#attackPower;
   }
+  // 画面に表示する絵文字を返す。
   get sprite() {
     return this.#sprite;
   }
+  // キャラクターの所属を返す。
   get team() {
     return this.#team;
   }
+  // 攻撃時に表示する行動名を返す。
   get attackName() {
     return '攻撃';
   }
+  // HPが残っているかを判定する。
   isAlive() {
     return this.#hp > 0;
   }
+  // HPからダメージを引き、0未満にならないようにする。
   receiveDamage(damage) {
     this.#hp = this.#hp - damage;
     if (this.#hp < 0) {
       this.#hp = 0;
     }
   }
+  // 相手に攻撃力分のダメージを与え、攻撃結果を返す。
   attack(target) {
     target.receiveDamage(this.#attackPower);
     return { actor: this, target: target, damage: this.#attackPower };
   }
 }
+// 勇者を表すキャラクター。
 class Hero extends Character {
+  // 勇者の初期情報を設定する。
   constructor(name) {
     super(name, 40, 8, '🧑‍🦱', 'friend');
   }
 }
+// 魔法使いを表すキャラクター。
 class Wizard extends Character {
+  // 魔法使いの初期情報を設定する。
   constructor(name) {
     super(name, 35, 6, '🧙', 'friend');
   }
+  // 攻撃時に表示する行動名を返す。
   get attackName() {
     return '魔法';
   }
 }
+// スライムを表すキャラクター。
 class Slime extends Character {
+  // スライムの初期情報を設定する。
   constructor(name, sprite, team) {
     super(name, 30, 7, sprite, team);
   }
 }
 
 // 標的の選択
+// プレイヤーが選んだ攻撃対象を管理する。
 class PlayerSelection {
+  // プレイヤーが選んだ攻撃対象。
   #target = null;
+  // プレイヤーが選んだ攻撃対象を記録する。
   select(target) {
     this.#target = target;
   }
+  // 候補に現在の標的がなければ先頭を選び、候補がなければ選択を解除する。
   refresh(targets) {
     if (targets.length === 0) {
       this.#target = null;
@@ -75,7 +102,8 @@ class PlayerSelection {
       this.#target = targets[0];
     }
   }
-  // 課題1で利用する。選択処理の本体は変更不要。
+  // 選択した標的を返す。倒されていれば選び直す。
+  // 課題1で使用する。選択処理の本体は変更不要。
   choose(targets) {
     if (this.#target === null) {
       throw new Error('攻撃対象が選択されていません');
@@ -88,10 +116,12 @@ class PlayerSelection {
     }
     return this.#target;
   }
+  // 現在選択している標的を返す。
   get target() {
     return this.#target;
   }
 }
+// 候補からHPが最も高い相手を選ぶ。同じHPなら先に並ぶ相手を選ぶ。
 function chooseCpuTarget(targets) {
   if (targets.length === 0) {
     throw new Error('攻撃できる相手がいません');
@@ -104,22 +134,30 @@ function chooseCpuTarget(targets) {
   }
   return selected;
 }
+// 選ばれた標的が攻撃可能な候補に含まれるか確認し、不正ならエラーにする。
 function validateTarget(targets, target) {
   if (targets.includes(target) === false) {
     throw new Error('操作方法が不正な攻撃対象を返しました');
   }
 }
 
-// 戦闘の進行と状態
+// 一回の戦闘の進行と状態を管理する。
 class Battle {
-  // 課題2で使用する仲間の参照。課題1では変更不要。
+  // 戦闘に参加する仲間スライム。
+  // 課題2でも使用するため準備済み。課題1では変更不要。
   #friendlySlime;
+  // 戦闘に参加するキャラクターの一覧。
   #characters;
+  // 現在のターン番号。
   #turnNumber = 0;
+  // 戦闘の結果。戦闘が終わっていなければnull。
   #outcome = null;
+  // 現在のターンの攻撃結果の一覧。
   #attackResults = [];
-  // 課題2で使用する切替設定。課題1では記録するだけ。
+  // 仲間スライムをCPU操作にするかどうかの設定。
+  // 現在は記録するだけ。操作方法の切替は課題2で扱う。
   #friendlySlimeCpuEnabled = false;
+  // 戦闘に参加するキャラクターを準備する。
   constructor() {
     this.#friendlySlime = new Slime('仲間スライム', '🟩', 'friend');
     this.#characters = [
@@ -130,49 +168,65 @@ class Battle {
       new Slime('敵スライムB', '🟦', 'enemy')
     ];
   }
+  // 戦闘に参加する仲間スライムを返す。
+  // 現時点では未使用。変更不要。
   get friendlySlime() {
     return this.#friendlySlime;
   }
+  // 戦闘に参加するキャラクターの一覧を返す。
   get characters() {
     return this.#characters.slice();
   }
+  // 指定した所属の生存キャラクターを集める。
   getLivingCharacters(team) {
     return this.#characters.filter(character => character.team === team && character.isAlive() === true);
   }
+  // 生存している敵を集める。
   getLivingEnemies() {
     return this.getLivingCharacters('enemy');
   }
+  // 生存している味方を集める。
   getLivingAllies() {
     return this.getLivingCharacters('friend');
   }
+  // 攻撃者が指定の相手を攻撃できるか判定する。
   canAttack(actor, target) {
     return actor.isAlive() === true && target.isAlive() === true && actor.team !== target.team;
   }
+  // 攻撃者が攻撃できる相手を集める。
   getTargets(actor) {
     return this.#characters.filter(target => this.canAttack(actor, target));
   }
+  // 仲間スライムのCPU操作設定を返す。
   get friendlySlimeCpuEnabled() {
     return this.#friendlySlimeCpuEnabled;
   }
+  // 仲間スライムのCPU操作設定を記録する。
   setFriendlySlimeCpuEnabled(enabled) {
     this.#friendlySlimeCpuEnabled = enabled;
   }
+  // 戦闘を中断状態にする。
   interrupt() {
     this.#outcome = 'interrupted';
   }
+  // 現在のターン番号を返す。
   get turnNumber() {
     return this.#turnNumber;
   }
+  // 戦闘の結果を返す。
   get outcome() {
     return this.#outcome;
   }
+  // 戦闘が終了したか判定する。
   get finished() {
     return this.#outcome !== null;
   }
+  // 現在のターンの攻撃結果の一覧（各記録のコピー）を返す。
   get attackResults() {
     return this.#attackResults.map(attackResult => Object.assign({}, attackResult));
   }
-  // playerSelection は課題1の操作方法の実装で利用する。
+  // 戦闘を1ターン進め、攻撃結果と戦闘の状態を更新する。
+  // 引数のplayerSelectionは課題1で使用する。
   advanceTurn(playerSelection) {
     if (this.finished === true) {
       return;
@@ -200,14 +254,17 @@ class Battle {
 }
 
 // 画面表示
+// 指定された表示領域にメッセージを追加する。
 function showMessage(container, message) {
   const paragraph = document.createElement('p');
   paragraph.textContent = message;
   container.appendChild(paragraph);
 }
+// 攻撃結果を戦闘ログに表示する。
 function showAttack(container, attackResult) {
   showMessage(container, `${attackResult.actor.name}の${attackResult.actor.attackName}！ ${attackResult.target.name}に${attackResult.damage}ダメージ！`);
 }
+// 現在のターンの攻撃結果と勝敗等を戦闘ログに表示する。
 function showTurn(battle) {
   const section = document.createElement('section');
   const heading = document.createElement('h3');
@@ -227,6 +284,7 @@ function showTurn(battle) {
     showMessage(document.getElementById('log'), '戦闘を中断しました。「最初から」で再開してください。');
   }
 }
+// 画面の攻撃対象の候補と選択状態を更新する。
 function renderTargetOptions(battle, selectedTarget) {
   const targetSelectElement = document.getElementById('friend-target');
   targetSelectElement.replaceChildren();
@@ -242,6 +300,7 @@ function renderTargetOptions(battle, selectedTarget) {
   }
   targetSelectElement.disabled = targets.length === 0;
 }
+// 画面で選択された攻撃対象を取得する。未選択はnull、候補にない値はundefined。
 function readSelectedTarget(battle) {
   const targetSelectElement = document.getElementById('friend-target');
   if (targetSelectElement.value === '') {
@@ -254,6 +313,7 @@ function readSelectedTarget(battle) {
   }
   return undefined;
 }
+// キャラクターの状態と操作画面を更新する。
 function renderBattleStatus(battle, selectedTarget) {
   const characterListElement = document.getElementById('actors');
   characterListElement.replaceChildren();
@@ -276,6 +336,7 @@ function renderBattleStatus(battle, selectedTarget) {
   renderTargetOptions(battle, selectedTarget);
 }
 
+// 戦闘開始時の画面と戦闘ログを初期化する。
 function showBattleStart(battle, selectedTarget, friendlySlimeCpuEnabled) {
   document.getElementById('auto-friend').checked = friendlySlimeCpuEnabled;
   const log = document.getElementById('log');
@@ -284,19 +345,24 @@ function showBattleStart(battle, selectedTarget, friendlySlimeCpuEnabled) {
   renderBattleStatus(battle, selectedTarget);
 }
 
-// ゲームの進行と現在の戦闘の管理
+// ゲームの進行と現在の戦闘を管理する。
 class Game {
+  // 現在の戦闘。
   #battle;
+  // プレイヤーの攻撃対象の選択を管理する部品。
   #playerSelection;
+  // ゲーム開始時の戦闘を準備する。
   constructor() {
     this.startBattle();
   }
+  // 新しい戦闘を開始し、開始時の画面を表示する。
   startBattle() {
     this.#playerSelection = new PlayerSelection();
     this.#battle = new Battle();
     this.#playerSelection.refresh(this.#battle.getLivingEnemies());
     showBattleStart(this.#battle, this.#playerSelection.target, this.#battle.friendlySlimeCpuEnabled);
   }
+  // 戦闘を1ターン進め、結果を画面に反映する。
   nextTurn() {
     if (this.#battle.finished === true) {
       return;
@@ -312,12 +378,13 @@ class Game {
     showTurn(this.#battle);
     renderBattleStatus(this.#battle, this.#playerSelection.target);
   }
+  // 仲間スライムの操作方法の設定を変更する。
   changeFriendlySlimeControl(cpuEnabled) {
     this.#battle.setFriendlySlimeCpuEnabled(cpuEnabled);
   }
 }
 
-// 操作の受付
+// 操作を受け付けるゲームのインスタンス。
 const game = new Game();
 document.getElementById('auto-friend').addEventListener('change', () => game.changeFriendlySlimeControl(document.getElementById('auto-friend').checked));
 document.getElementById('next-turn').addEventListener('click', () => game.nextTurn());

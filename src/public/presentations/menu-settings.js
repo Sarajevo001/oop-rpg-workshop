@@ -8,6 +8,7 @@
   notesCheckbox.checked = initialSettings.notesVisible;
   scriptCheckbox.checked = initialSettings.scriptVisible;
 
+  // 選択中の講師用情報の初期表示設定をURL用の文字列にする。
   function currentSettingsQuery() {
     return presentationSettingsQuery({
       notesVisible: notesCheckbox.checked,
@@ -15,6 +16,7 @@
     });
   }
 
+  // 各章へのリンクに現在の初期表示設定を反映する。
   function updateChapterLinks() {
     const search = currentSettingsQuery();
     for (const link of chapterLinks) {
@@ -23,6 +25,7 @@
     }
   }
 
+  // メニューの初期表示設定と章へのリンクを更新する。
   function changeInitialSettings() {
     const menuUrl = new URL(window.location.href);
     menuUrl.search = currentSettingsQuery();

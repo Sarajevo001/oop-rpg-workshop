@@ -454,7 +454,9 @@ check('全21段階：共通クラスのHPと攻撃処理、個体の状態独立
       const file = path.join(__dirname, '../src/public/examples', chapter, name, 'demo.js');
       if (!fs.existsSync(file)) continue;
       const code = fs.readFileSync(file, 'utf8');
-      const classes = code.slice(0, code.indexOf(chapter === 'chapter0' ? 'const hero =' : '// 戦闘の進行と状態'));
+      const classBoundary = code.indexOf(chapter === 'chapter0' ? 'const hero =' : 'class Battle {');
+      assert.notEqual(classBoundary, -1, file);
+      const classes = code.slice(0, classBoundary);
       const ctx = vm.createContext({});
       assert.equal(vm.runInContext(classes + `
         (() => {

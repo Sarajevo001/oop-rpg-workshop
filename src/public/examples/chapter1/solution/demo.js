@@ -1,89 +1,122 @@
+// キャラクターに共通する情報と攻撃処理を定義する。
 class Character {
+  // キャラクターの名前。
   #name;
+  // キャラクターの現在のHP。
   #hp;
+  // キャラクターの攻撃力。
   #attackPower;
+  // 画面に表示する絵文字。
   #sprite;
+  // キャラクターの初期情報を設定する。
   constructor(name, hp, attackPower, sprite) {
     this.#name = name;
     this.#hp = hp;
     this.#attackPower = attackPower;
     this.#sprite = sprite;
   }
+  // キャラクターの名前を返す。
   get name() {
     return this.#name;
   }
+  // キャラクターの現在のHPを返す。
   get hp() {
     return this.#hp;
   }
+  // キャラクターの攻撃力を返す。
   get attackPower() {
     return this.#attackPower;
   }
+  // 画面に表示する絵文字を返す。
   get sprite() {
     return this.#sprite;
   }
+  // HPが残っているかを判定する。
   isAlive() {
     return this.#hp > 0;
   }
+  // HPからダメージを引き、0未満にならないようにする。
   receiveDamage(damage) {
     this.#hp = this.#hp - damage;
     if (this.#hp < 0) {
       this.#hp = 0;
     }
   }
+  // 相手に攻撃力分のダメージを与え、攻撃結果を返す。
   attack(target) {
     target.receiveDamage(this.#attackPower);
     return { actor: this, target: target, damage: this.#attackPower };
   }
 }
+// 勇者を表すキャラクター。
 class Hero extends Character {
+  // 勇者の初期情報を設定する。
   constructor(name) {
     super(name, 40, 8, '🧑‍🦱');
   }
 }
+// スライムを表すキャラクター。
 class Slime extends Character {
+  // スライムの初期情報を設定する。
   constructor(name, sprite) {
     super(name, 30, 7, sprite);
   }
 }
 
-// 戦闘の進行と状態
+// 一回の戦闘の進行と状態を管理する。
 class Battle {
+  // 戦闘に参加する勇者。
   #hero;
+  // 戦闘に参加する敵スライム。
   #enemySlime;
-  // 課題1で追加する仲間を保持する。宣言と読み取り口は準備済み。
+  // 戦闘に参加する仲間スライム。
   #friendlySlime;
+  // 現在のターン番号。
   #turnNumber = 0;
+  // 戦闘の結果。戦闘が終わっていなければnull。
   #outcome = null;
+  // 現在のターンの攻撃結果の一覧。
   #attackResults = [];
+  // 戦闘に参加するキャラクターを準備する。
   constructor() {
     this.#hero = new Hero('勇者');
     this.#enemySlime = new Slime('敵スライム', '🟦');
     this.#friendlySlime = new Slime('仲間スライム', '🟩');
   }
+  // 戦闘に参加する勇者を返す。
   get hero() {
     return this.#hero;
   }
+  // 戦闘に参加する敵スライムを返す。
   get enemySlime() {
     return this.#enemySlime;
   }
+  // 戦闘に参加する仲間スライムを返す。
+  // 現時点では未使用。変更不要。
   get friendlySlime() {
     return this.#friendlySlime;
   }
+  // 戦闘に参加するキャラクターの一覧を返す。
   get characters() {
     return [this.#hero, this.#enemySlime, this.#friendlySlime];
   }
+  // 現在のターン番号を返す。
   get turnNumber() {
     return this.#turnNumber;
   }
+  // 戦闘の結果を返す。
   get outcome() {
     return this.#outcome;
   }
+  // 戦闘が終了したか判定する。
   get finished() {
     return this.#outcome !== null;
   }
+  // 現在のターンの攻撃結果の一覧（各記録のコピー）を返す。
   get attackResults() {
     return this.#attackResults.map(attackResult => Object.assign({}, attackResult));
   }
+  // 戦闘を1ターン進め、攻撃結果と戦闘の状態を更新する。
   advanceTurn() {
     if (this.finished === true) {
       return;
@@ -106,14 +139,17 @@ class Battle {
 }
 
 // 画面表示
+// 指定された表示領域にメッセージを追加する。
 function showMessage(container, message) {
   const paragraph = document.createElement('p');
   paragraph.textContent = message;
   container.appendChild(paragraph);
 }
+// 攻撃結果を戦闘ログに表示する。
 function showAttack(container, attackResult) {
   showMessage(container, `${attackResult.actor.name}の攻撃！ ${attackResult.target.name}に${attackResult.damage}ダメージ！`);
 }
+// 現在のターンの攻撃結果と勝敗等を戦闘ログに表示する。
 function showTurn(battle) {
   const section = document.createElement('section');
   const heading = document.createElement('h3');
@@ -130,6 +166,7 @@ function showTurn(battle) {
   }
   document.getElementById('log').prepend(section);
 }
+// キャラクターの状態と操作画面を更新する。
 function renderBattleStatus(battle) {
   const characterListElement = document.getElementById('actors');
   characterListElement.replaceChildren();
@@ -151,6 +188,7 @@ function renderBattleStatus(battle) {
   document.getElementById('next-turn').disabled = battle.finished;
 }
 
+// 戦闘開始時の画面と戦闘ログを初期化する。
 function showBattleStart(battle) {
   const log = document.getElementById('log');
   log.replaceChildren();
@@ -158,16 +196,20 @@ function showBattleStart(battle) {
   renderBattleStatus(battle);
 }
 
-// ゲームの進行と現在の戦闘の管理
+// ゲームの進行と現在の戦闘を管理する。
 class Game {
+  // 現在の戦闘。
   #battle;
+  // ゲーム開始時の戦闘を準備する。
   constructor() {
     this.startBattle();
   }
+  // 新しい戦闘を開始し、開始時の画面を表示する。
   startBattle() {
     this.#battle = new Battle();
     showBattleStart(this.#battle);
   }
+  // 戦闘を1ターン進め、結果を画面に反映する。
   nextTurn() {
     if (this.#battle.finished === true) {
       return;
@@ -178,7 +220,7 @@ class Game {
   }
 }
 
-// 操作の受付
+// 操作を受け付けるゲームのインスタンス。
 const game = new Game();
 document.getElementById('next-turn').addEventListener('click', () => game.nextTurn());
 document.getElementById('reset').addEventListener('click', () => game.startBattle());
