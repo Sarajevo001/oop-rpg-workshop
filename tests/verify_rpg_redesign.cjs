@@ -180,7 +180,7 @@ check('第3章：Aを2ターン指定、仲間だけがCPUのとき第2ターン
     assert.match(log[1], on === true ? /仲間スライムの攻撃！ 敵スライムB/ : /仲間スライムの攻撃！ 敵スライムA/);
     assert.match(log[2], on === true ? /魔法使いの魔法！ 敵スライムA/ : /魔法使いの魔法！ 敵スライムB/);
     assert.equal(g.run('game.battleForTest.friendlySlime.targetSelector === chooseCpuTarget'), on);
-    assert.equal(g.run('game.battleForTest.characters[0].targetSelector === choosePlayerTarget && game.battleForTest.characters[2].targetSelector === choosePlayerTarget'), true);
+    assert.equal(g.run('game.battleForTest.characters[0].targetSelector !== chooseCpuTarget && game.battleForTest.characters[2].targetSelector === game.battleForTest.characters[0].targetSelector'), true);
     assert.equal(g.run('game.battleForTest.characters[3].hp'), 0);
     assert.equal(g.run('game.battleForTest.characters[4].hp'), on === true ? 23 : 24);
   }
@@ -240,7 +240,7 @@ check('第4章：追跡対象が倒れたらその個体だけ選び直し、リ
       game.startBattle();
       return a !== game.battleForTest.characters[3].targetSelector &&
         game.battleForTest.characters[3].targetSelector !== game.battleForTest.characters[4].targetSelector &&
-        game.battleForTest.friendlySlime.targetSelector === choosePlayerTarget;
+        game.battleForTest.friendlySlime.targetSelector === game.battleForTest.characters[0].targetSelector;
     })()`), true);
   assert.equal(g.hp(), '40,30,35,30,30');
   assert.match(g.next()[3], /敵スライムAの攻撃！ 勇者/);
@@ -309,8 +309,8 @@ check('正常な対象選択・異常な戻り値・空候補・不正な画面�
   }
   const select = g.g.elements.get('friend-target');
   select.value = '';
-  g.run('playerSelection.select(readSelectedTarget(game.battleForTest))');
-  assert.throws(() => g.run('choosePlayerTarget(game.battleForTest.getTargets(game.battleForTest.characters[0]))'), /選択されていません/);
+  g.run('game.playerSelectionForTest.select(readSelectedTarget(game.battleForTest))');
+  assert.throws(() => g.run('game.playerSelectionForTest.choose(game.battleForTest.getTargets(game.battleForTest.characters[0]))'), /選択されていません/);
   select.appendChild({ value: '999', textContent: '不正' });
   select.value = '999';
   g.g.elements.get('next-turn').listeners.click();
@@ -434,6 +434,11 @@ check('全21段階：共通クラスのHPと攻撃処理、個体の状態独立
           const b = new Character('B', 30, 7);
           const attackResult = a.attack(b);
           if (attackResult.actor !== a || attackResult.target !== b || attackResult.damage !== 7) return false;
+          if (Object.hasOwn(attackResult, 'allowed')) return false;
+          for (const key of ['name', 'hp', 'attackPower', 'sprite', 'team', 'attackName', 'targetSelector']) {
+            if (key in a && Reflect.set(a, key, 'external overwrite') !== false) return false;
+          }
+          if (a.name !== 'A' || a.attackPower !== 7) return false;
           if (a.hp !== 30 || b.hp !== 23 || !b.isAlive()) return false;
           b.receiveDamage(0);
           if (b.hp !== 23 || !b.isAlive()) return false;
@@ -466,15 +471,62 @@ for (const chapter of ['chapter0', 'chapter1', 'chapter2', 'chapter3', 'chapter4
     assert.equal(vm.runInContext('game.battle === undefined && game.battleForTest === undefined', installed.context), true, name);
     assert.equal(g.run('game.battleForTest.turnNumber'), 0, name);
     const firstBattle = g.run('game.battleForTest');
+    // Read-only properties reject replacement; list and record copies cannot
+    // modify Battle's own roster or logs. Character identity stays intact.
+    const roster = firstBattle.characters;
+    const firstActor = roster[0];
+    assert.equal(Reflect.set(firstBattle, 'characters', []), false, name);
+    for (const key of ['hero', 'enemySlime', 'friendlySlime', 'wizard']) {
+      if (key in firstBattle) assert.equal(Reflect.set(firstBattle, key, null), false, name);
+    }
+    roster.splice(0, 1);
+    assert.equal(firstBattle.characters[0], firstActor, name);
+    if ('resolveAttack' in firstBattle) {
+      const permissionBattle = g.run('new Battle()');
+      const actor = permissionBattle.hero;
+      const target = permissionBattle.enemySlime;
+      const denied = permissionBattle.resolveAttack(permissionBattle.enemySlime, permissionBattle.enemySlime);
+      assert.equal(denied.allowed, false, name);
+      assert.equal(denied.damage, 0, name);
+      assert.equal(permissionBattle.resolveAttack(actor, target).allowed, true, name);
+    }
     const originalDocument = g.g.context.document;
     g.g.context.document = new Proxy({}, {
       get() { throw new Error('Battle or target control accessed the DOM'); }
     });
-    g.run('game.battleForTest.advanceTurn()');
+    g.run('game.battleForTest.advanceTurn(game.playerSelectionForTest)');
     assert.equal(g.run('game.battleForTest.turnNumber'), 1, name);
     g.g.context.document = originalDocument;
+    const results = firstBattle.attackResults;
+    assert.ok(results.length > 0, name);
+    const originalDamage = results[0].damage;
+    const originalActor = results[0].actor;
+    results[0].damage = 999;
+    results[0].actor = null;
+    results.pop();
+    assert.equal(firstBattle.attackResults[0].damage, originalDamage, name);
+    assert.equal(firstBattle.attackResults[0].actor, originalActor, name);
+    if (stage(name).includes('class PlayerSelection')) {
+      assert.equal(vm.runInContext('typeof playerSelection', installed.context), 'undefined', name);
+      assert.equal(vm.runInContext('game.playerSelection === undefined && game.playerSelectionForTest === undefined', installed.context), true, name);
+      const selection = g.run('game.playerSelectionForTest');
+      const other = g.run('new Game()');
+      assert.notEqual(other.playerSelectionForTest, selection, name);
+      const firstTarget = selection.target;
+      other.playerSelectionForTest.select(other.battleForTest.getLivingEnemies()[1]);
+      assert.equal(selection.target, firstTarget, name);
+      if ('targetSelector' in firstActor) {
+        const selector = firstActor.targetSelector;
+        assert.equal(Reflect.set(firstActor, 'targetSelector', null), false, name);
+        assert.equal(firstActor.targetSelector, selector, name);
+        assert.equal(g.run('game.battleForTest.characters[0].targetSelector === game.battleForTest.characters[2].targetSelector'), true, name);
+        const otherActor = other.battleForTest.characters[0];
+        assert.notEqual(selector, otherActor.targetSelector, name);
+        assert.equal(otherActor.targetSelector(other.battleForTest.getTargets(otherActor)), other.playerSelectionForTest.target, name);
+      }
+    }
     const before = [g.hp(), g.run('game.battleForTest.outcome'), g.run('game.battleForTest.turnNumber')];
-    g.run('renderBattleStatus(game.battleForTest); renderBattleStatus(game.battleForTest); showTurn(game.battleForTest)');
+    g.run('renderBattleStatus(game.battleForTest, game.playerSelectionForTest?.target); renderBattleStatus(game.battleForTest, game.playerSelectionForTest?.target); showTurn(game.battleForTest)');
     assert.deepEqual([g.hp(), g.run('game.battleForTest.outcome'), g.run('game.battleForTest.turnNumber')], before, name);
     g.run('game.startBattle()');
     assert.equal(g.run('game.battleForTest.turnNumber'), 0, name);
@@ -483,7 +535,7 @@ for (const chapter of ['chapter0', 'chapter1', 'chapter2', 'chapter3', 'chapter4
   }
 }
 assert.equal(names.length, 21);
-console.log('PASS 20 battle stages: private current Battle, fresh reset, no DOM in advanceTurn; view does not mutate battle state');
+console.log('PASS 20 battle stages: private current Battle, fresh reset, no DOM in advanceTurn; read-only roster/result contracts, Game selection ownership and per-Game isolation; view does not mutate battle state');
 
 if (process.env.RPG_BEHAVIOR_BASELINE) {
   const baseline = process.env.RPG_BEHAVIOR_BASELINE;

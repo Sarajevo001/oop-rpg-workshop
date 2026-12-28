@@ -11,130 +11,49 @@ export const preparationPatches = {
     ],
     js: [
       {
-        title: '攻撃名を設定',
-        before: `    this.attackPower = attackPower;
-    this.sprite = sprite;
-  }
-  get hp() {
-`,
-        after: `    this.attackPower = attackPower;
-    this.sprite = sprite;
-    this.attackName = '攻撃';
-  }
-  get hp() {
-`
+        title: "攻撃名の読み取りを追加",
+        before: "    return this.#sprite;\n  }\n  isAlive() {\n    return this.#hp > 0;\n",
+        after: "    return this.#sprite;\n  }\n  get attackName() {\n    return '攻撃';\n  }\n  isAlive() {\n    return this.#hp > 0;\n"
       },
       {
-        title: 'Wizardクラスを追加',
-        before: `  }
-}
-class Slime extends Character {
-  constructor(name, sprite) {
-`,
-        after: `  }
-}
-class Wizard extends Character {
-  constructor(name) {
-    super(name, 35, 6, '🧙');
-    this.attackName = '魔法';
-  }
-}
-class Slime extends Character {
-  constructor(name, sprite) {
-`
+        title: "Wizardクラスを追加",
+        before: "  }\n}\nclass Slime extends Character {\n  constructor(name, sprite) {\n",
+        after: "  }\n}\nclass Wizard extends Character {\n  constructor(name) {\n    super(name, 35, 6, '🧙');\n  }\n  get attackName() {\n    return '魔法';\n  }\n}\nclass Slime extends Character {\n  constructor(name, sprite) {\n"
       },
       {
-        title: '魔法使いを生成して一覧に追加',
-        before: `    this.enemySlime = new Slime('敵スライム', '🟦');
-    this.friendlySlime = new Slime('仲間スライム', '🟩');
-  }
-  get characters() {
-    return [this.hero, this.enemySlime, this.friendlySlime];
-  }
-  get turnNumber() {
-`,
-        after: `    this.enemySlime = new Slime('敵スライム', '🟦');
-    this.friendlySlime = new Slime('仲間スライム', '🟩');
-    this.wizard = new Wizard('魔法使い');
-  }
-  get characters() {
-    return [this.hero, this.enemySlime, this.friendlySlime, this.wizard];
-  }
-  get turnNumber() {
-`
+        title: "魔法使いの保持先を追加",
+        before: "  #enemySlime;\n  #friendlySlime;\n  #turnNumber = 0;\n  #outcome = null;\n",
+        after: "  #enemySlime;\n  #friendlySlime;\n  #wizard;\n  #turnNumber = 0;\n  #outcome = null;\n"
       },
       {
-        title: '魔法使いをターンに参加させる',
-        before: `      this.#attackResults.push(this.resolveAttack(this.friendlySlime, this.enemySlime));
-    }
-    if (this.enemySlime.isAlive() === false) {
-      this.#outcome = 'victory';
-`,
-        after: `      this.#attackResults.push(this.resolveAttack(this.friendlySlime, this.enemySlime));
-    }
-    if (this.enemySlime.isAlive() === true) {
-      this.#attackResults.push(this.resolveAttack(this.wizard, this.enemySlime));
-    }
-    if (this.enemySlime.isAlive() === false) {
-      this.#outcome = 'victory';
-`
+        title: "魔法使いを生成",
+        before: "    this.#enemySlime = new Slime('敵スライム', '🟦');\n    this.#friendlySlime = new Slime('仲間スライム', '🟩');\n  }\n  get hero() {\n",
+        after: "    this.#enemySlime = new Slime('敵スライム', '🟦');\n    this.#friendlySlime = new Slime('仲間スライム', '🟩');\n    this.#wizard = new Wizard('魔法使い');\n  }\n  get hero() {\n"
       },
       {
-        title: '攻撃ログに攻撃名を表示',
-        before: `    return;
-  }
-  showMessage(container, \`\${attackResult.actor.name}の攻撃！ \${attackResult.target.name}に\${attackResult.damage}ダメージ！\`);
-}
-function showTurn(battle) {
-`,
-        after: `    return;
-  }
-  showMessage(container, \`\${attackResult.actor.name}の\${attackResult.actor.attackName}！ \${attackResult.target.name}に\${attackResult.damage}ダメージ！\`);
-}
-function showTurn(battle) {
-`
+        title: "魔法使いの参照と一覧を追加",
+        before: "    return this.#friendlySlime;\n  }\n  get characters() {\n    return [this.#hero, this.#enemySlime, this.#friendlySlime];\n  }\n  get turnNumber() {\n",
+        after: "    return this.#friendlySlime;\n  }\n  get wizard() {\n    return this.#wizard;\n  }\n  get characters() {\n    return [this.#hero, this.#enemySlime, this.#friendlySlime, this.#wizard];\n  }\n  get turnNumber() {\n"
       },
       {
-        title: '攻撃可否の確認欄を描画する関数を追加',
-        before: `  }
-  document.getElementById('log').prepend(section);
-}
-function renderBattleStatus(battle) {
-`,
-        after: `  }
-  document.getElementById('log').prepend(section);
-}
-function renderAttackChecks(battle) {
-  const attackChecks = document.getElementById('attack-check');
-  attackChecks.replaceChildren();
-  for (const slime of [battle.enemySlime, battle.friendlySlime]) {
-    for (const target of [battle.hero, battle.enemySlime, battle.friendlySlime, battle.wizard]) {
-      const row = document.createElement('li');
-      let permissionText = '不可';
-      if (battle.canAttack(slime, target) === true) {
-        permissionText = '可';
-      }
-      row.textContent = slime.name + ' → ' + target.name + '：' + permissionText;
-      attackChecks.appendChild(row);
-    }
-  }
-}
-function renderBattleStatus(battle) {
-`
+        title: "魔法使いをターンに参加させる",
+        before: "      this.#attackResults.push(this.resolveAttack(this.#friendlySlime, this.#enemySlime));\n    }\n    if (this.#enemySlime.isAlive() === false) {\n      this.#outcome = 'victory';\n",
+        after: "      this.#attackResults.push(this.resolveAttack(this.#friendlySlime, this.#enemySlime));\n    }\n    if (this.#enemySlime.isAlive() === true) {\n      this.#attackResults.push(this.resolveAttack(this.#wizard, this.#enemySlime));\n    }\n    if (this.#enemySlime.isAlive() === false) {\n      this.#outcome = 'victory';\n"
       },
       {
-        title: '画面更新時に確認欄も更新',
-        before: `  }
-  document.getElementById('next-turn').disabled = battle.finished;
-}
-
-`,
-        after: `  }
-  document.getElementById('next-turn').disabled = battle.finished;
-  renderAttackChecks(battle);
-}
-
-`
+        title: "攻撃名をログに表示",
+        before: "    return;\n  }\n  showMessage(container, `${attackResult.actor.name}の攻撃！ ${attackResult.target.name}に${attackResult.damage}ダメージ！`);\n}\nfunction showTurn(battle) {\n",
+        after: "    return;\n  }\n  showMessage(container, `${attackResult.actor.name}の${attackResult.actor.attackName}！ ${attackResult.target.name}に${attackResult.damage}ダメージ！`);\n}\nfunction showTurn(battle) {\n"
+      },
+      {
+        title: "攻撃ルールの確認欄を生成",
+        before: "  }\n  document.getElementById('log').prepend(section);\n}\nfunction renderBattleStatus(battle) {\n",
+        after: "  }\n  document.getElementById('log').prepend(section);\n}\nfunction renderAttackChecks(battle) {\n  const attackChecks = document.getElementById('attack-check');\n  attackChecks.replaceChildren();\n  for (const slime of [battle.enemySlime, battle.friendlySlime]) {\n    for (const target of [battle.hero, battle.enemySlime, battle.friendlySlime, battle.wizard]) {\n      const row = document.createElement('li');\n      let permissionText = '不可';\n      if (battle.canAttack(slime, target) === true) {\n        permissionText = '可';\n      }\n      row.textContent = slime.name + ' → ' + target.name + '：' + permissionText;\n      attackChecks.appendChild(row);\n    }\n  }\n}\nfunction renderBattleStatus(battle) {\n"
+      },
+      {
+        title: "攻撃ルールの確認欄を更新",
+        before: "  }\n  document.getElementById('next-turn').disabled = battle.finished;\n}\n\n",
+        after: "  }\n  document.getElementById('next-turn').disabled = battle.finished;\n  renderAttackChecks(battle);\n}\n\n"
       },
     ],
   },
@@ -148,82 +67,29 @@ function renderBattleStatus(battle) {
     ],
     js: [
       {
-        title: 'チェック状態と仲間の参照を追加',
-        before: `  #outcome = null;
-  #attackResults = [];
-  constructor() {
-    this.characters = [
-      new Hero('勇者'),
-      new Slime('仲間スライム', '🟩', 'friend'),
-      new Wizard('魔法使い'),
-      new Slime('敵スライムA', '🟦', 'enemy'),
-`,
-        after: `  #outcome = null;
-  #attackResults = [];
-  #friendlySlimeCpuEnabled = false;
-  constructor() {
-    this.friendlySlime = new Slime('仲間スライム', '🟩', 'friend');
-    this.characters = [
-      new Hero('勇者'),
-      this.friendlySlime,
-      new Wizard('魔法使い'),
-      new Slime('敵スライムA', '🟦', 'enemy'),
-`
+        title: "仲間の保持先・生成・参照とチェック状態を追加",
+        before: "// 戦闘の進行と状態\nclass Battle {\n  #characters;\n  #turnNumber = 0;\n  #outcome = null;\n  #attackResults = [];\n  constructor() {\n    this.#characters = [\n      new Hero('勇者'),\n      new Slime('仲間スライム', '🟩', 'friend'),\n      new Wizard('魔法使い'),\n      new Slime('敵スライムA', '🟦', 'enemy'),\n      new Slime('敵スライムB', '🟦', 'enemy')\n    ];\n  }\n  get characters() {\n",
+        after: "// 戦闘の進行と状態\nclass Battle {\n  #friendlySlime;\n  #characters;\n  #turnNumber = 0;\n  #outcome = null;\n  #attackResults = [];\n  #friendlySlimeCpuEnabled = false;\n  constructor() {\n    this.#friendlySlime = new Slime('仲間スライム', '🟩', 'friend');\n    this.#characters = [\n      new Hero('勇者'),\n      this.#friendlySlime,\n      new Wizard('魔法使い'),\n      new Slime('敵スライムA', '🟦', 'enemy'),\n      new Slime('敵スライムB', '🟦', 'enemy')\n    ];\n  }\n  get friendlySlime() {\n    return this.#friendlySlime;\n  }\n  get characters() {\n"
       },
       {
-        title: 'チェック状態を保存するメソッドを追加',
-        before: `  getTargets(actor) {
-    return this.characters.filter(target => this.canAttack(actor, target));
-  }
-  interrupt() {
-`,
-        after: `  getTargets(actor) {
-    return this.characters.filter(target => this.canAttack(actor, target));
-  }
-  setFriendlySlimeCpuEnabled(enabled) {
-    this.#friendlySlimeCpuEnabled = enabled;
-  }
-  interrupt() {
-`
+        title: "チェック状態の読み取り・更新を追加",
+        before: "  getTargets(actor) {\n    return this.#characters.filter(target => this.canAttack(actor, target));\n  }\n  interrupt() {\n",
+        after: "  getTargets(actor) {\n    return this.#characters.filter(target => this.canAttack(actor, target));\n  }\n  get friendlySlimeCpuEnabled() {\n    return this.#friendlySlimeCpuEnabled;\n  }\n  setFriendlySlimeCpuEnabled(enabled) {\n    this.#friendlySlimeCpuEnabled = enabled;\n  }\n  interrupt() {\n"
       },
       {
-        title: '戦闘開始時にチェックを外す',
-        before: `
-function showBattleStart(battle) {
-  const log = document.getElementById('log');
-  log.replaceChildren();
-`,
-        after: `
-function showBattleStart(battle) {
-  document.getElementById('auto-friend').checked = false;
-  const log = document.getElementById('log');
-  log.replaceChildren();
-`
+        title: "チェック状態を画面に反映",
+        before: "}\n\nfunction showBattleStart(battle, selectedTarget) {\n  const log = document.getElementById('log');\n  log.replaceChildren();\n",
+        after: "}\n\nfunction showBattleStart(battle, selectedTarget, friendlySlimeCpuEnabled) {\n  document.getElementById('auto-friend').checked = friendlySlimeCpuEnabled;\n  const log = document.getElementById('log');\n  log.replaceChildren();\n"
       },
       {
-        title: 'チェック変更をBattleに伝える',
-        before: `    renderBattleStatus(this.#battle);
-  }
-}
-
-// 操作の受付
-const game = new Game();
-document.getElementById('next-turn').addEventListener('click', () => game.nextTurn());
-document.getElementById('reset').addEventListener('click', () => game.startBattle());
-`,
-        after: `    renderBattleStatus(this.#battle);
-  }
-  changeFriendlySlimeControl(cpuEnabled) {
-    this.#battle.setFriendlySlimeCpuEnabled(cpuEnabled);
-  }
-}
-
-// 操作の受付
-const game = new Game();
-document.getElementById('auto-friend').addEventListener('change', () => game.changeFriendlySlimeControl(document.getElementById('auto-friend').checked));
-document.getElementById('next-turn').addEventListener('click', () => game.nextTurn());
-document.getElementById('reset').addEventListener('click', () => game.startBattle());
-`
+        title: "チェック状態を表示処理へ渡す",
+        before: "    this.#battle = new Battle();\n    this.#playerSelection.refresh(this.#battle.getLivingEnemies());\n    showBattleStart(this.#battle, this.#playerSelection.target);\n  }\n  nextTurn() {\n",
+        after: "    this.#battle = new Battle();\n    this.#playerSelection.refresh(this.#battle.getLivingEnemies());\n    showBattleStart(this.#battle, this.#playerSelection.target, this.#battle.friendlySlimeCpuEnabled);\n  }\n  nextTurn() {\n"
+      },
+      {
+        title: "操作変更の受付を追加",
+        before: "    renderBattleStatus(this.#battle, this.#playerSelection.target);\n  }\n}\n\n// 操作の受付\nconst game = new Game();\ndocument.getElementById('next-turn').addEventListener('click', () => game.nextTurn());\ndocument.getElementById('reset').addEventListener('click', () => game.startBattle());\n",
+        after: "    renderBattleStatus(this.#battle, this.#playerSelection.target);\n  }\n  changeFriendlySlimeControl(cpuEnabled) {\n    this.#battle.setFriendlySlimeCpuEnabled(cpuEnabled);\n  }\n}\n\n// 操作の受付\nconst game = new Game();\ndocument.getElementById('auto-friend').addEventListener('change', () => game.changeFriendlySlimeControl(document.getElementById('auto-friend').checked));\ndocument.getElementById('next-turn').addEventListener('click', () => game.nextTurn());\ndocument.getElementById('reset').addEventListener('click', () => game.startBattle());\n"
       },
     ],
   },

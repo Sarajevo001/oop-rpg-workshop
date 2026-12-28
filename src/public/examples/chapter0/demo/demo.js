@@ -1,13 +1,21 @@
 // 第0章：クラスの基本を説明するための最小例（演習なし）
 class Character {
+  #name;
   #hp;
+  #attackPower;
   constructor(name, hp, attackPower) {
-    this.name = name;
+    this.#name = name;
     this.#hp = hp;
-    this.attackPower = attackPower;
+    this.#attackPower = attackPower;
+  }
+  get name() {
+    return this.#name;
   }
   get hp() {
     return this.#hp;
+  }
+  get attackPower() {
+    return this.#attackPower;
   }
   isAlive() {
     return this.#hp > 0;
@@ -19,8 +27,8 @@ class Character {
     }
   }
   attack(target) {
-    target.receiveDamage(this.attackPower);
-    return { actor: this, target: target, damage: this.attackPower };
+    target.receiveDamage(this.#attackPower);
+    return { actor: this, target: target, damage: this.#attackPower };
   }
 }
 class Hero extends Character {

@@ -27,13 +27,13 @@ for (const chapter of ['2', '3']) {
 // Plausible alternate successful implementations of Task 1. Preserve the
 // learner's decision logic, rather than replacing it with the reference answer.
 const chapter2Source = readExample('2', 'task1', 'js');
-const alternativePermission = chapter2Source.replace('if (target instanceof Hero) {', 'if (target === this.hero) {');
+const alternativePermission = chapter2Source.replace('if (target instanceof Hero) {', 'if (target === this.#hero) {');
 assert.notEqual(alternativePermission, chapter2Source);
 const preparedPermission = applyPreparation(alternativePermission, preparationPatches['2'].js).preparedSource;
-assert.equal(preparedPermission, readExample('2', 'task2-starter', 'js').replace('if (target instanceof Hero) {', 'if (target === this.hero) {'));
+assert.equal(preparedPermission, readExample('2', 'task2-starter', 'js').replace('if (target instanceof Hero) {', 'if (target === this.#hero) {'));
 const chapter3Source = readExample('3', 'task1', 'js');
-const alternativeSelection = chapter3Source.replace("if (actor.team === 'friend') {\n        target = choosePlayerTarget(targets);\n      } else {\n        target = chooseCpuTarget(targets);", "if (actor.team === 'enemy') {\n        target = chooseCpuTarget(targets);\n      } else {\n        target = choosePlayerTarget(targets);");
+const alternativeSelection = chapter3Source.replace("if (actor.team === 'friend') {\n        target = playerSelection.choose(targets);\n      } else {\n        target = chooseCpuTarget(targets);", "if (actor.team === 'enemy') {\n        target = chooseCpuTarget(targets);\n      } else {\n        target = playerSelection.choose(targets);");
 assert.notEqual(alternativeSelection, chapter3Source);
 const preparedSelection = applyPreparation(alternativeSelection, preparationPatches['3'].js).preparedSource;
-assert.equal(preparedSelection, readExample('3', 'task2-starter', 'js').replace("if (actor.team === 'friend') {\n        target = choosePlayerTarget(targets);\n      } else {\n        target = chooseCpuTarget(targets);", "if (actor.team === 'enemy') {\n        target = chooseCpuTarget(targets);\n      } else {\n        target = choosePlayerTarget(targets);"));
+assert.equal(preparedSelection, readExample('3', 'task2-starter', 'js').replace("if (actor.team === 'friend') {\n        target = playerSelection.choose(targets);\n      } else {\n        target = chooseCpuTarget(targets);", "if (actor.team === 'enemy') {\n        target = chooseCpuTarget(targets);\n      } else {\n        target = playerSelection.choose(targets);"));
 console.log('PASS: prepared code equals the Task 2 starter, alternative Task 1 implementations are preserved, ambiguous and missing anchors fail safely');

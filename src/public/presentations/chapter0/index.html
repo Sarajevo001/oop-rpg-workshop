@@ -97,18 +97,20 @@ HPは残りの体力。攻撃を受けると減り、0になると戦闘不能�
 この一回の攻撃を、プログラムではどう表現しているのでしょうか。</div></aside>
 </section>
 <section class="slide expanded-explanation" hidden aria-label="スライド5"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>キャラクターの共通クラス</h1><div class="feature code" data-code-source="chapter0/demo" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">class Character {
+  #name;
   #hp;
+  #attackPower;
   constructor(name, hp, attackPower) {
-    this.name = name;
+    this.#name = name;
     this.#hp = hp;
-    this.attackPower = attackPower;
+    this.#attackPower = attackPower;
   }
   get hp() {
     return this.#hp;
   }
-// 以下、メソッドの定義（省略）
-}</div><p class="description">勇者もスライムも名前・HP・攻撃力を持つ。共通する情報や処理をCharacterクラスにまとめよう。constructorはキャラクターを作るときに実行される。<code>#hp</code> はCharacterの中でだけ直接扱え、外からは <code>hp</code> で読み取る。</p><aside class="speaker" hidden>進行枠（5〜7ページ・8分）：クラスはデータと処理の定義、そこから作った一体一体がオブジェクト（インスタンス）。Characterのコードだけで勇者が出現するわけではない。constructorで一体分の初期値を設定する。#hpは各キャラクターが別々に持つHP。get hp()は外から読み取るときの処理で、値を書き換える処理は用意していない。次ページでextends、super、newをつなげる。</aside>
-<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">勇者とスライムには、名前、HP、攻撃力があります。攻撃する、ダメージを受けるという処理も共通しています。そこで、この共通部分をCharacterというクラスにまとめます。クラスは、データと処理の定義です。まだ勇者そのものができたわけではありません。constructorは一体作るときに呼ばれ、渡された初期値をthis、つまり今作っている個体に設定します。#hpはCharacterの中でだけ直接扱い、外からはget hp()を介して読み取ります。外から自由に値を書き換えるための窓口は作っていません。</div></aside>
+// name・attackPowerのgetterと以下のメソッドは省略
+}</div><p class="description">勇者もスライムも名前・HP・攻撃力を持つ。共通する情報や処理をCharacterクラスにまとめよう。constructorはキャラクターを作るときに実行される。名前・HP・攻撃力はCharacterの中で管理する。<code>#hp</code> は外から直接変更できず、<code>hp</code> で読み取る。</p><aside class="speaker" hidden>進行枠（5〜7ページ・8分）：クラスはデータと処理の定義、そこから作った一体一体がオブジェクト（インスタンス）。Characterのコードだけで勇者が出現するわけではない。constructorで一体分の初期値を設定する。#hpは各キャラクターが別々に持つHP。get hp()は外から読み取るときの処理。名前と攻撃力も同様に読む処理だけを用意する。HPの更新は後のreceiveDamageが担当する。次ページでextends、super、newをつなげる。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">勇者とスライムには、名前、HP、攻撃力があります。攻撃する、ダメージを受けるという処理も共通しています。そこで、この共通部分をCharacterというクラスにまとめます。クラスは、データと処理の定義です。まだ勇者そのものができたわけではありません。constructorは一体作るときに呼ばれ、渡された初期値をthis、つまり今作っている個体に設定します。#hpはCharacterの中でだけ直接扱い、外からはget hp()を介して読み取ります。名前と攻撃力も同様に読み取り用の処理だけを用意します。HPを変更するのはダメージを受ける処理です。</div></aside>
 </section>
 <section class="slide expanded-explanation" hidden aria-label="スライド6"><div class="kicker">RPG WORKSHOP / 導入・第0章</div><h1>継承して、実体を作る</h1><div class="feature code" data-code-source="chapter0/demo" tabindex="0" aria-label="実コード抜粋（横スクロール可能）">class Slime extends Character {
   constructor(name) {
@@ -132,8 +134,8 @@ const enemySlime = new Slime('敵スライム');</div><p class="description"><co
     }
   }
   attack(target) {
-    target.receiveDamage(this.attackPower);
-    return { actor: this, target: target, damage: this.attackPower };
+    target.receiveDamage(this.#attackPower);
+    return { actor: this, target: target, damage: this.#attackPower };
   }</div><p class="description">勇者がスライムをattackすると、スライムのreceiveDamageが呼ばれ、自分のHPを30から22に減らす。攻撃結果を使って画面に戦闘ログを出す。</p><aside class="speaker" hidden>hero.attack(enemySlime)ならthisは勇者、targetは敵スライム。クラス内の処理（メソッド）をどちらのキャラクターが実行しているのかを示す。勇者の攻撃力は8。ダメージを引いた結果が0未満なら、HPを0にする。attackの戻り値は攻撃者・対象・攻撃値をまとめた結果。画面用の文はformatAttackが作る。</aside>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">では、実際に勇者が敵を攻撃するときのコードを見ましょう。hero.attack(enemySlime)と呼ぶと、attackの中ではthisが勇者、targetが敵スライムになります。勇者の攻撃力8を敵のreceiveDamageに渡し、敵は自分自身の#hpを30から22へ減らします。引き算の結果が0より小さくなった場合は、HPを0にします。最後に誰が誰を何ダメージで攻撃したかを返します。その結果をformatAttackで文章にして表示します。攻撃する側とダメージを受ける側、それぞれの役割を意識しておいてください。</div></aside>
 </section>

@@ -661,16 +661,17 @@ async function checkStarterSelection(browser, origin) {
     await page.goto(origin + '/examples/chapter3/task1-starter/demo.html');
     const result = await page.evaluate(() => {
       const battle = new Battle();
+      const selection = new PlayerSelection();
       const targets = battle.getTargets(battle.getLivingAllies()[0]);
       const select = document.getElementById('friend-target');
       select.value = String(battle.characters.indexOf(targets[0]));
-      playerSelection.select(readSelectedTarget(battle));
-      const valid = choosePlayerTarget(targets) === targets[0];
+      selection.select(readSelectedTarget(battle));
+      const valid = selection.choose(targets) === targets[0];
       select.value = '';
-      playerSelection.select(readSelectedTarget(battle));
+      selection.select(readSelectedTarget(battle));
       let emptyRejected = false;
       try {
-        choosePlayerTarget(targets);
+        selection.choose(targets);
       } catch (error) {
         emptyRejected = error.message.includes('選択');
       }
@@ -678,10 +679,10 @@ async function checkStarterSelection(browser, origin) {
       option.value = '9999';
       select.appendChild(option);
       select.value = '9999';
-      playerSelection.select(readSelectedTarget(battle));
+      selection.select(readSelectedTarget(battle));
       let invalidRejected = false;
       try {
-        validateTarget(targets, choosePlayerTarget(targets));
+        validateTarget(targets, selection.choose(targets));
       } catch (error) {
         invalidRejected = error.message.includes('不正');
       }

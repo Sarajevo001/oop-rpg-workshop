@@ -12,10 +12,13 @@ function createBattle(stage, enemyDamage, enemyHp) {
   const boundary = source.indexOf('// 画面表示');
   assert.ok(boundary > 0, stage + ' battle code boundary');
   const context = vm.createContext({});
-  vm.runInContext(source.slice(0, boundary), context);
+  const model = source.slice(0, boundary);
+  const fixture = model.replace('super(name, 30, 7, sprite', `super(name, 30, name === '敵スライム' ? ${enemyDamage} : 7, sprite`);
+  assert.notEqual(fixture, model, stage + ' Slime test fixture');
+  vm.runInContext(fixture, context);
   const battle = vm.runInContext('new Battle()', context);
   const enemy = battle.characters.find(character => character.name === '敵スライム');
-  enemy.attackPower = enemyDamage;
+  assert.equal(enemy.attackPower, enemyDamage);
   enemy.receiveDamage(enemy.hp - enemyHp);
   return battle;
 }

@@ -1,13 +1,25 @@
 class Character {
+  #name;
   #hp;
+  #attackPower;
+  #sprite;
   constructor(name, hp, attackPower, sprite) {
-    this.name = name;
+    this.#name = name;
     this.#hp = hp;
-    this.attackPower = attackPower;
-    this.sprite = sprite;
+    this.#attackPower = attackPower;
+    this.#sprite = sprite;
+  }
+  get name() {
+    return this.#name;
   }
   get hp() {
     return this.#hp;
+  }
+  get attackPower() {
+    return this.#attackPower;
+  }
+  get sprite() {
+    return this.#sprite;
   }
   isAlive() {
     return this.#hp > 0;
@@ -19,8 +31,8 @@ class Character {
     }
   }
   attack(target) {
-    target.receiveDamage(this.attackPower);
-    return { actor: this, target: target, damage: this.attackPower };
+    target.receiveDamage(this.#attackPower);
+    return { actor: this, target: target, damage: this.#attackPower };
   }
 }
 class Hero extends Character {
@@ -36,15 +48,23 @@ class Slime extends Character {
 
 // 戦闘の進行と状態
 class Battle {
+  #hero;
+  #enemySlime;
   #turnNumber = 0;
   #outcome = null;
   #attackResults = [];
   constructor() {
-    this.hero = new Hero('勇者');
-    this.enemySlime = new Slime('敵スライム');
+    this.#hero = new Hero('勇者');
+    this.#enemySlime = new Slime('敵スライム');
+  }
+  get hero() {
+    return this.#hero;
+  }
+  get enemySlime() {
+    return this.#enemySlime;
   }
   get characters() {
-    return [this.hero, this.enemySlime];
+    return [this.#hero, this.#enemySlime];
   }
   get turnNumber() {
     return this.#turnNumber;
@@ -56,7 +76,7 @@ class Battle {
     return this.#outcome !== null;
   }
   get attackResults() {
-    return this.#attackResults;
+    return this.#attackResults.map(attackResult => Object.assign({}, attackResult));
   }
   advanceTurn() {
     if (this.finished === true) {
@@ -64,13 +84,13 @@ class Battle {
     }
     this.#turnNumber++;
     this.#attackResults = [];
-    this.#attackResults.push(this.hero.attack(this.enemySlime));
-    if (this.enemySlime.isAlive() === false) {
+    this.#attackResults.push(this.#hero.attack(this.#enemySlime));
+    if (this.#enemySlime.isAlive() === false) {
       this.#outcome = 'victory';
       return;
     }
-    this.#attackResults.push(this.enemySlime.attack(this.hero));
-    if (this.hero.isAlive() === false) {
+    this.#attackResults.push(this.#enemySlime.attack(this.#hero));
+    if (this.#hero.isAlive() === false) {
       this.#outcome = 'defeat';
     }
   }

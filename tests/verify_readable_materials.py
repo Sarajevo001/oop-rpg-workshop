@@ -36,11 +36,11 @@ for stage, source in sources.items():
     else:
         for expected in (
             "#outcome", "#attackResults",
-            "class Game {", "#battle;", "this.#battle = new Battle();",
-            "function showBattleStart(battle)", "const game = new Game();",
+            "class Game {", "#battle;", "this.#battle = new Battle(",
+            "function showBattleStart(battle", "const game = new Game();",
             "for (const attackResult of battle.attackResults)",
             "function showAttack(container, attackResult)",
-            "function renderBattleStatus(battle)",
+            "function renderBattleStatus(battle",
             "for (const character of battle.characters)",
         ):
             assert expected in source, f"{stage}: naming regression: {expected}"
@@ -125,8 +125,8 @@ for stage, marker, pattern in (
 for deck, patterns in (
     ("chapter1", (
         r"class FriendlySlime extends Character \{[\s\S]*?\n\}",
-        r"    this\.friendlySlime = new FriendlySlime\([^\n]+",
-        r"    if \(this\.enemySlime\.isAlive\(\) === true\) \{\n      this\.#attackResults.push\(this\.friendlySlime\.attack\(this\.enemySlime\)\);\n    \}",
+        r"    this\.#friendlySlime = new FriendlySlime\([^\n]+",
+        r"    if \(this\.#enemySlime\.isAlive\(\) === true\) \{\n      this\.#attackResults.push\(this\.#friendlySlime\.attack\(this\.#enemySlime\)\);\n    \}",
     )),
     ("chapter2", (
         r"  canAttack\(actor, target\) \{[\s\S]*?\n  \}",

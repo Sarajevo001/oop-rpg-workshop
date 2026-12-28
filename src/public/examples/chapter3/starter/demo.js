@@ -1,15 +1,33 @@
 class Character {
+  #name;
   #hp;
+  #attackPower;
+  #sprite;
+  #team;
   constructor(name, hp, attackPower, sprite, team) {
-    this.name = name;
+    this.#name = name;
     this.#hp = hp;
-    this.attackPower = attackPower;
-    this.sprite = sprite;
-    this.team = team;
-    this.attackName = '攻撃';
+    this.#attackPower = attackPower;
+    this.#sprite = sprite;
+    this.#team = team;
+  }
+  get name() {
+    return this.#name;
   }
   get hp() {
     return this.#hp;
+  }
+  get attackPower() {
+    return this.#attackPower;
+  }
+  get sprite() {
+    return this.#sprite;
+  }
+  get team() {
+    return this.#team;
+  }
+  get attackName() {
+    return '攻撃';
   }
   isAlive() {
     return this.#hp > 0;
@@ -21,8 +39,8 @@ class Character {
     }
   }
   attack(target) {
-    target.receiveDamage(this.attackPower);
-    return { actor: this, target: target, damage: this.attackPower, allowed: true };
+    target.receiveDamage(this.#attackPower);
+    return { actor: this, target: target, damage: this.#attackPower };
   }
 }
 class Hero extends Character {
@@ -33,7 +51,9 @@ class Hero extends Character {
 class Wizard extends Character {
   constructor(name) {
     super(name, 35, 6, '🧙', 'friend');
-    this.attackName = '魔法';
+  }
+  get attackName() {
+    return '魔法';
   }
 }
 class Slime extends Character {
@@ -44,21 +64,33 @@ class Slime extends Character {
 
 // 戦闘の進行と状態
 class Battle {
+  #hero;
+  #enemySlime;
+  #characters;
   #turnNumber = 0;
   #outcome = null;
   #attackResults = [];
   constructor() {
-    this.hero = new Hero('勇者');
-    this.enemySlime = new Slime('敵スライム', '🟦', 'enemy');
-    this.characters = [
-      this.hero,
-      this.enemySlime,
+    this.#hero = new Hero('勇者');
+    this.#enemySlime = new Slime('敵スライム', '🟦', 'enemy');
+    this.#characters = [
+      this.#hero,
+      this.#enemySlime,
       new Slime('仲間スライム', '🟩', 'friend'),
       new Wizard('魔法使い')
     ];
   }
+  get hero() {
+    return this.#hero;
+  }
+  get enemySlime() {
+    return this.#enemySlime;
+  }
+  get characters() {
+    return this.#characters.slice();
+  }
   getLivingAllies() {
-    return this.characters.filter(character => character.team === 'friend' && character.isAlive() === true);
+    return this.#characters.filter(character => character.team === 'friend' && character.isAlive() === true);
   }
   get turnNumber() {
     return this.#turnNumber;
@@ -70,7 +102,7 @@ class Battle {
     return this.#outcome !== null;
   }
   get attackResults() {
-    return this.#attackResults;
+    return this.#attackResults.map(attackResult => Object.assign({}, attackResult));
   }
   canAttack(actor, target) {
     if (actor.team !== target.team) {
@@ -82,7 +114,9 @@ class Battle {
     if (this.canAttack(actor, target) === false) {
       return { actor: actor, target: target, damage: 0, allowed: false };
     }
-    return actor.attack(target);
+    const attackResult = actor.attack(target);
+    attackResult.allowed = true;
+    return attackResult;
   }
   advanceTurn() {
     if (this.finished === true) {
@@ -91,14 +125,14 @@ class Battle {
     this.#turnNumber++;
     this.#attackResults = [];
     for (const actor of this.getLivingAllies()) {
-      this.#attackResults.push(this.resolveAttack(actor, this.enemySlime));
-      if (this.enemySlime.isAlive() === false) {
+      this.#attackResults.push(this.resolveAttack(actor, this.#enemySlime));
+      if (this.#enemySlime.isAlive() === false) {
         this.#outcome = 'victory';
         return;
       }
     }
-    this.#attackResults.push(this.resolveAttack(this.enemySlime, this.hero));
-    if (this.hero.isAlive() === false) {
+    this.#attackResults.push(this.resolveAttack(this.#enemySlime, this.#hero));
+    if (this.#hero.isAlive() === false) {
       this.#outcome = 'defeat';
     }
   }
