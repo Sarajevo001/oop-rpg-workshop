@@ -1,5 +1,5 @@
 {
-  "reviewed_main": "1fcb1eb3cab037b0ea6cd07ccf6b84ffc5e1a45d",
+  "reviewed_main": "140a2603c8ccff59f87a6e9886c01d3b076d6820",
   "stages": [
     {
       "stage": "chapter0/demo",
@@ -13,7 +13,7 @@
     {
       "stage": "chapter1/starter",
       "sha256": {
-        "demo.js": "387a960221c844798bfad7d8f77b929feb1bbae28e483664b14dc79d960da247",
+        "demo.js": "31297fea4cd223c4772ae29a35746a79ddd056b368bd6c7cc38ece902c23d743",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "f52c2a4eeb988e6af2a564c2686081a14cb5d4f05b93f999e532afe73a570d12"
@@ -22,7 +22,7 @@
     {
       "stage": "chapter1/task1",
       "sha256": {
-        "demo.js": "6c76cc695a7bf203f0f9c03d1dbc530e42d27843df46f6517bff77799b33085c",
+        "demo.js": "b21c7eb16dc1e0931acd21aff57679e46a69fe3cdfeba4af2328de9d82aff735",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "a73ec851dc2a8a0deabe00f4348bb3312cc084253f4df33da966d33b4c7cf13b"
@@ -31,7 +31,7 @@
     {
       "stage": "chapter1/task2",
       "sha256": {
-        "demo.js": "0c8c6ff9f02f6b269621a954fa2cc891e794eab8ba6c86113e34bc4cb5984409",
+        "demo.js": "88e0505c9a0f39002547f5c42c985d1268a08139a372a70b23c2d5363910af50",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "a4fd20a449b0d53230195110f5305939de7659c014eb72d93dcbb380267051e4"
@@ -40,7 +40,7 @@
     {
       "stage": "chapter1/solution",
       "sha256": {
-        "demo.js": "fec26b4cd0b1640055dd753f90383e7332a16b8ac22c69804aa1874aa0b7c12b",
+        "demo.js": "2a3802afed2bca2dd47f0591ce545917844b7cae1c258c7c21e0f18d8125dc96",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "c67b34b4f8f4812e825d91bda675d10289c92d21d1be20df7bebb945960ba926"
@@ -49,8 +49,8 @@
     {
       "stage": "chapter2/starter",
       "sha256": {
-        "demo.js": "fec26b4cd0b1640055dd753f90383e7332a16b8ac22c69804aa1874aa0b7c12b",
-        "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
+        "demo.js": "325aabb732018736d5aecf93a7b6344ec7f362be3109d159ef49a5aa371b36db",
+        "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "6fe8180e578a469ee5b0eed05a23b58d77fd25132891f4082ea28d06b31ef4e3"
       }
@@ -58,8 +58,8 @@
     {
       "stage": "chapter2/task1",
       "sha256": {
-        "demo.js": "397614562d2a448ca0371efbe1e94c9188654b0f49d0e276b915f56ad2883800",
-        "demo.html": "d5478e0a702fc9401fa75c9995256c1facb46f5cb44d6404aa76ab454aeaf2a9",
+        "demo.js": "375a98b6cd4857f0d43d30daf2407b72451aa3b57c8c960b82873c3dc3cb6512",
+        "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "490c569c0d90ba6a5ef634a96a31a60aa0c87e9d083304ca2921988ad158b422"
       }
@@ -103,8 +103,8 @@
     {
       "stage": "chapter3/task1-starter",
       "sha256": {
-        "demo.js": "de1d87765e399b699cb56fdd2cd626651844718a60fc4b1b88a5a7f856371509",
-        "demo.html": "7f5e7202870309398651841b8d02578cdf669b7c7df89051131d6c2408d73f5d",
+        "demo.js": "f3ccc7658b7c6dd44ae5114347751bfdd40ae5779a1bbad989ef7b9dca5d5047",
+        "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "ecdd3594a69601ae7bd54335f606eb9f7fa3babdd676acd4ce99648802ea44db"
       }
@@ -112,8 +112,8 @@
     {
       "stage": "chapter3/task1",
       "sha256": {
-        "demo.js": "9fa0093a0eb9f2fc82962b38c69f5674f9048b9083c68a147c872096e8b6a075",
-        "demo.html": "7f5e7202870309398651841b8d02578cdf669b7c7df89051131d6c2408d73f5d",
+        "demo.js": "9d7a081fcf95b3e2816fc5ba127218257cbeb540974ffa8266610135b44591a6",
+        "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "41e58b2699d9c1745b7cf6ca6d01acb87c6973494212a01a719d724583988aec"
       }
@@ -121,7 +121,7 @@
     {
       "stage": "chapter3/task2-starter",
       "sha256": {
-        "demo.js": "24cc75e36785be2d662c2096020932d7c4af3c26ead6aaed4e1c5cd926e889e7",
+        "demo.js": "9d7a081fcf95b3e2816fc5ba127218257cbeb540974ffa8266610135b44591a6",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "e73b37a3c06d00126b3aedd224dce5b2686589aeadf17ca30afa831cbc1921b7"
@@ -130,7 +130,7 @@
     {
       "stage": "chapter3/task2",
       "sha256": {
-        "demo.js": "86414d0f1d2ddd64e84f723a415e1957f1193f2164c5538c9460cd71d87d19de",
+        "demo.js": "9deca7de84eb5aa8f1abb88287e9b2c02a759b5a8b7150b1eab3d41f2400a54e",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "aa729e284ed264640401648d53efe034ee030bdd0392227154a3d45471612d2a"
@@ -149,7 +149,7 @@
       "stage": "chapter4/starter",
       "sha256": {
         "demo.js": "b143aa7d25813d6377fa6400c612d18308cc577b7c18d7742edb45a845b9bc7c",
-        "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
+        "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "8ad8045393fe792c5710e74c4569ad6a9d3143d1ad2fc62139b39b25ae86c76f"
       }
@@ -166,7 +166,7 @@
     {
       "stage": "chapter4/task2-starter",
       "sha256": {
-        "demo.js": "4f1dfc8af493831d03e524ff8551025bdcb2abeb12210e4290cbff026504083a",
+        "demo.js": "16a15e8b3137a475b74b1dac318d8e7cf13a41b62f2f00fc71404ee91b81978e",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "dfbb8c4145e3b76755575c18b113c90c4f53f05e0f1cbe91f68a640b85dbccf7"
@@ -196,14 +196,15 @@
       "from": "chapter0/demo",
       "to": "chapter1/starter",
       "kind": "preparation",
-      "reviewed_changes": "第0章の攻撃1回の実演から反復ターン制へ。Characterにsprite（4番目）を追加。既存のisAlive・attack・攻撃結果の形式を利用し、生成・表示・ログ・リセット・勝敗判定、HTML/CSSの戦闘画面を追加。 isAliveは第0章のソースには存在するが講義抜粋で未提示だったため、最初に使う第1章4ページで意味を説明する。 戦闘進行・勝敗・ターン番号・攻撃結果をBattleが保持する。Gameのprivateフィールド#battleに現在のBattleを保持し、startBattleで生成と初期表示、nextTurnで進行と結果表示を調整する。画面操作・表示はBattleの外に置く。 第1章から共通の画面基盤（人数に応じるカード配置、表示サイズ、操作ボタン、ログ、汎用勝敗文言）を導入する。 読取専用の共通属性とBattleの編成・攻撃結果の読取契約を維持。",
+      "reviewed_changes": "第0章の攻撃1回の実演から反復ターン制へ。Characterにsprite（4番目）を追加。既存のisAlive・attack・攻撃結果の形式を利用し、生成・表示・ログ・リセット・勝敗判定、HTML/CSSの戦闘画面を追加。 isAliveは第0章のソースには存在するが講義抜粋で未提示だったため、最初に使う第1章4ページで意味を説明する。 戦闘進行・勝敗・ターン番号・攻撃結果をBattleが保持する。Gameのprivateフィールド#battleに現在のBattleを保持し、startBattleで生成と初期表示、nextTurnで進行と結果表示を調整する。画面操作・表示はBattleの外に置く。 第1章から共通の画面基盤（人数に応じるカード配置、表示サイズ、操作ボタン、ログ、汎用勝敗文言）を導入する。 読取専用の共通属性とBattleの編成・攻撃結果の読取契約を維持。 後の課題用#friendlySlimeとgetterを講師が準備する。個体生成と戦闘参加はまだ行わない。",
       "evidence": [
         {
           "deck": "chapter1",
           "slide": 2,
           "anchors": [
-            "第0章は攻撃1回の実演だった",
-            "講師が画面表示・ターン進行・リセットを追加した"
+            "第0章の攻撃1回の実演に、講師が戦闘の進行・表示・リセットを追加した",
+            "現在のBattleを保持し",
+            "参加者、ターン数、勝敗、攻撃結果を管理"
           ]
         },
         {
@@ -219,14 +220,11 @@
           "deck": "chapter1",
           "slide": 4,
           "anchors": [
-            "Gameは現在の戦闘を#battleに保持する。",
-            "#battleはGameの中だけで扱える。",
-            "startBattleが新しいBattleを作る",
-            "renderBattleStatus",
-            "advanceTurn",
-            "showAttack",
-            "isAlive()はHPが0より大きければtrueを返す",
-            "finishedは戦闘終了ならtrue"
+            "this.#battle = new Battle();",
+            "this.#battle.advanceTurn();",
+            "showTurn(this.#battle);",
+            "renderBattleStatus(this.#battle);",
+            "仲間を保持する #friendlySlime と読み取り口は準備済み"
           ]
         }
       ]
@@ -235,7 +233,7 @@
       "from": "chapter1/starter",
       "to": "chapter1/task1",
       "kind": "exercise",
-      "reviewed_changes": "FriendlySlime定義、Battleの#friendlySlimeの宣言・コンストラクター・characters・advanceTurnに仲間追加。勝利判定は敵への攻撃後。共通の配置で増えたキャラクターを描画できるためHTML/CSSに差分なし。勝敗表示も変更不要。",
+      "reviewed_changes": "FriendlySlime定義、Battleコンストラクター・characters・advanceTurnに仲間を追加。#friendlySlime宣言とgetterは開始時から存在。HTML/CSS変更なし。",
       "evidence": [
         {
           "deck": "chapter1",
@@ -243,7 +241,7 @@
           "anchors": [
             "仲間は緑色、HP30、攻撃力5",
             "HTML/CSSは変更不要",
-            "キャラクターが増えたときの配置は用意済み。"
+            "宣言と読み取り口が用意済み"
           ]
         },
         {
@@ -251,7 +249,8 @@
           "slide": 6,
           "anchors": [
             "class FriendlySlime extends Character",
-            "Battleのコンストラクターで生成し、charactersの一覧とadvanceTurnに仲間を追加する"
+            "用意済みの#friendlySlimeに保持",
+            "charactersの一覧とadvanceTurn"
           ]
         }
       ]
@@ -298,14 +297,23 @@
     {
       "from": "chapter1/solution",
       "to": "chapter2/starter",
-      "kind": "same",
-      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。",
+      "kind": "preparation",
+      "reviewed_changes": "第1章改善例から、Wizard生成・攻撃・表示、攻撃名、canAttack（常にtrue）、resolveAttackと拒否結果・ログ、8組確認欄を第2章開始時に追加。章見出し更新。HP計算共通・CSS維持。",
       "evidence": [
         {
           "deck": "chapter2",
           "slide": 1,
           "anchors": [
-            "敵と仲間は同じSlimeクラス"
+            "講師が魔法使い（HP35・攻撃力6）、攻撃可否の判定と確認欄を追加した",
+            "確認欄の8組すべてが「可」"
+          ]
+        },
+        {
+          "deck": "chapter2",
+          "slide": 2,
+          "anchors": [
+            "開始時は常にtrue",
+            "resolveAttackがcanAttackを呼び"
           ]
         }
       ]
@@ -314,25 +322,22 @@
       "from": "chapter2/starter",
       "to": "chapter2/task1",
       "kind": "exercise",
-      "reviewed_changes": "Battle.canAttackに攻撃者の種類・相手の種類による制限、Battle.resolveAttackに可否判定と拒否結果を追加。advanceTurnの攻撃呼び出し3か所を変更。Battle.resolveAttackが成功結果allowed: trueと拒否結果allowed: falseを設定する。Character.attackは許可判定を持たない。ログに拒否分岐を追加。HTML章名変更。",
+      "reviewed_changes": "canAttackの本体だけを変更し、SlimeからHeroへのみ許可。Slime以外は従来どおり。resolveAttack、拒否ログ、確認欄、編成・順・HTML/CSS変更なし。",
       "evidence": [
         {
           "deck": "chapter2",
           "slide": 3,
           "anchors": [
-            "allowed: false",
-            "showAttack",
-            "Battleに canAttack(actor, target) を追加",
-            "resolveAttack(actor, target)",
-            "advanceTurnの3か所の攻撃呼び出しをresolveAttackに変える"
+            "canAttack(actor, target) を変更",
+            "敵HP16、勇者HP33",
+            "resolveAttack・advanceTurn・showAttack・HP計算・画面は準備済み"
           ]
         },
         {
           "deck": "chapter2",
           "slide": 4,
           "anchors": [
-            "成功ならallowed: true、拒否ならallowed: false",
-            "許可・拒否を判断したBattle.resolveAttackがallowedを設定する"
+            "変更したのはcanAttackだけ"
           ]
         }
       ]
@@ -340,16 +345,15 @@
     {
       "from": "chapter2/task1",
       "to": "chapter2/task2-starter",
-      "kind": "preparation",
-      "reviewed_changes": "Wizard追加・生成・描画・攻撃、attackNameで攻撃ログを区別、8組の攻撃可否確認UIとrenderAttackChecks。",
+      "kind": "same",
+      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。完成者はそのまま継続し、未完成者は課題1実装例と同一コードの互換URLを利用。",
       "evidence": [
         {
           "deck": "chapter2",
           "slide": 5,
           "anchors": [
-            "魔法使いと「攻撃可否」の確認欄は講師が準備する",
-            "ログのattackNameは通常「攻撃」、魔法使いは「魔法」",
-            "確認欄は Battle.canAttack(actor, target) の結果"
+            "課題1が完成した人は自分のコードをそのまま使う",
+            "課題1の実装例"
           ]
         }
       ]
@@ -427,7 +431,7 @@
       "from": "chapter3/starter",
       "to": "chapter3/task1-starter",
       "kind": "preparation",
-      "reviewed_changes": "講師による仕様変更：敵A/B、選択欄、全員CPU操作（最高HP）、生存する味方どれにも敵が攻撃でき、全味方戦闘不能で敗北・全敵戦闘不能で勝利。固定hero/enemySlime参照を除去して行動順の配列へ変更、getLivingCharacters・getLivingEnemiesを追加。Battle.canAttackに生存条件を追加しgetTargetsで生存候補抽出。検査済みの候補から攻撃するためresolveAttack・allowed・攻撃可否表を除去。playerSelection.choose/chooseCpuTarget、validateTarget、全員のターンループとエラー処理、表示・選択欄更新を追加。PlayerSelectionが選択した個体を保持しGameが画面から入力を渡す。 人数増加・選択機能追加でカード配置や勝敗メッセージの変更は不要。勝敗条件そのものはこの段階で変更する。 GameがPlayerSelectionを生成・管理し、候補からの選択を担当する部品としてBattleへ渡す。",
+      "reviewed_changes": "講師による仕様変更：敵A/B、選択欄、全員CPU操作（最高HP）、生存する味方どれにも敵が攻撃でき、全味方戦闘不能で敗北・全敵戦闘不能で勝利。固定hero/enemySlime参照を除去して行動順の配列へ変更、getLivingCharacters・getLivingEnemiesを追加。Battle.canAttackに生存条件を追加しgetTargetsで生存候補抽出。検査済みの候補から攻撃するためresolveAttack・allowed・攻撃可否表を除去。playerSelection.choose/chooseCpuTarget、validateTarget、全員のターンループとエラー処理、表示・選択欄更新を追加。PlayerSelectionが選択した個体を保持しGameが画面から入力を渡す。 人数増加・選択機能追加でカード配置や勝敗メッセージの変更は不要。勝敗条件そのものはこの段階で変更する。 GameがPlayerSelectionを生成・管理し、候補からの選択を担当する部品としてBattleへ渡す。 仲間への参照・CPU切替状態保持・チェック欄・イベントとchooseは課題1開始時に準備し、まだ操作方法に反映しない。",
       "evidence": [
         {
           "deck": "chapter3",
@@ -435,8 +439,8 @@
           "anchors": [
             "課題1に向けた仕様変更（講師が準備済み）",
             "敵をA・Bの2体に増やした",
-            "味方全員が倒れると敗北する",
-            "今はプログラムがHPの最も多い攻撃相手を決める"
+            "後の課題で使う仲間のCPU切替欄",
+            "チェック欄を切り替えても、今は動作は変わらない。"
           ]
         },
         {
@@ -451,8 +455,9 @@
           "deck": "chapter3",
           "slide": 5,
           "anchors": [
-            "playerSelection.choose(targets)",
-            "攻撃相手を決めるだけ"
+            "Gameが管理するPlayerSelectionに記憶させる",
+            "choose(targets)を呼ぶと",
+            "今の戦闘はchooseを呼ばない"
           ]
         },
         {
@@ -499,16 +504,16 @@
     {
       "from": "chapter3/task1",
       "to": "chapter3/task2-starter",
-      "kind": "preparation",
-      "reviewed_changes": "チェック欄とfriendlySlime変数を追加（characters配列と同一インスタンス）。初期値は未チェックで、操作切替はまだ未実装。 Battleに#friendlySlimeCpuEnabledとsetFriendlySlimeCpuEnabledを準備し、変更イベントからGame.changeFriendlySlimeControlを経由してチェック状態を渡す。課題解答までadvanceTurnは参照しない。",
+      "kind": "same",
+      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。完成者はそのまま継続し、未完成者は課題1実装例と同一コードの互換URLを利用。チェック欄は既に存在し、操作方法への反映はこれから。",
       "evidence": [
         {
           "deck": "chapter3",
           "slide": 10,
           "anchors": [
-            "仲間スライムをCPU操作にできるチェック欄を講師が準備する",
+            "課題1開始時からある仲間のCPU切替欄",
             "characters配列に入る仲間と同じ個体を指す",
-            "チェックだけでは操作方法は変わらない"
+            "課題1が完成した人は自分のコードをそのまま使う"
           ]
         }
       ]
@@ -556,14 +561,14 @@
     {
       "from": "chapter3/solution",
       "to": "chapter4/starter",
-      "kind": "same",
-      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。",
+      "kind": "preparation",
+      "reviewed_changes": "第3章改善例のJS/CSSをそのまま使用。HTML見出しのみ第4章へ変更。",
       "evidence": [
         {
           "deck": "chapter4",
           "slide": 1,
           "anchors": [
-            "第3章の改善例から始めよう"
+            "第3章の改善例から始めよう（画面の章見出し以外は同じコード）"
           ]
         }
       ]
@@ -572,13 +577,14 @@
       "from": "chapter4/starter",
       "to": "chapter4/task1",
       "kind": "exercise",
-      "reviewed_changes": "lockedTargetとchooseTrackingTargetを追加。Aのみ追跡関数、初回・候補外時に選び直し、Game.startBattleで記憶を消去。追加確認はGame.nextTurnのadvanceTurn直前に4行を一時挿入。HTML章名変更。",
+      "reviewed_changes": "lockedTargetとchooseTrackingTarget追加。Aのみ追跡関数、初回・候補外時に選び直し、Game.startBattleで記憶消去。検証コードの挿入は演習に要求しない。標的撃破時の確認は講師実演を利用。",
       "evidence": [
         {
           "deck": "chapter4",
           "slide": 4,
           "anchors": [
-            "敵Aだけ、最初の標的を追い続ける"
+            "敵Aだけ、最初の標的を追い続ける",
+            "確認用のコードを追加する必要はない"
           ]
         },
         {
@@ -586,7 +592,8 @@
           "slide": 5,
           "anchors": [
             "関数の外のlockedTargetに標的を保存する",
-            "Aだけにこの関数を渡し、リセット時には記憶を消す"
+            "Aだけにこの関数を渡し、リセット時には記憶を消す",
+            "講師による追加確認"
           ]
         }
       ]
@@ -594,15 +601,16 @@
     {
       "from": "chapter4/task1",
       "to": "chapter4/task2-starter",
-      "kind": "preparation",
-      "reviewed_changes": "講師がBにもchooseTrackingTargetを設定し、AとBが1件のlockedTargetを共有する意図的な初期状態。",
+      "kind": "same",
+      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。Bは通常CPUのまま、Bも追跡する設定は受講者の作業。記憶共有の失敗原因は後の解説で扱う。",
       "evidence": [
         {
           "deck": "chapter4",
           "slide": 6,
           "anchors": [
-            "配布の準備コードではBにもAと同じ追跡関数を渡す",
-            "BまでAが覚えた勇者を攻撃する"
+            "Bにも追跡する操作方法を設定する",
+            "Bはまだ通常のCPU操作",
+            "課題1が完成した人は自分のコードをそのまま使う"
           ]
         }
       ]
@@ -611,7 +619,7 @@
       "from": "chapter4/task2-starter",
       "to": "chapter4/task2",
       "kind": "exercise",
-      "reviewed_changes": "targetMemoriesにactorとlockedTargetの組を保存、検索・登録・更新。追跡関数にactorを渡し、Game.startBattleで全件消去。 個体と記憶の組は明示的なfor文で探す。",
+      "reviewed_changes": "targetMemoriesにactorとlockedTargetの組を保存、検索・登録・更新。追跡関数にactorを渡し、Game.startBattleで全件消去。 個体と記憶の組は明示的なfor文で探す。 Bにも追跡関数を渡す設定はこの演習で行う。",
       "evidence": [
         {
           "deck": "chapter4",
@@ -654,5 +662,6 @@
         }
       ]
     }
-  ]
+  ],
+  "reviewed_code_commit": "d8c87583415514ddb783fddfdecd238c4d556123"
 }

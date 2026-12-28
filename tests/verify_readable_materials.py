@@ -212,15 +212,34 @@ assert "この言葉、聞いたことありますか？<br>意味、分かり�
 assert summary[0].count('class="reveal-tile"') == 4
 assert "変更の面倒さを減らしたかったから、ですよね？" in summary[0]
 # Task 2 must preserve each successful learner's own Task 1 implementation.
-assert "課題1が完成した人は自分のコードを使い、未完成の人は講師が用意した開始コードを使う" in intro[2]
+assert "課題1が完成した人は自分のコードをそのまま使い、未完成の人は課題1の実装例を使う" in intro[2]
 for chapter, page in ((1, 7), (2, 5), (3, 10), (4, 6)):
     exercise = deck_slides(f"chapter{chapter}")[page - 1]
     assert "課題1が完成した人は自分のコード" in exercise, chapter
     assert "未完成の人はこちら" in exercise, chapter
-    if chapter in (2, 3):
-        assert f'href="../../examples/task2-preparation.html?chapter={chapter}"' in exercise
-    else:
-        assert "task2-preparation.html" not in exercise
+    assert "task2-preparation.html" not in exercise
+    assert "準備部分だけ" not in exercise and "準備部分を追加" not in exercise
+    assert "課題1の実装例" in exercise
+# Guard the presentation/implementation boundary and avoid requiring verification code.
+c1 = deck_slides("chapter1")
+c2 = deck_slides("chapter2")
+c3 = deck_slides("chapter3")
+c4 = deck_slides("chapter4")
+assert "宣言も追加" not in c1[4] and "宣言と読み取り口が用意済み" in c1[4]
+assert "敵HP16、勇者HP33" in c2[2] and "canAttack(actor, target)</code> を変更" in c2[2]
+assert "魔法使いは既に参加している" in c2[4]
+assert "後の課題で使う仲間のCPU切替欄" in c3[2]
+assert "Gameが管理するPlayerSelection" in c3[4]
+assert "課題1開始時からある仲間のCPU切替欄" in c3[9]
+for slide in (c4[3], c4[5]):
+    assert "reselection-check" not in slide and "data-check-script" not in slide
+    assert "reselection-demo.html" not in slide
+    assert "確認用のコードを追加する必要はない" in slide
+assert "BまでAが覚えた勇者を攻撃してしまう" not in c4[5]
+assert "BまでAが覚えた勇者を攻撃してしまう" in c4[6]
+for slide in (c4[4], c4[6], c4[7]):
+    assert "reselection-demo.html" in slide.split('<aside class="speaker"')[1].split('</aside>')[0]
+assert "当時、私たちにはそれが見えていなかった" not in intro[7]
 assert (ROOT / "examples/task2-preparation.html").is_file()
 assert summary[1].count('class="reveal-history-card"') == 5
 for reference in ("Simula 67", "Smalltalk-72", "パーナス", "Self", "Design Patterns"):
