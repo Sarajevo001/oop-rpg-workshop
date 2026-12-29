@@ -250,7 +250,7 @@
           "anchors": [
             "class FriendlySlime extends Character",
             "用意済みの#friendlySlimeに保持",
-            "charactersの一覧とadvanceTurn"
+            "charactersの一覧に加える。advanceTurnで仲間を戦闘に参加させる"
           ]
         }
       ]
@@ -313,7 +313,7 @@
           "slide": 2,
           "anchors": [
             "開始時は常にtrue",
-            "resolveAttackがcanAttackを呼び"
+            "resolveAttackはcanAttackの答えを使う"
           ]
         }
       ]
@@ -368,7 +368,7 @@
           "deck": "chapter2",
           "slide": 5,
           "anchors": [
-            "表の8組のとおりに攻撃を許可・禁止する",
+            "表の8組のとおりにする。自分への攻撃も不可",
             "Battle.canAttack(actor, target)",
             "true＝可、false＝不可"
           ]
@@ -455,9 +455,9 @@
           "deck": "chapter3",
           "slide": 5,
           "anchors": [
-            "Gameが管理するPlayerSelectionに記憶させる",
-            "choose(targets)を呼ぶと",
-            "今の戦闘はchooseを呼ばない"
+            "PlayerSelection.selectで記録する",
+            "PlayerSelection.choose(targets)は記憶した敵Bを返す",
+            "現在の戦闘処理はchooseを呼んでいない"
           ]
         },
         {
@@ -472,8 +472,8 @@
           "deck": "chapter3",
           "slide": 7,
           "anchors": [
-            "validateTargetで候補内か確認して攻撃する",
-            "ターン終了後に画面を更新する"
+            "validateTargetで候補内の相手か確認する。actor.attack(target)で攻撃",
+            "ターン終了後、Gameが画面を更新する"
           ]
         }
       ]
@@ -512,7 +512,7 @@
           "slide": 10,
           "anchors": [
             "課題1開始時からある仲間のCPU切替欄",
-            "characters配列に入る仲間と同じ個体を指す",
+            "characters配列にも入っている仲間スライム自身",
             "課題1が完成した人は自分のコードをそのまま使う"
           ]
         }
@@ -528,7 +528,7 @@
           "deck": "chapter3",
           "slide": 10,
           "anchors": [
-            "チェックありなら仲間スライムだけCPU操作"
+            "仲間スライムプレイヤーCPU"
           ]
         },
         {
@@ -550,9 +550,9 @@
           "deck": "chapter3",
           "slide": 12,
           "anchors": [
-            "Characterの第6引数にtargetSelectorを追加",
+            "Characterの第6引数targetSelectorに標的を選ぶ関数を渡して保存する",
             "constructor(name, hp, attackPower, sprite, team, targetSelector)",
-            "チェック変更時は仲間の関数だけを入れ替える",
+            "チェック変更時：Gameが仲間のsetTargetSelectorを呼び、関数だけを交換する",
             "actor.targetSelector(targets)"
           ]
         }
@@ -634,7 +634,7 @@
           "anchors": [
             "const targetMemories = [];",
             "actor.targetSelector(targets, actor)",
-            "リセット時には全件消す"
+            "「最初から」では配列を空にする"
           ]
         }
       ]
@@ -657,7 +657,7 @@
           "deck": "chapter4",
           "slide": 9,
           "anchors": [
-            "渡されたものが関数ならその関数を、インスタンスならchooseを呼ぶ"
+            "関数の場合はその関数を呼び、インスタンスの場合はchooseメソッドを呼ぶ"
           ]
         }
       ]
