@@ -3,37 +3,33 @@
 (() => {
   const notesCheckbox = document.getElementById('show-notes');
   const scriptCheckbox = document.getElementById('show-instructor-script');
-  const chapterLinks = document.querySelectorAll('.links a');
-  const initialSettings = readPresentationSettings();
-  notesCheckbox.checked = initialSettings.notesVisible;
-  scriptCheckbox.checked = initialSettings.scriptVisible;
 
-  // 選択中の講師用情報の初期表示設定をURL用の文字列にする。
-  function currentSettingsQuery() {
-    return presentationSettingsQuery({
+  // 保存済みの表示設定をメニューに反映する。
+  function restoreSettings() {
+    const settings = readPresentationSettings();
+    notesCheckbox.checked = settings.notesVisible;
+    scriptCheckbox.checked = settings.scriptVisible;
+  }
+
+  // メニューで選択した講師用情報の表示設定を保存する。
+  function changeSettings() {
+    savePresentationSettings({
       notesVisible: notesCheckbox.checked,
       scriptVisible: scriptCheckbox.checked
     });
   }
 
-  // 各章へのリンクに現在の初期表示設定を反映する。
-  function updateChapterLinks() {
-    const search = currentSettingsQuery();
-    for (const link of chapterLinks) {
-      // 相対パスのまま維持し、配備先のパスに依存しない。
-      link.setAttribute('href', link.getAttribute('href').split('?')[0] + '?' + search);
+  notesCheckbox.addEventListener('change', changeSettings);
+  scriptCheckbox.addEventListener('change', changeSettings);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      restoreSettings();
     }
-  }
-
-  // メニューの初期表示設定と章へのリンクを更新する。
-  function changeInitialSettings() {
-    const menuUrl = new URL(window.location.href);
-    menuUrl.search = currentSettingsQuery();
-    window.history.replaceState(null, '', menuUrl);
-    updateChapterLinks();
-  }
-
-  notesCheckbox.addEventListener('change', changeInitialSettings);
-  scriptCheckbox.addEventListener('change', changeInitialSettings);
-  updateChapterLinks();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === presentationSettingsKey || event.key === null) {
+      restoreSettings();
+    }
+  });
+  restoreSettings();
 })();

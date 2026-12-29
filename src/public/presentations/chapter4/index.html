@@ -99,7 +99,7 @@
 }
 </style><style>
 .reselection-check{flex:none;min-width:0;background:#263c60;border:1px solid #3c577e;border-radius:.65rem;padding:.7rem 1rem;font-size:clamp(.85rem,1.3vw,1.1rem);line-height:1.55}.reselection-check summary{cursor:pointer;color:#ffc66a;font-weight:750}.reselection-check p{margin:.65em 0}.reselection-check pre{max-width:100%;overflow-x:auto;white-space:pre;padding:.65rem;background:#111d35;color:#e5f2ff;font:clamp(.75rem,1.2vw,1rem)/1.5 ui-monospace,Consolas,monospace}.reselection-check pre:focus-visible,.reselection-check summary:focus-visible{outline:3px solid #ffc66a}
-</style><style>.slide.expanded-explanation .feature.code{padding:.65rem .8rem}.slide.expanded-explanation{gap:clamp(.5rem,1vw,.85rem)}</style><link rel="stylesheet" href="../reference-comparison.css"><link rel="stylesheet" href="../instructor-support.css"></head><body><main id="deck"><section class="slide"  aria-label="スライド1"><div class="kicker">RPG WORKSHOP / 第4章</div><h1>第4章：敵の頭の中まで管理するんか！</h1><div class="feature">🟦 敵スライムA　🟦 敵スライムB</div><p class="description">第3章の改善例から始めよう（画面の章見出し以外は同じコード）。各キャラクターは自分のtargetSelectorに設定された関数で攻撃相手を決める。</p><div class="detail excerpt-label">JavaScript（実コード抜粋・コメント省略）</div><div class="feature code" data-code-source="chapter4/starter">    new Slime('敵スライムA', '🟦', 'enemy', chooseCpuTarget),
+</style><style>.slide.expanded-explanation .feature.code{padding:.65rem .8rem}.slide.expanded-explanation{gap:clamp(.5rem,1vw,.85rem)}</style><link rel="stylesheet" href="../reference-comparison.css"><link rel="stylesheet" href="../instructor-support.css"><link rel="stylesheet" href="../navigation.css"></head><body><main id="deck"><section class="slide"  aria-label="スライド1"><div class="kicker">RPG WORKSHOP / 第4章</div><h1>第4章：敵の頭の中まで管理するんか！</h1><div class="feature">🟦 敵スライムA　🟦 敵スライムB</div><p class="description">第3章の改善例から始めよう（画面の章見出し以外は同じコード）。各キャラクターは自分のtargetSelectorに設定された関数で攻撃相手を決める。</p><div class="detail excerpt-label">JavaScript（実コード抜粋・コメント省略）</div><div class="feature code" data-code-source="chapter4/starter">    new Slime('敵スライムA', '🟦', 'enemy', chooseCpuTarget),
     new Slime('敵スライムB', '🟦', 'enemy', chooseCpuTarget)</div><p class="description">敵A・BにはchooseCpuTargetを渡してある。攻撃するたびに、その時点でHPが最も多い相手を選ぶ。</p><aside class="speaker" hidden>進行枠（1〜3ページ・5分）：第3章までの操作切替を維持する。敵A/BのtargetSelectorに同じ関数を設定しているが、呼ぶたびにその時点の候補を選ぶ。</aside>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">第四章です。前の章で、誰を攻撃するか決める関数をそれぞれのキャラクターに渡しました。今、敵Aも敵BもchooseCpuTargetを渡されていて、攻撃するときの候補の中でHPが一番多い相手を選びます。今回は、この敵の操作方法に、ちょっと違う性格を持たせてみたいと思います。まずは今の動きを見ましょう。</div></aside>
 </section>
@@ -180,7 +180,7 @@ function chooseTrackingTarget(targets, actor) {
     new Slime('敵スライムB', '🟦', 'enemy', new TrackingTargetSelector())</div></div><div class="improvement-compare"><div class="improvement-before"><span>改善前</span><strong>個体と記憶を配列で管理</strong></div><div class="improvement-after"><span>改善後</span><strong>各部品が自分の記憶を持つ</strong></div></div><p class="improvement-message">AはA用の部品、BはB用の部品を呼べばよい。誰の記憶か配列から探さなくて済む！</p><p class="description">newするたびに別の記憶を持つので、リセット時も部品を作り直すだけ。標的が候補に残っている間は同じ相手を返す。</p></div><div class="source-links"><a href="../../examples/chapter4/solution/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/solution/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/solution" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/solution/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/solution/demo.js">JavaScriptコードを見る ↗</a></div><aside class="speaker" hidden>第1章の改善例で同じSlimeクラスから敵と仲間を1体ずつ作ったときと同じ。Battleのコンストラクターでnew TrackingTargetSelector()を2回実行し、A用とB用を別に作る。各部品の#lockedTargetは独立し、nullから始まる。両方に同じ部品を渡せばまた記憶を共有してしまう。配列の初期化や組の検索は不要。味方は従来の関数のまま。関数は直接呼び、インスタンスはchooseを呼ぶ。形式の判定を一か所で行う。配列版と同じ戦闘になることを見せる。<a href="../../examples/chapter4/reselection-demo.html" style="color:#d5e9ff">標的の再選択を実演 ↗</a>（改善例を選択し、課題2と同じ攻撃先になることを確認）。</aside>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">ここで第一章を思い出してください。同じSlimeの定義から二体作ると、それぞれが自分のHPを持っていましたね。同じように、標的を覚えて選ぶ部品をTrackingTargetSelectorというクラスにします。この部品には#lockedTargetとchooseがあります。A用とB用にnewを一回ずつ実行して、それぞれ別の部品を渡すんです。するとAが自分の部品で勇者を覚えても、Bの部品には何も入っていません。配列から自分の記憶を探す必要はなく、リセットではBattleと一緒に新しい部品を作ればnullから始まります。同じ部品を二人に渡すと共有になるので、別々に作る点が大事です。［配列版と同じ条件で動作を比較する。］</div></aside>
 </section>
-<section class="slide" hidden aria-label="スライド9"><div class="kicker">RPG WORKSHOP / 第4章 / コードのコメント省略</div><h1>まとめ：記憶と標的を選ぶ処理をまとめる</h1><div class="feature">敵ごとに標的を覚える部品を渡す。味方はこれまでの関数を使う。</div><div class="feature code" data-code-source="chapter4/solution" tabindex="0" aria-label="実コード抜粋・コメント省略（横スクロール可能）">    let target;
+<section class="slide" hidden id="chapter-summary" aria-label="スライド9"><div class="kicker">RPG WORKSHOP / 第4章 / コードのコメント省略</div><h1>まとめ：記憶と標的を選ぶ処理をまとめる</h1><div class="feature">敵ごとに標的を覚える部品を渡す。味方はこれまでの関数を使う。</div><div class="feature code" data-code-source="chapter4/solution" tabindex="0" aria-label="実コード抜粋・コメント省略（横スクロール可能）">    let target;
     if (typeof actor.targetSelector === 'function') {
       target = actor.targetSelector(targets);
     } else {
@@ -264,7 +264,21 @@ function chooseTrackingTarget(targets, actor) {
   }
 }</code></pre></div></div><div class="source-links"><a href="../../examples/chapter4/solution/demo.html">対応するRPGを開く ↗</a><a href="https://jsfiddle.net/gh/get/library/pure/Sarajevo001/oop-rpg-workshop/tree/main/src/public/examples/chapter4/solution/" target="_blank" rel="noopener">JSFiddleで編集 ↗</a><a href="../../examples/download.html?stage=chapter4/solution" target="_blank" rel="noopener">4ファイルをダウンロード ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/solution/demo.html">HTMLコードを見る ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/task2/demo.js">変更前のJavaScript ↗</a><a href="https://github.com/Sarajevo001/oop-rpg-workshop/blob/main/src/public/examples/chapter4/solution/demo.js">変更後のJavaScript ↗</a></div>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">改善例では、配列をやめてTrackingTargetSelector自身に記憶を持たせました。一つのchooseの処理を共有しつつ、A・Bが別々のnewで得た個体には別々の#lockedTargetがあるので記憶が独立します。戦闘側の呼び方とBattleの生成部分も全文で見ておきましょう。</div></aside>
-</section></main><nav class="controls" aria-label="スライド操作"><button id="prev" type="button">← 前へ</button><span id="count" aria-live="polite">1 / 10</span><button id="next" type="button">次へ →</button><button id="notes" type="button" aria-pressed="true">講師メモ</button><button id="instructor-script" type="button" aria-pressed="false">講師台本</button><button id="full" type="button">全画面</button><a href="../../" class="home-link" style="color:#d5e9ff" aria-label="教材メニューに戻る">⌂ 教材メニュー</a></nav><script src="../presentation-settings.js"></script>
+</section></main><nav class="controls" aria-label="スライド操作">
+  <div class="navigation-actions">
+    <a id="prev-chapter" class="nav-link" href="../chapter3/#chapter-summary">前の章へ</a>
+    <button id="prev" type="button">← 前へ</button>
+    <span id="count" aria-live="polite">1 / 13</span>
+    <button id="next" type="button">次へ →</button>
+    <a id="next-chapter" class="nav-link" href="../summary/">次の章へ</a>
+    <button id="full" type="button">全画面</button>
+    <a href="../../" class="home-link nav-link" aria-label="教材メニューに戻る">⌂ 教材メニュー</a>
+  </div>
+  <div class="instructor-preferences" role="group" aria-label="講師用情報の表示">
+    <label><input id="notes" type="checkbox"> 講師メモ</label>
+    <label><input id="instructor-script" type="checkbox"> 講師台本</label>
+  </div>
+</nav><script src="../presentation-settings.js"></script>
 <script src="../deck-navigation.js"></script>
 <script>
 for (const block of document.querySelectorAll('.feature.code, .reference-code pre code')) {

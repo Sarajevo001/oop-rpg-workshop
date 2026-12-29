@@ -278,6 +278,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
       return route.abort();
     });
     await page.goto(origin + '/presentations/chapter' + chapter.number + '/index.html', { waitUntil: 'load' });
+    await page.locator('#notes').check();
     const gameLinks = page.locator('a[href^="../../examples/"][href$="/demo.html"]');
     assert.equal(await gameLinks.count(), [0, 8, 8, 10, 8][chapter.number]);
     for (const link of await gameLinks.all()) {
@@ -831,30 +832,31 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
       return route.abort();
     });
     await page.goto(origin + '/presentations/' + deck + '/index.html');
-    const notesButton = page.locator('#notes');
-    const scriptButton = page.locator('#instructor-script');
+    const notesCheckbox = page.locator('#notes');
+    const scriptCheckbox = page.locator('#instructor-script');
     const count = await page.locator('.slide').count();
-    assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
-    assert.equal(await scriptButton.getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), true);
-    await scriptButton.click();
+    assert.equal(await notesCheckbox.isChecked(), false);
+    assert.equal(await scriptCheckbox.isChecked(), false);
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), false);
     assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), false);
-    await notesButton.click();
-    assert.equal(await notesButton.getAttribute('aria-pressed'), 'false');
-    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), false);
+    await notesCheckbox.check();
+    await scriptCheckbox.check();
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
+    assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), true);
     await page.locator('#next').click();
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
+    await notesCheckbox.uncheck();
     assert.equal(await page.locator('.slide:visible .speaker').isVisible(), false);
-    await notesButton.click();
-    assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
     await page.locator('#prev').click();
-    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
-    await notesButton.click();
+    assert.equal(await page.locator('.slide:visible .speaker').isVisible(), false);
     await page.reload();
-    assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
+    assert.equal(await notesCheckbox.isChecked(), false);
+    assert.equal(await scriptCheckbox.isChecked(), true);
+    await notesCheckbox.check();
+    await page.reload();
+    assert.equal(await notesCheckbox.isChecked(), true);
+    assert.equal(await scriptCheckbox.isChecked(), true);
     assert.equal(await page.locator('.slide:visible .speaker').isVisible(), true);
-    assert.equal(await scriptButton.getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), true);
     let checkedAppendices = 0;
     let scrollableAppendices = 0;
@@ -1073,7 +1075,7 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
       }
       const speaker = current.locator('.speaker');
       if (await speaker.count() > 0) {
-        assert.equal(await notesButton.getAttribute('aria-pressed'), 'true');
+        assert.equal(await notesCheckbox.isChecked(), true);
         assert.equal(await speaker.isVisible(), true);
         await speaker.scrollIntoViewIfNeeded();
         const noteLayout = await speaker.evaluate(element => {
@@ -1096,7 +1098,7 @@ async function checkExcerptLayout(browser, origin, deck, viewport) {
       assert.equal(await page.locator('.slide:visible h1').innerText(), '歴史の一場面');
       assert.equal(await page.locator('#count').innerText(), '8 / 8');
     }
-    console.log('PASS default speaker notes and toggle, reload, navigation, note reachability', deck, viewport.width, viewport.height);
+    console.log('PASS initially hidden speaker notes, saved toggles, reload, navigation, note reachability', deck, viewport.width, viewport.height);
     const expectedAppendices = { chapter0: 0, chapter1: 3, chapter2: 3, chapter3: 4, chapter4: 3, summary: 0 };
     assert.equal(checkedAppendices, expectedAppendices[deck] * 2);
     if (viewport.width === 393 && checkedAppendices > 0) {
@@ -1122,40 +1124,48 @@ async function checkInstructorSettings(browser, origin, viewport) {
       return route.abort();
     });
     const decks = [['chapter0', 8], ['chapter1', 14], ['chapter2', 12], ['chapter3', 18], ['chapter4', 13], ['summary', 11]];
+    await page.goto(origin + '/index.html');
+    const notesCheckbox = page.locator('#show-notes');
+    const scriptCheckbox = page.locator('#show-instructor-script');
+    assert.equal(await notesCheckbox.isChecked(), false);
+    assert.equal(await scriptCheckbox.isChecked(), false);
     for (const [notesVisible, scriptVisible] of [[true, true], [true, false], [false, false], [false, true]]) {
-      await page.goto(origin + '/index.html');
-      const notesCheckbox = page.locator('#show-notes');
-      const scriptCheckbox = page.locator('#show-instructor-script');
-      assert.equal(await notesCheckbox.isChecked(), true);
-      assert.equal(await scriptCheckbox.isChecked(), true);
       await notesCheckbox.setChecked(notesVisible);
       await scriptCheckbox.setChecked(scriptVisible);
       await page.reload();
-      assert.equal(await notesCheckbox.isChecked(), notesVisible, 'menu reload notes=' + String(notesVisible) + ' script=' + String(scriptVisible));
-      assert.equal(await scriptCheckbox.isChecked(), scriptVisible, 'menu reload notes=' + String(notesVisible) + ' script=' + String(scriptVisible));
+      assert.equal(await notesCheckbox.isChecked(), notesVisible);
+      assert.equal(await scriptCheckbox.isChecked(), scriptVisible);
       for (const [deck, expectedCount] of decks) {
         await page.locator('a[href^="./presentations/' + deck + '/"]').click();
-        await page.waitForURL(origin + '/presentations/' + deck + '/?*', { waitUntil: 'load' });
+        await page.waitForURL(origin + '/presentations/' + deck + '/', { waitUntil: 'load' });
         const context = deck + ' notes=' + String(notesVisible) + ' script=' + String(scriptVisible);
-        const notesButton = page.locator('#notes');
-        const scriptButton = page.locator('#instructor-script');
-        assert.equal(await notesButton.getAttribute('aria-pressed'), String(notesVisible), context + ' notes button after load/reload');
-        assert.equal(await scriptButton.getAttribute('aria-pressed'), String(scriptVisible), context + ' script button after load/reload');
-        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible, context + ' notes initial/independent');
-        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible, context + ' script initial');
+        const deckNotes = page.locator('#notes');
+        const deckScript = page.locator('#instructor-script');
+        assert.equal(await deckNotes.isChecked(), notesVisible, context);
+        assert.equal(await deckScript.isChecked(), scriptVisible, context);
+        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible, context);
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible, context);
         assert.equal(await page.locator('.slide').count(), expectedCount);
-        // Temporary slide controls do not alter the menu defaults.
-        await scriptButton.click();
-        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false, context + ' script toggled');
-        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible, context + ' notes initial/independent');
-        await notesButton.click();
-        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible === false, context + ' notes toggled');
-        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false, context + ' script toggled');
+        await deckScript.setChecked(!scriptVisible);
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), !scriptVisible, context);
+        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), notesVisible, context);
+        await deckNotes.setChecked(!notesVisible);
+        assert.equal(await page.locator('.slide:visible .speaker').isVisible(), !notesVisible, context);
         await page.locator('#next').click();
-        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), scriptVisible === false, context + ' script toggled');
+        assert.equal(await page.locator('.slide:visible .instructor-script').isVisible(), !scriptVisible, context);
         await page.reload();
-        assert.equal(await notesButton.getAttribute('aria-pressed'), String(notesVisible), context + ' notes button after load/reload');
-        assert.equal(await scriptButton.getAttribute('aria-pressed'), String(scriptVisible), context + ' script button after load/reload');
+        assert.equal(await deckNotes.isChecked(), !notesVisible, context);
+        assert.equal(await deckScript.isChecked(), !scriptVisible, context);
+        // スライドで変更した設定が教材メニューにも保存されていることを確認する。
+        await page.locator('.home-link').click();
+        await page.waitForURL(origin + '/', { waitUntil: 'load' });
+        assert.equal(await notesCheckbox.isChecked(), !notesVisible, context);
+        assert.equal(await scriptCheckbox.isChecked(), !scriptVisible, context);
+        await notesCheckbox.setChecked(notesVisible);
+        await scriptCheckbox.setChecked(scriptVisible);
+        await page.goto(origin + '/presentations/' + deck + '/');
+        assert.equal(await deckNotes.isChecked(), notesVisible, context);
+        assert.equal(await deckScript.isChecked(), scriptVisible, context);
         if (notesVisible === true && scriptVisible === true) {
           for (let index = 1; index <= expectedCount; index++) {
             const current = page.locator('.slide:visible');
@@ -1182,12 +1192,88 @@ async function checkInstructorSettings(browser, origin, viewport) {
           }
         }
         await page.locator('.home-link').click();
-        await page.waitForURL(origin + '/?*', { waitUntil: 'load' });
+        await page.waitForURL(origin + '/', { waitUntil: 'load' });
         assert.equal(new URL(page.url()).pathname, '/');
         assert.equal(await notesCheckbox.isChecked(), notesVisible, context + ' notes menu return');
         assert.equal(await scriptCheckbox.isChecked(), scriptVisible, context + ' script menu return');
       }
     }
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
+// 全章間の遷移、キーボード操作、保存設定と操作欄の表示を確認する。
+async function checkDeckNavigation(browser, origin, viewport) {
+  const page = await browser.newPage({ viewport });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const decks = ['chapter0', 'chapter1', 'chapter2', 'chapter3', 'chapter4', 'summary'];
+  const summaries = [7, 10, 8, 13, 9];
+  try {
+    await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort());
+    for (let index = 0; index < decks.length; index++) {
+      const deck = decks[index];
+      const deckUrl = origin + '/presentations/' + deck + '/';
+      await page.goto(deckUrl);
+      assert.equal(await page.locator('.slide:visible').getAttribute('aria-label'), 'スライド1');
+      if (index === 0) {
+        assert.equal(await page.locator('#prev-chapter').isDisabled(), true);
+      } else {
+        await page.locator('#prev-chapter').click();
+        await page.waitForURL(origin + '/presentations/' + decks[index - 1] + '/#chapter-summary');
+        assert.equal(await page.locator('.slide:visible').getAttribute('aria-label'), 'スライド' + summaries[index - 1]);
+        assert.equal(await page.locator('.slide:visible').getAttribute('id'), 'chapter-summary');
+        await page.locator('#next-chapter').click();
+        await page.waitForURL(deckUrl);
+        assert.equal(await page.locator('.slide:visible').getAttribute('aria-label'), 'スライド1');
+      }
+      if (index === decks.length - 1) {
+        assert.equal(await page.locator('#next-chapter').isDisabled(), true);
+      } else {
+        await page.locator('#next-chapter').click();
+        await page.waitForURL(origin + '/presentations/' + decks[index + 1] + '/');
+        assert.equal(await page.locator('.slide:visible').getAttribute('aria-label'), 'スライド1');
+      }
+      await page.goto(deckUrl);
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('.slide:visible').getAttribute('aria-label'), 'スライド2');
+      await page.keyboard.press('ArrowLeft');
+      assert.equal(await page.locator('.slide:visible').getAttribute('aria-label'), 'スライド1');
+      const layout = await page.evaluate(() => {
+        const slide = document.querySelector('.slide:not([hidden])').getBoundingClientRect();
+        const controls = document.querySelector('.controls').getBoundingClientRect();
+        const preferences = document.querySelector('.instructor-preferences').getBoundingClientRect();
+        const navigation = document.querySelector('.navigation-actions').getBoundingClientRect();
+        return {
+          controlsClear: slide.bottom <= controls.top + 1,
+          controlsFit: controls.bottom <= innerHeight + 1 && controls.width <= innerWidth + 1,
+          preferencesBelow: navigation.bottom <= preferences.top + 1
+        };
+      });
+      assert.deepEqual(layout, { controlsClear: true, controlsFit: true, preferencesBelow: true }, deck);
+    }
+    await page.goto(origin + '/presentations/chapter3/');
+    await page.locator('#notes').check();
+    await page.locator('#instructor-script').check();
+    for (let index = 1; index < 10; index++) await page.locator('#next').click();
+    const slide = page.locator('.slide:visible');
+    await slide.evaluate(element => { element.scrollTop = 0; });
+    assert.ok(await slide.evaluate(element => element.scrollHeight > element.clientHeight));
+    await page.keyboard.press('ArrowDown');
+    assert.ok(await slide.evaluate(element => element.scrollTop > 0));
+    assert.equal(await slide.getAttribute('aria-label'), 'スライド10');
+    await page.keyboard.press('ArrowUp');
+    assert.equal(await slide.evaluate(element => element.scrollTop), 0);
+    await page.keyboard.press('Backspace');
+    await page.waitForURL(origin + '/');
+    assert.equal(await page.locator('#show-notes').isChecked(), true);
+    assert.equal(await page.locator('#show-instructor-script').isChecked(), true);
+    await page.reload();
+    assert.equal(await page.locator('#show-notes').isChecked(), true);
+    await page.goto(origin + '/presentations/chapter0/');
+    assert.equal(await page.locator('#instructor-script').isChecked(), true);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
@@ -1287,6 +1373,8 @@ async function main() {
         () => checkEntranceNavigation(browser, origin, viewport));
       await run('instructor settings and all 76 scripts ' + viewport.width + 'x' + viewport.height,
         () => checkInstructorSettings(browser, origin, viewport));
+      await run('deck navigation and keyboard ' + viewport.width + 'x' + viewport.height,
+        () => checkDeckNavigation(browser, origin, viewport));
       for (const chapter of [2, 3]) {
         await run('Task 2 preparation chapter ' + chapter + ' ' + viewport.width + 'x' + viewport.height,
           () => checkTask2Preparation(browser, origin, viewport, chapter));

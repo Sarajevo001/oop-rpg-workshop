@@ -1,18 +1,26 @@
 'use strict';
 
-// 初期表示の設定はURLで引き継ぐ。指定がない場合はメモ・台本ともに表示する。
+// 講師用情報の表示設定を保存する共通のキー。
+const presentationSettingsKey = 'rpg-workshop.presentation-settings';
+
+// 保存済みの表示設定を読み取る。未保存・読み取り不可の場合は非表示にする。
 function readPresentationSettings() {
-  const search = new URLSearchParams(window.location.search);
-  return {
-    notesVisible: search.get('notes') !== '0',
-    scriptVisible: search.get('instructorScript') !== '0'
-  };
+  try {
+    const settings = JSON.parse(window.localStorage.getItem(presentationSettingsKey));
+    return {
+      notesVisible: settings?.notesVisible === true,
+      scriptVisible: settings?.scriptVisible === true
+    };
+  } catch {
+    return { notesVisible: false, scriptVisible: false };
+  }
 }
 
-// 講師用情報の初期表示設定をURLのクエリ文字列にする。
-function presentationSettingsQuery(settings) {
-  return new URLSearchParams({
-    notes: settings.notesVisible ? '1' : '0',
-    instructorScript: settings.scriptVisible ? '1' : '0'
-  }).toString();
+// 講師用情報の表示設定を次回の表示に引き継ぐ。
+function savePresentationSettings(settings) {
+  try {
+    window.localStorage.setItem(presentationSettingsKey, JSON.stringify(settings));
+  } catch {
+    // ストレージが利用できない場合も、現在の画面では切り替えられる。
+  }
 }
