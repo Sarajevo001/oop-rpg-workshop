@@ -401,7 +401,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
             });
             assert.deepEqual(figure, { contentFits: true, visible: true, widthFits: true });
             if (chapter.number > 1) {
-              const retained = ['','', 'actor.team !== target.team', '所属（team）はfriendのまま', 'new TrackingTargetSelector()'][chapter.number];
+              const retained = ['','', 'actor.team !== target.team', '所属（team）やプレイヤー共通の標的の記録は変えない', 'new TrackingTargetSelector()'][chapter.number];
               const panelText = await panel.innerText();
               assert.ok(panelText.includes(retained));
               if (chapter.number === 2) {
