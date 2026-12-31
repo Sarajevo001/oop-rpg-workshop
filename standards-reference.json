@@ -5,22 +5,22 @@
       "id": "management",
       "repository": "Sarajevo001/xo-code-busters",
       "path": "standards/management.md",
-      "version": "1.3.0",
-      "commit": "823c82dda96d2d9478b9c663d28d6a2e6eb47646"
+      "version": "1.4.0",
+      "commit": "1b37b58da303037b50e4b4434a9c3ddf16f2d703"
     },
     {
       "id": "operations",
       "repository": "Sarajevo001/xo-code-busters",
       "path": "standards/operations.md",
-      "version": "1.6.0",
-      "commit": "d61c7791cd24c34583fa4d501e1072433f21bc3e"
+      "version": "1.7.0",
+      "commit": "1b37b58da303037b50e4b4434a9c3ddf16f2d703"
     },
     {
       "id": "common",
       "repository": "Sarajevo001/xo-code-busters",
       "path": "standards/common.md",
-      "version": "1.22.0",
-      "commit": "1c889b7e72068df6da8057321588b6092b59acf0"
+      "version": "1.23.0",
+      "commit": "1b37b58da303037b50e4b4434a9c3ddf16f2d703"
     },
     {
       "id": "javascript",
@@ -35,6 +35,20 @@
       "path": "standards/ci-testing.md",
       "version": "1.0.0",
       "commit": "2d94a7ece22fbf9106e4f8651fabfcc27f7992bd"
+    },
+    {
+      "id": "common-design",
+      "repository": "Sarajevo001/design-and-ai-collaboration",
+      "path": "standards/common-design.md",
+      "version": "1.0.1",
+      "commit": "9a88664bc53ad39e2280f6fb2b96c6b676a01b37"
+    },
+    {
+      "id": "work-collaboration",
+      "repository": "Sarajevo001/design-and-ai-collaboration",
+      "path": "standards/work-collaboration.md",
+      "version": "1.0.0",
+      "commit": "99d3a495d34886fb6623bad889a3b699609aca70"
     }
   ]
 }
