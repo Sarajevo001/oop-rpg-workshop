@@ -42,7 +42,7 @@ class Character {
       this.#hp = 0;
     }
   }
-  // 相手に攻撃力分のダメージを与え、攻撃結果を返す。
+  // 相手のreceiveDamageに攻撃力を渡し、攻撃力を含む攻撃結果を返す。
   attack(target) {
     target.receiveDamage(this.#attackPower);
     return { actor: this, target: target, damage: this.#attackPower };
@@ -123,7 +123,7 @@ class Battle {
   get attackResults() {
     return this.#attackResults.map(attackResult => Object.assign({}, attackResult));
   }
-  // 戦闘を1ターン進め、攻撃結果と戦闘の状態を更新する。
+  // 戦闘中なら1ターン進め、攻撃結果と戦闘の状態を更新する。
   advanceTurn() {
     if (this.finished === true) {
       return;
@@ -216,7 +216,7 @@ class Game {
     this.#battle = new Battle();
     showBattleStart(this.#battle);
   }
-  // 戦闘を1ターン進め、結果を画面に反映する。
+  // 戦闘中なら1ターン進め、結果を画面に反映する。
   nextTurn() {
     if (this.#battle.finished === true) {
       return;

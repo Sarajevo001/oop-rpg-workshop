@@ -280,8 +280,8 @@ for slide in (c4[3], c4[5]):
     assert "reselection-check" not in slide and "data-check-script" not in slide
     assert "reselection-demo.html" not in slide
     assert "確認用のコードを追加する必要はない" in slide
-assert "BまでAが覚えた勇者を攻撃してしまう" not in c4[5]
-assert "BまでAが覚えた勇者を攻撃してしまう" in c4[6]
+assert "Aが覚えた勇者がBの攻撃候補に残っている間" not in c4[5]
+assert "Aが覚えた勇者がBの攻撃候補に残っている間、Bも勇者を攻撃してしまう" in c4[6]
 for slide in (c4[4], c4[6], c4[7]):
     assert "reselection-demo.html" in slide.split('<aside class="speaker"')[1].split('</aside>')[0]
 assert "当時、私たちにはそれが見えていなかった" not in intro[7]
@@ -392,3 +392,13 @@ for deck, expected in zip(lecture_decks, (8, 14, 12, 18, 13, 11)):
         script_count += 1
 assert script_count == 76
 print("PASS: one independent instructor script on all 76 slides, including 14 reference/self-study pages")
+
+
+# Known CD-007 regression: a specific state update must not be presented as
+# an unconditional property of method calls. Guard the corrected explanation;
+# this is not a general automated proof of logical correctness.
+chapter0_slides = deck_slides(lecture_decks[0])
+assert '<h1>攻撃されたキャラクターがHPを更新する</h1>' in chapter0_slides[6]
+assert 'メソッドを呼んだからといって必ず状態が変わるわけではありません。' in chapter0_slides[6]
+assert '攻撃力8の勇者が、HP30の敵スライムを攻撃する例。' in chapter0_slides[6]
+print("PASS: specific chapter0 attack example and non-mutating method counterexample")

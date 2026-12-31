@@ -470,6 +470,14 @@ check('全21段階：共通クラスのHPと攻撃処理、個体の状態独立
           }
           if (a.name !== 'A' || a.attackPower !== 7) return false;
           if (a.hp !== 30 || b.hp !== 23 || !b.isAlive()) return false;
+          // Reading status is a method call but does not change any HP.
+          if (!a.isAlive() || !b.isAlive() || a.hp !== 30 || b.hp !== 23) return false;
+          // The damage in the record is attack power, not necessarily HP lost.
+          const nearlyDefeated = new Character('D', 1, 7);
+          const finalAttack = a.attack(nearlyDefeated);
+          if (finalAttack.damage !== 7 || nearlyDefeated.hp !== 0) return false;
+          const repeatedAttack = a.attack(nearlyDefeated);
+          if (repeatedAttack.damage !== 7 || nearlyDefeated.hp !== 0) return false;
           b.receiveDamage(0);
           if (b.hp !== 23 || !b.isAlive()) return false;
           const exactTarget = new Character('C', 30, 7);

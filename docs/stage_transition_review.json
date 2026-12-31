@@ -4,7 +4,7 @@
     {
       "stage": "chapter0/demo",
       "sha256": {
-        "demo.js": "aea7554f6f27afeb264aec37ba109168910f089057a4550a1fba3ca301ed5778",
+        "demo.js": "7c7b347e1edf0a5ab37bdfdb78229b29ff7c796a08edaf44b7726b75797e21db",
         "demo.html": "2e06f0a7a3ff4c9a5f87d2ac74285d341c5147afaa0a0c68d60cf9b869a27c3c",
         "demo.css": "d35bec99584a4f4f9297e778e3bf84f98cd9363bb7ed900158f62cad02da0da7",
         "demo.details": "fb9756858a17b7242a0d34afef0849190e3b63ba2ee092ff0022d7159b7b52f9"
@@ -13,7 +13,7 @@
     {
       "stage": "chapter1/starter",
       "sha256": {
-        "demo.js": "ba7e77b14df84706e53f96526cc974122c833b73ca0d6275d55c86ee00733a39",
+        "demo.js": "1349f8249d0552e524bb43a190de9b4b6d461684aba58d72fd588fda3f7bf810",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "f52c2a4eeb988e6af2a564c2686081a14cb5d4f05b93f999e532afe73a570d12"
@@ -22,7 +22,7 @@
     {
       "stage": "chapter1/task1",
       "sha256": {
-        "demo.js": "7916e5093c42e5738394ed2ef2a537b3bfe9e04477dc6c0ff6b4a27d00e01af3",
+        "demo.js": "1341c33e4be8f2ed79ae8005412a7db72b0d9ca90d2c3a1757b68b9edb221b1f",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "a73ec851dc2a8a0deabe00f4348bb3312cc084253f4df33da966d33b4c7cf13b"
@@ -31,7 +31,7 @@
     {
       "stage": "chapter1/task2",
       "sha256": {
-        "demo.js": "6fbade6b27817c7a931c0de1daea48353a3467b58c737c03a0c3a732ee047b79",
+        "demo.js": "7c3312855bf4a974e21b179340e32d84b431581aebb965c38babc19ad5deed09",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "a4fd20a449b0d53230195110f5305939de7659c014eb72d93dcbb380267051e4"
@@ -40,7 +40,7 @@
     {
       "stage": "chapter1/solution",
       "sha256": {
-        "demo.js": "38e935fbc7b4650f228279f1e84fc668af506a28546fdfc029cbc843b9be9ed9",
+        "demo.js": "4738401c8aea8497554955675c6ab65763a6817affc75b637c7994f32698e994",
         "demo.html": "6d8ff90fe1401384e269c9dca90c02a1a3177dcfa679686287f7e3ac373d8a09",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "c67b34b4f8f4812e825d91bda675d10289c92d21d1be20df7bebb945960ba926"
@@ -49,7 +49,7 @@
     {
       "stage": "chapter2/starter",
       "sha256": {
-        "demo.js": "6b65417c310dd76998d307746f638fec971688653665ca482e25e9d891dae868",
+        "demo.js": "86e6cfd76e567458649027277c99f28b85c5e2ca67d273b57fa3b3cf54636d1d",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "6fe8180e578a469ee5b0eed05a23b58d77fd25132891f4082ea28d06b31ef4e3"
@@ -58,7 +58,7 @@
     {
       "stage": "chapter2/task1",
       "sha256": {
-        "demo.js": "ae64a261a707c368450771e83bb3e501613cea250ac4e003d7ba08b6fa7316a9",
+        "demo.js": "6b027a9fd748de6c45069c9fa865fae670dcca40e6f605b52ebbbbabfcb424f4",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "490c569c0d90ba6a5ef634a96a31a60aa0c87e9d083304ca2921988ad158b422"
@@ -67,7 +67,7 @@
     {
       "stage": "chapter2/task2-starter",
       "sha256": {
-        "demo.js": "ae64a261a707c368450771e83bb3e501613cea250ac4e003d7ba08b6fa7316a9",
+        "demo.js": "6b027a9fd748de6c45069c9fa865fae670dcca40e6f605b52ebbbbabfcb424f4",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "60a1a03dc50d20a9dab34d189cf97d43d3582247c747916628a8116b63a81d6c"
@@ -76,7 +76,7 @@
     {
       "stage": "chapter2/task2",
       "sha256": {
-        "demo.js": "99e377959ecc4e594017beaf75a7550c9f29d3d3b2d36b755aa9a3e8d7a83574",
+        "demo.js": "b960453d8e51c5af609e8e524519678f7add1766ccde79eeeb0a852eddf07623",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "13361df183be0f207453e397ccdf90a670f33c4ca43bb71dfe6393882b9ca2c7"
@@ -85,7 +85,7 @@
     {
       "stage": "chapter2/solution",
       "sha256": {
-        "demo.js": "ffb3a11c12664139b0e0accbf3361cf2b4e2aa15fdc4b82add9b7cf2110e772b",
+        "demo.js": "ec48889e824ff892ff1f514273b5df0c6df1a7ed89a75a6138464683b786ed32",
         "demo.html": "d7525840f031da86220eb4be371855256483fabd0a10639036c3098bea369119",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "738114a838e92b5b043567348f1722f18f6576eddbfba34eee7da978f2c3eb98"
@@ -94,7 +94,7 @@
     {
       "stage": "chapter3/starter",
       "sha256": {
-        "demo.js": "e1b08cf8e5d0210143f53ba626d7f3b884d0e8aefc6dfc57ca5e989fe4b8a20b",
+        "demo.js": "6e0325a6f73448d61805adbba7944562e2bacf766658f771a24a43f804cdaf6b",
         "demo.html": "b66b07a5b37742a3cdfe031df4701a76ca991ec4bb4f9f1c97335ae4fae4ed08",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "b07859d5109d92d17cd275095b13ba279f55b0839c1587b04aa679d2c97aef4c"
@@ -103,7 +103,7 @@
     {
       "stage": "chapter3/task1-starter",
       "sha256": {
-        "demo.js": "13b567e545b84a059f4ae3fe7632f8a689c820da083052805318bc83c4bb1f1e",
+        "demo.js": "3955aeeff7c4ba98f8e9e2adf8ccaf218ef7662e4d23c45cdb8f5ddbc4ab7617",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "ecdd3594a69601ae7bd54335f606eb9f7fa3babdd676acd4ce99648802ea44db"
@@ -112,7 +112,7 @@
     {
       "stage": "chapter3/task1",
       "sha256": {
-        "demo.js": "4a6202acbaa22f97de14cf8cac30be464db47de0a7ccdab3882a82ff86fd3b43",
+        "demo.js": "453a1f99ce7b3c689a449283514f97b0839003a46535dd1753fbc8d573ab3033",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "41e58b2699d9c1745b7cf6ca6d01acb87c6973494212a01a719d724583988aec"
@@ -121,7 +121,7 @@
     {
       "stage": "chapter3/task2-starter",
       "sha256": {
-        "demo.js": "4a6202acbaa22f97de14cf8cac30be464db47de0a7ccdab3882a82ff86fd3b43",
+        "demo.js": "453a1f99ce7b3c689a449283514f97b0839003a46535dd1753fbc8d573ab3033",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "e73b37a3c06d00126b3aedd224dce5b2686589aeadf17ca30afa831cbc1921b7"
@@ -130,7 +130,7 @@
     {
       "stage": "chapter3/task2",
       "sha256": {
-        "demo.js": "c2f34a48069e879fff79db0563718c8b7dd7df0e5a0e71e20f041c2474a8cd3f",
+        "demo.js": "5743ed6aa23285ecd39268ea5bebd15a94db022f6cfe91d0a6d62f241f38e1d3",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "aa729e284ed264640401648d53efe034ee030bdd0392227154a3d45471612d2a"
@@ -139,7 +139,7 @@
     {
       "stage": "chapter3/solution",
       "sha256": {
-        "demo.js": "124d57b21cee95d502a6ede9c4e30e414f13d2d15594416245ab9926da5330bd",
+        "demo.js": "1d544596b69628206f757d0815c51b4b37aa997e3375b08d79dcfcfcd3a72f2a",
         "demo.html": "5906bafc6c33edb04d8e2843a6884df3ee664cf2a0abdecf88697831940ba418",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "e58b876f84b8debb553cc40012779527aef526c5f0fb2fc14d7453d07d4c15e2"
@@ -148,7 +148,7 @@
     {
       "stage": "chapter4/starter",
       "sha256": {
-        "demo.js": "124d57b21cee95d502a6ede9c4e30e414f13d2d15594416245ab9926da5330bd",
+        "demo.js": "1d544596b69628206f757d0815c51b4b37aa997e3375b08d79dcfcfcd3a72f2a",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "8ad8045393fe792c5710e74c4569ad6a9d3143d1ad2fc62139b39b25ae86c76f"
@@ -157,7 +157,7 @@
     {
       "stage": "chapter4/task1",
       "sha256": {
-        "demo.js": "f356dbf35458968c7de72142ae7f61b4ed2950c5add476724123b8cbb142bbc7",
+        "demo.js": "803005ae89b35b75863a75dcbf8f94ec2b371c51a05532b76b1035d8a3d57d0b",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "2dcc29de954d2388d52b0dd3a0486cff12c6a4f94025dff88d5f008e9f640e8f"
@@ -166,7 +166,7 @@
     {
       "stage": "chapter4/task2-starter",
       "sha256": {
-        "demo.js": "f356dbf35458968c7de72142ae7f61b4ed2950c5add476724123b8cbb142bbc7",
+        "demo.js": "803005ae89b35b75863a75dcbf8f94ec2b371c51a05532b76b1035d8a3d57d0b",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "dfbb8c4145e3b76755575c18b113c90c4f53f05e0f1cbe91f68a640b85dbccf7"
@@ -175,7 +175,7 @@
     {
       "stage": "chapter4/task2",
       "sha256": {
-        "demo.js": "661ebfd4bcc84777928b041ddc6c2c98fb9374d458c79c8962e84993f9a047b2",
+        "demo.js": "d97f2351c8003898fd5106169a9fb35c647f93953879256e1722365b9083cbab",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "d5e7d42eba40773c2c17c16f83e1bccef5ac17759d0043030854657da07d6d0f"
@@ -184,7 +184,7 @@
     {
       "stage": "chapter4/solution",
       "sha256": {
-        "demo.js": "7382a74cb696fae096f66cba76724c735e0534a7883f9a08ebe4105aa86dfbdd",
+        "demo.js": "00099ba6b8c568a78dfc9db8c0142e18b9c1486a79716265ccc10451645273a3",
         "demo.html": "262b05db87dd3d1c65d1cd61a2d0e613b3ed57f603c0878010a6bef4148dbee6",
         "demo.css": "d4387dbf9c49f0254d3d0c916914cbfe6bd50c7e4195beeddd3ce7e8ece23c06",
         "demo.details": "b24337230e8bd08024197f95d645c1873d169badbb300cb109ce76c6237401de"
@@ -196,7 +196,7 @@
       "from": "chapter0/demo",
       "to": "chapter1/starter",
       "kind": "preparation",
-      "reviewed_changes": "第0章の攻撃1回の実演から反復ターン制へ。Characterにsprite（4番目）を追加。既存のisAlive・attack・攻撃結果の形式を利用し、生成・表示・ログ・リセット・勝敗判定、HTML/CSSの戦闘画面を追加。 isAliveは第0章のソースには存在するが講義抜粋で未提示だったため、最初に使う第1章4ページで意味を説明する。 戦闘進行・勝敗・ターン番号・攻撃結果をBattleが保持する。Gameのprivateフィールド#battleに現在のBattleを保持し、startBattleで生成と初期表示、nextTurnで進行と結果表示を調整する。画面操作・表示はBattleの外に置く。 第1章から共通の画面基盤（人数に応じるカード配置、表示サイズ、操作ボタン、ログ、汎用勝敗文言）を導入する。 読取専用の共通属性とBattleの編成・攻撃結果の読取契約を維持。 後の課題用#friendlySlimeとgetterを講師が準備する。個体生成と戦闘参加はまだ行わない。",
+      "reviewed_changes": "第0章の攻撃1回の実演から反復ターン制へ。Characterにsprite（4番目）を追加。既存のisAlive・attack・攻撃結果の形式を利用し、生成・表示・ログ・リセット・勝敗判定、HTML/CSSの戦闘画面を追加。 isAliveは第0章7ページの台本で状態を変えないメソッドの例とし、第1章4ページで戦闘時の意味を説明する。 戦闘進行・勝敗・ターン番号・攻撃結果をBattleが保持する。Gameのprivateフィールド#battleに現在のBattleを保持し、startBattleで生成と初期表示、nextTurnで進行と結果表示を調整する。画面操作・表示はBattleの外に置く。 第1章から共通の画面基盤（人数に応じるカード配置、表示サイズ、操作ボタン、ログ、汎用勝敗文言）を導入する。 読取専用の共通属性とBattleの編成・攻撃結果の読取契約を維持。 後の課題用#friendlySlimeとgetterを講師が準備する。個体生成と戦闘参加はまだ行わない。",
       "evidence": [
         {
           "deck": "chapter1",
@@ -456,7 +456,7 @@
           "slide": 5,
           "anchors": [
             "PlayerSelection.selectで記録する",
-            "BattleがPlayerSelection.choose(targets)を呼ぶと、記録している標的を返す",
+            "攻撃候補があり、標的が記録されていれば、BattleはPlayerSelection.choose(targets)でその標的を取得できる",
             "現在の戦闘処理はchooseを呼んでいない"
           ]
         },
@@ -496,7 +496,7 @@
           "deck": "chapter3",
           "slide": 9,
           "anchors": [
-            "どちらも標的を1体返すので、その後の攻撃処理は変える必要がない"
+            "どちらも候補があるとき、その中から標的を1体返す。同じ約束で呼べるので、検査と攻撃の処理はそのまま使える"
           ]
         }
       ]
@@ -650,14 +650,14 @@
           "slide": 8,
           "anchors": [
             "A用とB用に別々のTrackingTargetSelectorを作る",
-            "リセット時も部品を作り直すだけ"
+            "リセット時も部品を作り直せば記憶が空になる"
           ]
         },
         {
           "deck": "chapter4",
           "slide": 9,
           "anchors": [
-            "関数の場合はその関数を呼び、インスタンスの場合はchooseメソッドを呼ぶ"
+            "保存するのは標的選択関数か、TrackingTargetSelectorのインスタンス。関数なら直接呼び、部品ならchooseメソッドを呼ぶ"
           ]
         }
       ]

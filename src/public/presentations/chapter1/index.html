@@ -132,16 +132,16 @@ class Slime extends Character {
     this.#battle.advanceTurn();
     showTurn(this.#battle);
     renderBattleStatus(this.#battle);
-  }</div><p class="description">「最初から」：Gameが新しいBattleを作り、#battleに保持する。Battleは勇者と敵スライムを生成し、Gameが開始画面を表示する。</p><p class="description">「1ターン進める」：GameがBattle.advanceTurn()を呼ぶ。Battleは攻撃・勝敗を処理し、Gameがその結果を使ってログとHPを表示する。</p><div class="feature code" data-code-source="chapter1/starter" tabindex="0" aria-label="実コード抜粋・コメント省略（横スクロール可能）">// Battleのコンストラクター（抜粋）
+  }</div><p class="description">「最初から」：Gameが新しいBattleを作り、#battleに保持する。Battleは勇者と敵スライムを生成し、Gameが開始画面を表示する。</p><p class="description">戦闘中に「1ターン進める」を押す：GameがBattle.advanceTurn()を呼ぶ。Battleは攻撃・勝敗を処理し、Gameがその結果を使ってログとHPを表示する。</p><div class="feature code" data-code-source="chapter1/starter" tabindex="0" aria-label="実コード抜粋・コメント省略（横スクロール可能）">// Battleのコンストラクター（抜粋）
     this.#hero = new Hero('勇者');
     this.#enemySlime = new Slime('敵スライム');
 // characters（表示する個体）
     return [this.#hero, this.#enemySlime];
 // advanceTurn（勇者の攻撃）
-    this.#attackResults.push(this.#hero.attack(this.#enemySlime));</div><p class="description">仲間スライムを追加する場合も、個体の生成、画面に表示する一覧（characters）、行動の順番（advanceTurn）が関係する。仲間スライムを保持する #friendlySlime と読み取り口は準備済みだが、まだ個体は生成していない。isAlive() はHPが0より大きければtrue、finished は戦闘終了ならtrue。</p><aside class="speaker">Game.startBattle → Battleの生成 → showBattleStart。Game.nextTurn → Battle.advanceTurn → showTurn → renderBattleStatusの順を追う。Character.attackがHPを減らし、Battleが結果・勝敗を管理する。#friendlySlimeは宣言と読み取り口だけ準備済み。どこに生成・一覧・攻撃を追加するか考えてもらう。</aside>
+    this.#attackResults.push(this.#hero.attack(this.#enemySlime));</div><p class="description">仲間スライムを追加する場合も、個体の生成、画面に表示する一覧（characters）、行動の順番（advanceTurn）が関係する。仲間スライムを保持する #friendlySlime と読み取り口は準備済みだが、まだ個体は生成していない。isAlive() はHPが0より大きければtrue、finished は戦闘終了ならtrue。</p><aside class="speaker">Game.startBattle → Battleの生成 → showBattleStart。Game.nextTurn → Battle.advanceTurn → showTurn → renderBattleStatusの順を追う。Character.attackは相手のreceiveDamageを呼ぶ。相手自身がHPを更新し、Battleが結果・勝敗を管理する。#friendlySlimeは宣言と読み取り口だけ準備済み。どこに生成・一覧・攻撃を追加するか考えてもらう。</aside>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">二つのボタンを押したときの処理を見ましょう。「最初から」を押すと、GameのstartBattleが新しいBattleを作り、#battleに保持します。Battleのコンストラクターで勇者と敵スライムを作り、Gameが画面を表示します。
 
-「1ターン進める」を押すと、GameのnextTurnがBattleのadvanceTurnを呼びます。Battleが勇者の攻撃、敵スライムの生存確認、敵スライムの攻撃、勝敗判定を処理してから、GameがshowTurnでログ、renderBattleStatusでHPを表示します。
+戦闘中に「1ターン進める」を押すと、GameのnextTurnがBattleのadvanceTurnを呼びます。Battleが勇者の攻撃、敵スライムの生存確認、敵スライムの攻撃、勝敗判定を処理してから、GameがshowTurnでログ、renderBattleStatusでHPを表示します。
 
 仲間スライムを追加するときは、個体を作る処理、表示する個体の一覧characters、行動順を決めるadvanceTurnに注目してください。#friendlySlimeと読み取り口はもうありますが、まだ仲間スライムの個体は作っていません。isAlive()はHPが残っていればtrue、finishedは戦闘が終わったならtrueです。</div></aside>
 </section>

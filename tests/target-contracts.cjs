@@ -53,6 +53,12 @@ for (const chapter of ['chapter3', 'chapter4']) {
     }
     assert.equal(run('chooseCpuTarget(game.battleForTest.getTargets(game.battleForTest.getLivingEnemies()[0])) === game.battleForTest.getLivingAllies()[0]'), true, file);
     assert.throws(() => run('chooseCpuTarget([])'), /攻撃できる相手/, file);
+    assert.equal(run(`(() => {
+      const low = new Character('low', 10, 1);
+      const firstMaximum = new Character('first', 30, 1);
+      const secondMaximum = new Character('second', 30, 1);
+      return chooseCpuTarget([low, firstMaximum, secondMaximum]) === firstMaximum;
+    })()`), true, file);
     const select = elements.get('friend-target');
     select.appendChild({ value: '9999' });
     select.value = '9999';
@@ -67,7 +73,7 @@ for (const chapter of ['chapter3', 'chapter4']) {
     assert.equal(run('game.battleForTest.turnNumber'), 1, file);
     run('game.startBattle()');
     assert.equal(run('game.battleForTest.turnNumber'), 0, file);
-    cases += 12;
+    cases += 13;
     console.log('PASS', file);
   }
 }

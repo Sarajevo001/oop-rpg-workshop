@@ -10,7 +10,7 @@ class Character {
   #sprite;
   // キャラクターの所属（味方か敵か）。
   #team;
-  // 攻撃対象を選ぶ操作方法。
+  // 攻撃候補を受け取り、その中から標的を返す操作方法。
   #targetSelector;
   // キャラクターの初期情報を設定する。
   constructor(name, hp, attackPower, sprite, team, targetSelector) {
@@ -64,7 +64,7 @@ class Character {
       this.#hp = 0;
     }
   }
-  // 相手に攻撃力分のダメージを与え、攻撃結果を返す。
+  // 相手のreceiveDamageに攻撃力を渡し、攻撃力を含む攻撃結果を返す。
   attack(target) {
     target.receiveDamage(this.#attackPower);
     return { actor: this, target: target, damage: this.#attackPower };
@@ -97,9 +97,9 @@ class Slime extends Character {
 }
 
 // 標的の選択
-// プレイヤーが選んだ攻撃対象を管理する。
+// プレイヤー操作で共有する標的を管理する。
 class PlayerSelection {
-  // プレイヤーが選んだ攻撃対象。
+  // プレイヤー操作で現在共有している標的。
   #target = null;
   // プレイヤーが選んだ攻撃対象を記録する。
   select(target) {
@@ -113,7 +113,7 @@ class PlayerSelection {
       this.#target = targets[0];
     }
   }
-  // 選択した標的を返す。倒されていれば選び直す。
+  // 候補がある前提で記録済みの標的を返す。倒されていれば選び直す。
   choose(targets) {
     if (this.#target === null) {
       throw new Error('攻撃対象が選択されていません');
@@ -131,7 +131,7 @@ class PlayerSelection {
     return this.#target;
   }
 }
-// 候補からHPが最も高い相手を選ぶ。同じHPなら先に並ぶ相手を選ぶ。
+// 候補からHPが最大の相手を選ぶ。最大HPの候補が複数なら、その中で先に並ぶ相手を選ぶ。候補が空ならエラー。
 function chooseCpuTarget(targets) {
   if (targets.length === 0) {
     throw new Error('攻撃できる相手がいません');
@@ -214,7 +214,7 @@ class Battle {
   getLivingAllies() {
     return this.getLivingCharacters('friend');
   }
-  // 攻撃者が指定の相手を攻撃できるか判定する。
+  // この段階の攻撃ルールに基づき、攻撃者と対象の組を判定する。
   canAttack(actor, target) {
     return actor.isAlive() === true && target.isAlive() === true && actor.team !== target.team;
   }
@@ -242,7 +242,7 @@ class Battle {
   get attackResults() {
     return this.#attackResults.map(attackResult => Object.assign({}, attackResult));
   }
-  // 戦闘を1ターン進め、攻撃結果と戦闘の状態を更新する。
+  // 戦闘中なら1ターン進め、攻撃結果と戦闘の状態を更新する。
   advanceTurn() {
     if (this.finished === true) {
       return;
@@ -381,7 +381,7 @@ class Game {
     this.#playerSelection.refresh(this.#battle.getLivingEnemies());
     showBattleStart(this.#battle, this.#playerSelection.target, this.#battle.friendlySlime.targetSelector === chooseCpuTarget);
   }
-  // 戦闘を1ターン進め、結果を画面に反映する。
+  // 戦闘中なら1ターン進め、結果を画面に反映する。
   nextTurn() {
     if (this.#battle.finished === true) {
       return;
