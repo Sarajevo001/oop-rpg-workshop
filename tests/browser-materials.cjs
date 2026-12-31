@@ -380,7 +380,7 @@ async function chapterStickers(browser, origin, viewport, chapter) {
             assert.equal(await panel.getAttribute('data-chapter'), String(chapter.number));
             const expected = [
               ['2か所', '1か所', '名前と色は作るときに指定し、攻撃力は同じSlimeクラスに書く。これなら攻撃力を5から7に変える箇所は1か所！'],
-              ['種類を個別に判定', '所属だけで判定', '各キャラクターに所属（team）を持たせる。敵と味方の2勢力なら、種類が増えても所属が異なるかを調べるだけ！'],
+              ['種類・個体を判定', '所属だけで判定', '各キャラクターに所属（team）を持たせる。敵と味方の2勢力なら、種類が増えても所属が異なるかを調べるだけ！'],
               ['戦闘中に条件分岐', '操作関数を差し替え', '戦闘処理は各キャラクターのtargetSelectorを呼ぶだけ。操作方法が変わっても、戦闘処理を直さなくていい！'],
               ['個体と記憶を配列で管理', '各部品が自分の記憶を持つ', 'AはA用の部品、BはB用の部品を呼べばよい。誰の記憶か配列から探さなくて済む！']
             ][chapter.number - 1];

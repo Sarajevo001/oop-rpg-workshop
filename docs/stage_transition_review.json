@@ -224,7 +224,7 @@
             "this.#battle.advanceTurn();",
             "showTurn(this.#battle);",
             "renderBattleStatus(this.#battle);",
-            "仲間を保持する #friendlySlime と読み取り口は準備済み"
+            "仲間スライムを保持する #friendlySlime と読み取り口は準備済み"
           ]
         }
       ]
@@ -239,7 +239,7 @@
           "deck": "chapter1",
           "slide": 5,
           "anchors": [
-            "仲間は緑色、HP30、攻撃力5",
+            "仲間スライムは緑色、HP30、攻撃力5",
             "HTML/CSSは変更不要",
             "宣言と読み取り口が用意済み"
           ]
@@ -250,7 +250,7 @@
           "anchors": [
             "class FriendlySlime extends Character",
             "用意済みの#friendlySlimeに保持",
-            "charactersの一覧に加える。advanceTurnで仲間を戦闘に参加させる"
+            "charactersの一覧に加え、画面の表示対象にする。advanceTurnで仲間スライムの行動順と攻撃を追加する"
           ]
         }
       ]
@@ -329,7 +329,7 @@
           "slide": 3,
           "anchors": [
             "canAttack(actor, target) を変更",
-            "敵HP16、勇者HP33",
+            "敵スライムHP16、勇者HP33",
             "resolveAttack・advanceTurn・showAttack・HP計算・画面は準備済み"
           ]
         },
@@ -368,7 +368,7 @@
           "deck": "chapter2",
           "slide": 5,
           "anchors": [
-            "表の8組のとおりにする。自分への攻撃も不可",
+            "表の8組のとおりにする。スライムが自分を攻撃する場合も不可",
             "Battle.canAttack(actor, target)",
             "true＝可、false＝不可"
           ]
@@ -394,7 +394,7 @@
           "anchors": [
             "Characterの第5引数に所属（team）を追加",
             "Slimeは名前・絵文字・所属を受け取る",
-            "8組の攻撃可否と戦闘の動作はそのまま",
+            "確認欄の8組の攻撃可否と通常の戦闘結果は変わらない",
             "actor.team !== target.team"
           ]
         }
@@ -438,8 +438,8 @@
           "slide": 3,
           "anchors": [
             "課題1に向けた仕様変更（講師が準備済み）",
-            "敵をA・Bの2体に増やした",
-            "後の課題で使う仲間のCPU切替欄",
+            "敵を敵スライムA・敵スライムBの2体に増やした",
+            "後の課題で使う仲間スライムのCPU切替欄",
             "チェック欄を切り替えても、今は動作は変わらない。"
           ]
         },
@@ -456,7 +456,7 @@
           "slide": 5,
           "anchors": [
             "PlayerSelection.selectで記録する",
-            "PlayerSelection.choose(targets)は記憶した敵Bを返す",
+            "BattleがPlayerSelection.choose(targets)を呼ぶと、記録している標的を返す",
             "現在の戦闘処理はchooseを呼んでいない"
           ]
         },
@@ -511,7 +511,7 @@
           "deck": "chapter3",
           "slide": 10,
           "anchors": [
-            "課題1開始時からある仲間のCPU切替欄",
+            "課題1開始時からある仲間スライムのCPU切替欄",
             "characters配列にも入っている仲間スライム自身",
             "課題1が完成した人は自分のコードをそのまま使う"
           ]
@@ -552,7 +552,7 @@
           "anchors": [
             "Characterの第6引数targetSelectorに標的を選ぶ関数を渡して保存する",
             "constructor(name, hp, attackPower, sprite, team, targetSelector)",
-            "チェック変更時：Gameが仲間のsetTargetSelectorを呼び、関数だけを交換する",
+            "チェック変更時：Gameが仲間スライムのsetTargetSelectorを呼び、標的を選ぶ関数だけを交換する",
             "actor.targetSelector(targets)"
           ]
         }

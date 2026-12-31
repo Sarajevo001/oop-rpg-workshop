@@ -113,7 +113,7 @@ HPは残りの体力。攻撃を受けると減り、0になると戦闘不能�
     return this.#hp;
   }
 // name・attackPowerのgetterと以下のメソッドは省略
-}</div><p class="description">勇者もスライムも名前・HP・攻撃力を持つ。共通する情報や処理をCharacterクラスにまとめよう。constructorはキャラクターを作るときに実行される。名前・HP・攻撃力はCharacterの中で管理する。<code>#hp</code> は外から直接変更できず、<code>hp</code> で読み取る。</p><aside class="speaker" hidden>進行枠（5〜7ページ・8分）：クラスはデータと処理の定義、そこから作った一体一体がオブジェクト（インスタンス）。Characterのコードだけで勇者が出現するわけではない。constructorで一体分の初期値を設定する。#hpは各キャラクターが別々に持つHP。get hp()は外から読み取るときの処理。名前と攻撃力も同様に読む処理だけを用意する。HPの更新は後のreceiveDamageが担当する。次ページでextends、super、newをつなげる。</aside>
+}</div><p class="description">勇者もスライムも名前・HP・攻撃力を持つ。共通する情報や処理をCharacterクラスにまとめよう。クラスは定義であり、そこから作る一体一体が個体（インスタンス）。constructorはキャラクターを作るときに実行される。名前・HP・攻撃力はCharacterの中で管理する。<code>#hp</code> は外から直接変更できず、<code>hp</code> で読み取る。</p><aside class="speaker" hidden>進行枠（5〜7ページ・8分）：クラスはデータと処理の定義、そこから作った一体一体がオブジェクト（インスタンス）。Characterのコードだけで勇者が出現するわけではない。constructorで一体分の初期値を設定する。#hpは各キャラクターが別々に持つHP。get hp()は外から読み取るときの処理。名前と攻撃力も同様に読む処理だけを用意する。HPの更新は後のreceiveDamageが担当する。次ページでextends、super、newをつなげる。</aside>
 <aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">勇者とスライムには、名前、HP、攻撃力があります。攻撃する、ダメージを受けるという処理も共通しています。そこで、この共通部分をCharacterというクラスにまとめます。クラスは、データと処理の定義です。まだ勇者そのものができたわけではありません。constructorは一体作るときに呼ばれ、渡された初期値をthis、つまり今作っている個体に設定します。#hpはCharacterの中でだけ直接扱い、外からはget hp()を介して読み取ります。名前と攻撃力も同様に読み取り用の処理だけを用意します。HPを変更するのはダメージを受ける処理です。</div></aside>
 </section>
 <section class="slide expanded-explanation" hidden aria-label="スライド6"><div class="kicker">RPG WORKSHOP / 導入・第0章 / コードのコメント省略</div><h1>継承して、実体を作る</h1><div class="feature code" data-code-source="chapter0/demo" tabindex="0" aria-label="実コード抜粋・コメント省略（横スクロール可能）">class Slime extends Character {
@@ -128,8 +128,8 @@ class Hero extends Character {
 }
 // 生成時（抜粋）
 const hero = new Hero('勇者');
-const enemySlime = new Slime('敵スライム');</div><p class="description"><code>extends</code> はCharacterの機能を引き継ぐ（継承する）指定。<code>super</code> でHPなどを親クラスに渡す。<code>new Slime(...)</code> でHP30・攻撃力5のスライムが1体できる。</p><p class="description">勇者もHP40・攻撃力8で作れる。同じクラスから何体作っても、それぞれ自分のHPを持つ。</p><aside class="speaker" hidden>SlimeとHeroはCharacterを継承したクラス。HPや攻撃力などの初期値が違うが、攻撃処理は共通。new Slimeを2回実行すると別々のスライムができ、一方がダメージを受けても、もう一方のHPは減らない。第0章の実際のデモは勇者とスライム各1体。</aside>
-<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">勇者とスライムはどちらもCharacterですが、最初のHPや攻撃力が違います。そこでSlimeとHeroにextends Characterと書いて、共通の機能を引き継ぎます。これを継承といいます。superには親のコンストラクターに渡す値を書きます。ここではスライムならHP30、攻撃力5、勇者なら40と8です。new Slimeと書いて初めて、一体のスライムが作られます。同じクラスから二体作ったとしても、そのHPは別々です。一体が攻撃されても、もう一体のHPは減りません。</div></aside>
+const enemySlime = new Slime('敵スライム');</div><p class="description">HeroとSlimeはCharacterを継承したクラス。<code>extends</code> は共通の機能を引き継ぐ指定。<code>super</code> でHPなどを親クラスに渡す。<code>new Slime(...)</code> でHP30・攻撃力5のスライムが1体できる。</p><p class="description"><code>new Hero(...)</code> でHP40・攻撃力8の勇者が1体できる。同じクラスから何体作っても、それぞれ自分のHPを持つ。</p><aside class="speaker" hidden>SlimeとHeroはCharacterを継承したクラス。HPや攻撃力などの初期値が違うが、攻撃処理は共通。new Slimeを2回実行すると別々のスライムができ、一方がダメージを受けても、もう一方のHPは減らない。第0章の実際のデモは勇者とスライム各1体。</aside>
+<aside class="instructor-script" hidden aria-label="講師台本"><strong>講師台本</strong><div class="script-text">勇者を作るクラスがHero、スライムを作るクラスがSlimeです。どちらもextends Characterと書いて、Characterの共通の機能を引き継ぎます。これを継承といいます。superには親のコンストラクターに渡す値を書きます。ここではスライムならHP30、攻撃力5、勇者なら40と8です。new Slimeでスライムを一体、new Heroで勇者を一体作ります。同じクラスから二体作ったとしても、そのHPは別々です。一体が攻撃されても、もう一体のHPは減りません。</div></aside>
 </section>
 <section class="slide" hidden id="chapter-summary" aria-label="スライド7"><div class="kicker">RPG WORKSHOP / 導入・第0章 / コードのコメント省略</div><h1>メソッドを呼ぶと、状態が変わる</h1><div class="feature code" data-code-source="chapter0/demo">  receiveDamage(damage) {
     this.#hp = this.#hp - damage;

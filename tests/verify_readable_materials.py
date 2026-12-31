@@ -238,11 +238,44 @@ c2 = deck_slides("chapter2")
 c3 = deck_slides("chapter3")
 c4 = deck_slides("chapter4")
 assert "宣言も追加" not in c1[4] and "宣言と読み取り口が用意済み" in c1[4]
-assert "敵HP16、勇者HP33" in c2[2] and "canAttack(actor, target)</code> を変更" in c2[2]
+assert "敵スライムHP16、勇者HP33" in c2[2] and "canAttack(actor, target)</code> を変更" in c2[2]
 assert "魔法使いは既に参加している" in c2[4]
-assert "後の課題で使う仲間のCPU切替欄" in c3[2]
+assert "後の課題で使う仲間スライムのCPU切替欄" in c3[2]
 assert "Gameが管理するPlayerSelection" in c3[4]
-assert "課題1開始時からある仲間のCPU切替欄" in c3[9]
+assert "課題1開始時からある仲間スライムのCPU切替欄" in c3[9]
+# Guard the concrete communication defects established in the 2026-12-31
+# review. These checks detect regressions of particular explanations, not
+# comprehension or universal compliance with natural-language requirements.
+assert "画面で選んだ敵を勇者・仲間・魔法使いが攻撃する" not in "".join(c3)
+assert "味方はプレイヤーが画面で選んだ敵を攻撃する" in c3[7]
+assert "敵はこれまでどおりCPUが攻撃相手を選ぶ" in c3[7]
+assert "勇者・仲間スライム・魔法使いの全員が敵スライムBを攻撃する" in c3[7]
+assert "スライムが自分を攻撃する場合も不可。勇者・魔法使いの攻撃ルールは従来どおり" in c2[4]
+assert "種類・個体を判定" in c2[6]
+assert "勇者・魔法使いにも同じ所属ルールを適用する" in c2[6]
+assert "確認欄の8組の攻撃可否と通常の戦闘結果は変わらない" in c2[6]
+assert "最大HPが同じ候補が複数いる場合は、その中で先に並んでいる相手を選ぶ" in c3[5]
+for anchor in ("共通の準備", "試行1：チェックなし", "試行2：手順1・2を繰り返す", "それぞれの2ターン目の攻撃ログ"):
+    assert anchor in c3[9], anchor
+assert "2ページ目の表と比較する" in c4[3]
+assert "前のページと比較する" not in c4[3]
+assert "引数を1つだけ宣言した関数に2つ渡すこともできる" in c4[6]
+assert "追加の引数を使わない" in c4[6]
+assert "追加引数を渡しても、それを使用しなければ処理は変わりません" in c4[11]
+for slide, target in ((c3[2], "B"), (c3[4], "B"), (c3[7], "B"), (c3[9], "A"),
+                      (c4[1], "B"), (c4[3], "B"), (c4[5], "A")):
+    assert f"「プレイヤーが狙う敵」で「敵スライム{target}」を選" in slide
+assert "HeroとSlimeはCharacterを継承したクラス" in intro[5]
+assert "new Hero(...)" in intro[5]
+assert "四つの場所を変更しました" in c1[5]
+assert "charactersの一覧に加え、画面の表示対象にする" in c1[5]
+assert "advanceTurnで仲間スライムの行動順と攻撃を追加する" in c1[5]
+assert "Gameはrefreshで残った敵に合わせて選択を見直し、画面に反映する" in c3[4]
+assert "所属（team）やプレイヤー共通の標的の記録は変えない" in c3[11]
+for slide in (c4[3], c4[5]):
+    assert "従来のCPUと同じくHPが最大の候補" in slide
+    assert "同じ最大HPなら、その中で先に並ぶ相手を選ぶ" in slide
+print("PASS: concrete communication regression guards for the 13 approved review findings")
 for slide in (c4[3], c4[5]):
     assert "reselection-check" not in slide and "data-check-script" not in slide
     assert "reselection-demo.html" not in slide
