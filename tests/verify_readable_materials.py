@@ -259,6 +259,28 @@ for anchor in ("共通の準備", "試行1：チェックなし", "試行2：手
     assert anchor in c3[9], anchor
 assert "2ページ目の表と比較する" in c4[3]
 assert "前のページと比較する" not in c4[3]
+# Task 1 explains the two enemies' different behaviors before the exercise.
+assert "敵スライムA（今回の変更）" in c4[2] and "敵スライムB（変更なし）" in c4[2]
+assert "一度選んだ相手が攻撃できる候補に残っている間は、その相手を攻撃し続ける" in c4[2]
+assert "攻撃するたびに、その時点でHPが最も多い相手を選ぶ" in c4[2]
+assert "敵スライムAだけ、最初の標的を追い続ける" in c4[3]
+assert "敵スライムBは変更しない" in c4[3]
+# Abbreviations must not replace the character's name in teaching prose.
+# The historical diagram uses A/B as unrelated generic component labels.
+for index, slide in enumerate(c4):
+    if index == 9:
+        continue
+    prose = re.sub(r'<(?:style|svg|pre)\b.*?</(?:style|svg|pre)>', '', slide, flags=re.S)
+    prose = re.sub(r'<div class="feature code"[^>]*>.*?</div>', '', prose, flags=re.S)
+    prose = re.sub(r'<[^>]*>', ' ', prose)
+    assert not re.search(r'(?<!スライム)(?<![A-Za-z0-9_])(?:敵)?[AB](?![A-Za-z0-9_])', prose), index + 1
+
+# The selected enemy deliberately permits the other enemy's actions to be observed.
+assert "敵スライムAが3ターン目まで生き残り" in c4[1]
+assert "敵スライムAを3ターン目まで生き残らせる" in c4[3]
+assert "敵スライムBを2ターン目まで生き残らせる" in c4[5]
+assert "それぞれが覚えた相手が攻撃できる候補に残っている間は、その相手を攻撃し続ける" in c4[5]
+
 assert "引数を1つだけ宣言した関数に2つ渡すこともできる" in c4[6]
 assert "追加の引数を使わない" in c4[6]
 assert "追加引数を渡しても、それを使用しなければ処理は変わりません" in c4[11]
@@ -280,8 +302,8 @@ for slide in (c4[3], c4[5]):
     assert "reselection-check" not in slide and "data-check-script" not in slide
     assert "reselection-demo.html" not in slide
     assert "確認用のコードを追加する必要はない" in slide
-assert "Aが覚えた勇者がBの攻撃候補に残っている間" not in c4[5]
-assert "Aが覚えた勇者がBの攻撃候補に残っている間、Bも勇者を攻撃してしまう" in c4[6]
+assert "敵スライムAが覚えた勇者が敵スライムBの攻撃候補に残っている間" not in c4[5]
+assert "敵スライムAが覚えた勇者が敵スライムBの攻撃候補に残っている間、敵スライムBも勇者を攻撃してしまう" in c4[6]
 for slide in (c4[4], c4[6], c4[7]):
     assert "reselection-demo.html" in slide.split('<aside class="speaker"')[1].split('</aside>')[0]
 assert "当時、私たちにはそれが見えていなかった" not in intro[7]
