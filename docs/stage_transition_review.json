@@ -602,7 +602,7 @@
       "from": "chapter4/task1",
       "to": "chapter4/task2-starter",
       "kind": "same",
-      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。Bは通常CPUのまま、Bも追跡する設定は受講者の作業。記憶共有の失敗原因は後の解説で扱う。",
+      "reviewed_changes": "JS/HTML/CSS完全一致。段階メタデータのみ変更。敵スライムBは通常CPUのままなので、敵スライムA用の追跡関数をまず試す。記憶共有が現れたり改修に迷ったりした段階で、講師が攻撃者と標的の組を配列に保持する方法を明示的に提示する。別解を否定せず、改善例は後で示す。",
       "evidence": [
         {
           "deck": "chapter4",
@@ -610,7 +610,8 @@
           "anchors": [
             "敵スライムBにも追跡する操作方法を設定する",
             "敵スライムBはまだ通常のCPU操作",
-            "課題1が完成した人は自分のコードをそのまま使う"
+            "課題1が完成した人は自分のコードをそのまま使う",
+            "まず敵スライムBにも同じ関数を渡して動かしてみよう"
           ]
         }
       ]
@@ -619,7 +620,7 @@
       "from": "chapter4/task2-starter",
       "to": "chapter4/task2",
       "kind": "exercise",
-      "reviewed_changes": "targetMemoriesにactorとlockedTargetの組を保存、検索・登録・更新。追跡関数にactorを渡し、Game.startBattleで全件消去。 個体と記憶の組は明示的なfor文で探す。 Bにも追跡関数を渡す設定はこの演習で行う。",
+      "reviewed_changes": "targetMemoriesにactorとlockedTargetの組を保存、検索・登録・更新。追跡関数にactorを渡し、Game.startBattleで全件消去。個体と記憶の組は明示的なfor文で探す。敵スライムBにも追跡関数を渡す設定はこの演習で行う。課題1との比較表で記憶の管理に増えた処理を明示する。",
       "evidence": [
         {
           "deck": "chapter4",
@@ -634,7 +635,10 @@
           "anchors": [
             "const targetMemories = [];",
             "actor.targetSelector(targets, actor)",
-            "「最初から」では配列を空にする"
+            "「最初から」では配列を空にする",
+            "「どの敵が、誰を覚えているか」の組を配列に保存する。",
+            "配列から自分の組を探す。なければ追加する。",
+            "標的を覚えたいだけなのに、なんで他のキャラクターの記憶まで管理せなあかんねん！"
           ]
         }
       ]

@@ -304,6 +304,21 @@ for slide in (c4[3], c4[5]):
     assert "確認用のコードを追加する必要はない" in slide
 assert "敵スライムAが覚えた勇者が敵スライムBの攻撃候補に残っている間" not in c4[5]
 assert "敵スライムAが覚えた勇者が敵スライムBの攻撃候補に残っている間、敵スライムBも勇者を攻撃してしまう" in c4[6]
+# The exercise first invites a natural trial; only then does the instructor
+# offer the explicit array hint. Do not expose the failure or the final
+# class-based improvement on the learner-facing exercise slide.
+task2_visible = re.sub(r"<aside\b.*?</aside>", "", c4[5], flags=re.S)
+assert "まず敵スライムBにも同じ関数を渡して動かしてみよう" in task2_visible
+assert "配列を使ってみましょう" not in task2_visible
+assert "TrackingTargetSelector" not in task2_visible
+task2_script = re.search(r'<aside class="instructor-script"[^>]*>.*?</aside>', c4[5], re.S).group()
+assert task2_script.index("実際に変更して動作を確認してもらう") < task2_script.index("配列を使ってみましょう")
+assert "どの敵が、誰を覚えているか" in task2_script
+assert "既に記憶を独立させている受講者は、要求を満たせば正解" in task2_script
+# Make the additional management work explicit and retain the real source.
+for anchor in ("「どの敵が、誰を覚えているか」の組を配列に保存する。", '課題1の実装例</th><th scope="col">課題2の配列版', "配列から自分の組を探す。なければ追加する。", "見つけた組の標的を書き換える", "配列を空にする", "標的を覚えたいだけなのに"):
+    assert anchor in c4[6], anchor
+assert "配列が悪いという話ではありません" in c4[6]
 for slide in (c4[4], c4[6], c4[7]):
     assert "reselection-demo.html" in slide.split('<aside class="speaker"')[1].split('</aside>')[0]
 assert "当時、私たちにはそれが見えていなかった" not in intro[7]
