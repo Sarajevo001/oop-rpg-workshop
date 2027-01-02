@@ -40,15 +40,15 @@
       "id": "common-design",
       "repository": "Sarajevo001/design-and-ai-collaboration",
       "path": "standards/common-design.md",
-      "version": "1.1.0",
-      "commit": "9deb7081ce9511ef20243e85c6b20541c249ff06"
+      "version": "1.2.0",
+      "commit": "5b49b729af536ab1e4e019b131cf3a565dc58c87"
     },
     {
       "id": "work-collaboration",
       "repository": "Sarajevo001/design-and-ai-collaboration",
       "path": "standards/work-collaboration.md",
-      "version": "1.0.0",
-      "commit": "99d3a495d34886fb6623bad889a3b699609aca70"
+      "version": "1.2.0",
+      "commit": "ae185e06eae2293a356b6b10f27750961442de01"
     }
   ]
 }
