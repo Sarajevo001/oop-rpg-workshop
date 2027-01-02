@@ -1,7 +1,7 @@
 # 第1章「仲間スライム、誕生！」
 
 - starter：勇者と敵スライム。敵の色はクラス内で固定、攻撃5。仲間の保持先とgetterまで準備。開始ログは全段階共通。
-- task1：同じCharacterを継承する緑の仲間用FriendlySlimeを追加。戦闘処理は共通。
+- task1：同じCharacterを継承する緑の仲間用FriendlySlimeを追加。Characterの攻撃処理を継承して使い、Battleに仲間の行動を追加する。
 - task2：敵と仲間の能力定義の攻撃力を5→7に変更（2箇所）。
 - solution：共通Slimeを色の引数で区別、攻撃力1箇所。teamは未導入。
 

@@ -142,7 +142,7 @@ class Battle {
   get attackResults() {
     return this.#attackResults.map(attackResult => Object.assign({}, attackResult));
   }
-  // この段階の攻撃ルールに基づき、攻撃者と対象の組を判定する。
+  // この段階の攻撃ルールに基づき、攻撃者が指定された相手を攻撃できるか判定する。
   canAttack(actor, target) {
     if (actor.team !== target.team) {
       return true;

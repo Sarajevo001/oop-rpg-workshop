@@ -102,7 +102,7 @@ class PlayerSelection {
       this.#target = targets[0];
     }
   }
-  // 候補がある前提で記録済みの標的を返す。倒されていれば選び直す。
+  // 攻撃候補があり、選んだ敵が正しく記録されている前提で標的を返す。倒されていれば選び直す。
   // 課題1で使用する。選択処理の本体は変更不要。
   choose(targets) {
     if (this.#target === null) {
@@ -121,7 +121,7 @@ class PlayerSelection {
     return this.#target;
   }
 }
-// 候補からHPが最大の相手を選ぶ。最大HPの候補が複数なら、その中で先に並ぶ相手を選ぶ。候補が空ならエラー。
+// 候補からその時点でHPが最も多い相手を選ぶ。同値なら、その中で先に並ぶ相手を選ぶ。候補が空ならエラー。
 function chooseCpuTarget(targets) {
   if (targets.length === 0) {
     throw new Error('攻撃できる相手がいません');
@@ -189,7 +189,7 @@ class Battle {
   getLivingAllies() {
     return this.getLivingCharacters('friend');
   }
-  // この段階の攻撃ルールに基づき、攻撃者と対象の組を判定する。
+  // この段階の攻撃ルールに基づき、攻撃者が指定された相手を攻撃できるか判定する。
   canAttack(actor, target) {
     return actor.isAlive() === true && target.isAlive() === true && actor.team !== target.team;
   }

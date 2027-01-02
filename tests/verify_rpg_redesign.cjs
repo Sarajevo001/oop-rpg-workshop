@@ -224,6 +224,21 @@ check('第4章：配列版とインスタンス版は同一入力で各ターン
     }
   }
 });
+// The teaching table describes the contents of the array, not only the combat log.
+check('第4章7ページ：配列の記録と攻撃する敵・標的の対応', () => {
+  const g = game(arrayMemory);
+  g.select(A);
+  g.auto(false);
+  assert.equal(g.run('targetMemories.length'), 0);
+  g.next();
+  assert.equal(g.run('JSON.stringify(targetMemories.map(memory => [memory.actor.name, memory.lockedTarget.name]))'),
+    JSON.stringify([['敵スライムA', '勇者'], ['敵スライムB', '魔法使い']]));
+  g.next();
+  assert.equal(g.run('JSON.stringify(targetMemories.map(memory => [memory.actor.name, memory.lockedTarget.name]))'),
+    JSON.stringify([['敵スライムA', '勇者'], ['敵スライムB', '魔法使い']]));
+  g.run('game.startBattle()');
+  assert.equal(g.run('targetMemories.length'), 0);
+});
 check('第4章：追跡対象が倒れたらその個体だけ選び直し、リセットで記憶を初期化', () => {
   const g = game(complete);
   g.next();

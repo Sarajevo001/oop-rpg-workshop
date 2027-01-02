@@ -254,7 +254,7 @@ assert "スライムが自分を攻撃する場合も不可。勇者・魔法使
 assert "種類・個体を判定" in c2[6]
 assert "勇者・魔法使いにも同じ所属ルールを適用する" in c2[6]
 assert "確認欄の8組の攻撃可否と通常の戦闘結果は変わらない" in c2[6]
-assert "最大HPが同じ候補が複数いる場合は、その中で先に並んでいる相手を選ぶ" in c3[5]
+assert "HPが最も多い相手が複数いる場合は、その中で先に並んでいる相手を選ぶ" in c3[5]
 for anchor in ("共通の準備", "試行1：チェックなし", "試行2：手順1・2を繰り返す", "それぞれの2ターン目の攻撃ログ"):
     assert anchor in c3[9], anchor
 assert "2ページ目の表と比較する" in c4[3]
@@ -263,7 +263,7 @@ assert "前のページと比較する" not in c4[3]
 assert "敵スライムA（今回の変更）" in c4[2] and "敵スライムB（変更なし）" in c4[2]
 assert "一度選んだ相手が攻撃できる候補に残っている間は、その相手を攻撃し続ける" in c4[2]
 assert "攻撃するたびに、その時点でHPが最も多い相手を選ぶ" in c4[2]
-assert "敵スライムAだけ、最初の標的を追い続ける" in c4[3]
+assert "敵スライムAだけ、覚えた標的を追い続ける" in c4[3]
 assert "敵スライムBは変更しない" in c4[3]
 # Abbreviations must not replace the character's name in teaching prose.
 # The historical diagram uses A/B as unrelated generic component labels.
@@ -295,8 +295,8 @@ assert "advanceTurnで仲間スライムの行動順と攻撃を追加する" in
 assert "Gameはrefreshで残った敵に合わせて選択を見直し、画面に反映する" in c3[4]
 assert "所属（team）やプレイヤー共通の標的の記録は変えない" in c3[11]
 for slide in (c4[3], c4[5]):
-    assert "従来のCPUと同じくHPが最大の候補" in slide
-    assert "同じ最大HPなら、その中で先に並ぶ相手を選ぶ" in slide
+    assert "従来のCPUと同じくその時点でHPが最も多い候補" in slide
+    assert "HPが最も多い相手が複数なら、その中で先に並ぶ相手を選ぶ" in slide
 print("PASS: concrete communication regression guards for the 13 approved review findings")
 for slide in (c4[3], c4[5]):
     assert "reselection-check" not in slide and "data-check-script" not in slide
@@ -316,9 +316,20 @@ assert task2_script.index("実際に変更して動作を確認してもらう")
 assert "どの敵が、誰を覚えているか" in task2_script
 assert "既に記憶を独立させている受講者は、要求を満たせば正解" in task2_script
 # Make the additional management work explicit and retain the real source.
-for anchor in ("「どの敵が、誰を覚えているか」の組を配列に保存する。", '課題1の実装例</th><th scope="col">課題2の配列版', "配列から自分の組を探す。なければ追加する。", "見つけた組の標的を書き換える", "配列を空にする", "標的を覚えたいだけなのに"):
+for anchor in ("攻撃する敵（actor）と、その敵が覚えた標的（lockedTarget）を一つのオブジェクトにして、配列targetMemoriesに保存する。", '課題1の実装例</th><th scope="col">課題2の配列版', "配列からその敵の記録を探す。なければ追加する。", "見つけた記録の標的を書き換える", "配列を空にする", "標的を覚えたいだけなのに"):
     assert anchor in c4[6], anchor
 assert "配列が悪いという話ではありません" in c4[6]
+# Guard the data representation and explicit conditions, not just the label.
+assert "配列 targetMemories にある組" not in c4[6]
+assert "6ページ目の動作確認と同じ条件" in c4[6]
+assert "攻撃する敵 → 覚えた標的" in c4[6]
+assert "敵スライムA → 勇者<br>敵スライムB → 魔法使い" in c4[6]
+assert "記録なし（空の配列）" in c4[6]
+assert "次のターンでは、for文で攻撃する敵の記録を探す" in c4[6]
+assert "チェックなしの攻撃相手" in c3[9] and "チェックありの攻撃相手" in c3[9]
+for slide in (c3[4], c3[5], c3[8], summary[5]):
+    assert "正しく記録されてい" in slide
+assert "攻撃する側がSlimeなら、相手がHeroかを調べます" in c2[9]
 for slide in (c4[4], c4[6], c4[7]):
     assert "reselection-demo.html" in slide.split('<aside class="speaker"')[1].split('</aside>')[0]
 assert "当時、私たちにはそれが見えていなかった" not in intro[7]
